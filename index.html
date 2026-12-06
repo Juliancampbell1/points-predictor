@@ -43,6 +43,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .combo li[aria-selected=true],.combo li:hover{background:var(--surface)}
 .combo li[aria-disabled=true]{cursor:default;color:var(--muted);background:none}
 .asof{font-size:13px;color:var(--muted);margin:0}
+.asof.stale{color:var(--ink);border-left:3px solid var(--vol);background:var(--surface);padding:8px 10px;border-radius:0 6px 6px 0}
+.asof.stale b{color:var(--vol)}
 .board{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
 .board button{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left}
 .board button:hover{border-color:var(--ink)}
@@ -1074,7 +1076,12 @@ async function start(){
     const when=info?new Date(info.updated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
     let msg=`Stats as of ${THROUGH} games${when?` (updated ${when})`:''}. ${ALL.length} players.`;
     if(info&&info.gamesStillToFetch>0)msg+=` The 30-day numbers are still filling in: ${info.gamesStillToFetch} earlier games load over the next night or two.`;
-    $('#asof').textContent=msg;
+    /* the nightly job runs about 5 AM Eastern; more than 30 hours since means a run failed */
+    const hrs=info?(Date.now()-new Date(info.updated))/36e5:0;
+    if(hrs>30){
+      $('#asof').classList.add('stale');
+      $('#asof').innerHTML=`<b>Data is old.</b> The nightly update last ran ${Math.floor(hrs/24)} day${hrs<48?'':'s'} ago, so the newest games are missing and recent calls can't be graded yet. It usually fixes itself the next night. If it doesn't, check the Actions tab on GitHub. ${esc(msg)}`;
+    }else $('#asof').textContent=msg;
   }catch(e){
     $('#asof').textContent="Couldn't load the stats. Check your connection, or use Custom player.";
   }

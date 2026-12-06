@@ -78,3 +78,7 @@
 
 - Step 2 now sets the matchup dials for you, each with a "Suggested" line saying why. Opponent defence comes from the opponent's luck-adjusted points allowed per 100 over the last 30 days (Elite or Weak at ±0.75 standard deviations). Pace multiplies both teams' paces over the league's (Fast or Slow at 2.5 possessions from average). Rest checks whether his team played the day before (back-to-back) or had two days off. Venue comes from the game you picked.
 - Every dial stays yours to change. A changed dial says "You changed it" and stays changed until you pick a different player or game.
+
+## "Data is old" warning (Dec 6, 2026)
+
+- If the nightly update hasn't run for more than 30 hours, the line under the search box turns into a warning that says how many days old the data is, that recent calls can't be graded yet, and where to look (the Actions tab on GitHub) if it doesn't fix itself the next night.
