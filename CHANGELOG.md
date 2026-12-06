@@ -25,3 +25,10 @@
 - A "Find a player" search box replaces the Brunson and Luka buttons. Type part of a name or a team (accents and capitals don't matter), and his season and last-5 numbers load into the predictor and the tables.
 - Your last 5 picks stay as quick buttons (saved in this browser). Custom player still works for typing in numbers by hand.
 - A "Stats as of" line shows how fresh the data is, and says when earlier games are still filling in.
+
+## Version 2, Step 4 (Dec 6, 2026)
+
+- **Leaders this week:** the top 5 over the last 7 days in points, rebounds, assists, steals, blocks, true shooting (at least 10 tickets a game) and tickets. At least 2 games that week.
+- **Consistent scorers:** over each player's last 10 games, how many landed within ±4 of his season average and how many met or beat it, plus his spread. At least 8 games and 20 minutes a game. The ±4 band can be changed on the page.
+- Tap a player in either list to load him into the predictor.
+- The game logs in `players.json` now include rebounds, assists, steals and blocks.

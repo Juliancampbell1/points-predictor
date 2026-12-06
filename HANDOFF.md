@@ -53,7 +53,8 @@ Add both as sections on the page. Tapping a player in either one loads him into 
 **Consistent scorers**
 - Players whose points keep landing near what's expected of them.
 - Starting definition: over his last 10 games, the share of games where his points fell within ±4 of his season average. Rank by that hit rate, then break ties with the smaller spread. Minimum 8 games and 20 minutes per game.
-- **Check this definition with Dijon before building.** He might mean landing near his average, meeting or beating it, or, once Step 5 exists, landing near Dijon's own calls. Make the ±4 band easy to change.
+- **Decided (Dec 6, 2026): both, side by side.** Each row shows games within ±band of his season average and games at or above it, ranked by the first, then the smaller spread. The band is a number box on the page (default ±4, saved in the browser).
+- ~~Check this definition with Dijon before building.~~ He might mean landing near his average, meeting or beating it, or, once Step 5 exists, landing near Dijon's own calls. Make the ±4 band easy to change.
 
 ## Step 5: Call log, graded against box scores
 

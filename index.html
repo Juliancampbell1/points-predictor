@@ -43,6 +43,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .combo li[aria-selected=true],.combo li:hover{background:var(--surface)}
 .combo li[aria-disabled=true]{cursor:default;color:var(--muted);background:none}
 .asof{font-size:13px;color:var(--muted);margin:0}
+.board{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.board button{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left}
+.board button:hover{border-color:var(--ink)}
+.board .rk{font:700 18px "Barlow Condensed",Inter,sans-serif;color:var(--muted)}
+.board .nm{font-weight:600}.board .nm small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.board .val{font:700 24px "Barlow Condensed",Inter,sans-serif}
+.board .val.v{color:var(--vol)}.board .val.e{color:var(--eff)}
+.lhelp{font-size:14px;color:var(--muted);margin:8px 0 0;min-height:1.55em}
+.bandctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;margin:10px 0 4px}
+.bandctl input{min-height:44px}
+.linkbtn{border:0;background:none;padding:0;min-height:44px;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.linkbtn:hover{text-decoration-color:var(--ink)}
+.linkbtn:focus-visible,.board button:focus-visible{outline:2px solid var(--vol);outline-offset:2px}
+.steady td{vertical-align:middle}.steady td:first-child{white-space:normal}
+.steady small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+@media(prefers-reduced-motion:no-preference){.board button{transition:transform .12s,border-color .12s}.board button:hover{transform:translateY(-1px)}.board button:active{transform:translateY(0) scale(.98)}}
 @media(prefers-reduced-motion:no-preference){.chip{transition:transform .12s,border-color .12s}.chip:hover{transform:translateY(-1px)}.chip:active{transform:translateY(0) scale(.97)}}
 .main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 @media(min-width:900px){.main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.pic{position:sticky;top:16px;align-self:start;order:2}.dials{order:1}}
@@ -158,6 +174,23 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   </div>
 </div></section>
 
+<section class="band" id="watch"><div class="wrap stats">
+  <div>
+    <h2>Leaders this week</h2>
+    <p class="sub" id="leadNote" style="margin-top:0"></p>
+    <div class="seg" id="leadTabs" role="group" aria-label="Pick a stat" style="margin-top:12px"></div>
+    <p class="lhelp" id="leadHelp"></p>
+    <ol class="board" id="leaders"></ol>
+  </div>
+  <div>
+    <h2>Consistent scorers</h2>
+    <p class="sub" style="margin-top:0">Whose points keep landing near his own average? Over each player's last 10 games: how many landed close to his season average, and how many met or beat it. Tap a name to load him.</p>
+    <label class="bandctl">Counts as close: within ±<input class="dial" id="band" type="number" min="1" max="15" step="1" inputmode="numeric"> points of his average</label>
+    <div class="scroll"><table class="steady" id="steady"></table></div>
+    <p class="src" id="steadyNote"></p>
+  </div>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
   <details id="tuneBox"><summary>Tune the dials</summary>
     <p class="sub">These are starting estimates, not laws. Change how much each option moves volume (tickets) and efficiency (points per ticket), in percent. Saved in this browser.</p>
@@ -184,7 +217,7 @@ const sgn=n=>(n>=0?'+':'−')+f1(Math.abs(n));
 /* Players come from data/players.json, refreshed every night by the "Nightly data" GitHub Action.
    PLAYERS holds the ones loaded into the page so far (key "p<id>"), plus the custom player. */
 const PLAYERS={custom:{name:'Custom player',short:'Custom',custom:true}};
-let ALL=[],BY_ID=new Map(),INFO=null,THROUGH='';
+let ALL=[],BY_ID=new Map(),INFO=null,THROUGH='',THROUGH_ISO='';
 const SUFFIX=/^(jr\.?|sr\.?|ii|iii|iv|v)$/i;
 const shortName=n=>{const w=n.split(' ').filter(x=>!SUFFIX.test(x));return w.length>1?w[w.length-1]:n};
 const day=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
@@ -376,6 +409,60 @@ function renderStats(){
   $('#games').innerHTML=p.last5.map(g=>`<div class="game"><span class="d">${g.d}</span><span>${g.o}</span><span class="bar"><i style="width:${g.pts/mx*100}%"></i><b style="left:${L.season.pts/mx*100}%"></b></span><span class="p">${g.pts}</span></div>`).join('');
   $('#src').textContent=`Source: Highlightly box scores, games through ${THROUGH}. ${p.name} (${p.team}) has played ${L.season.g} game${L.season.g===1?'':'s'} so far in our data. Updates every night.`;
 }
+/* Leaders this week: per-game averages over the 7 days ending on the latest game date. */
+const LEAD=[
+  {k:'pts',l:'Points'},{k:'reb',l:'Rebounds'},{k:'ast',l:'Assists'},{k:'stl',l:'Steals'},{k:'blk',l:'Blocks'},
+  {k:'ts',l:'True shooting',c:'e',fmt:n=>Math.round(n*1000)/10+'%',help:'Points per ticket ÷ 2: how much each shot is worth. Needs at least 10 tickets a game, so a 2-for-2 night doesn\'t top the list.'},
+  {k:'tix',l:'Tickets',c:'v',help:'FGA + 0.44 × FTA: how many shots he takes. Who is carrying the load right now.'}
+];
+let leadStat='pts';
+function weekRows(){
+  if(!THROUGH_ISO)return[];
+  const end=new Date(THROUGH_ISO+'T12:00:00Z'),from=new Date(end-6*864e5).toISOString().slice(0,10);
+  const out=[];
+  for(const j of ALL){
+    const g=j.last10.filter(x=>x.date>=from);if(g.length<2)continue;
+    const s=k=>g.reduce((a,x)=>a+(x[k]||0),0);
+    const tixT=s('fga')+0.44*s('fta');
+    out.push({j,games:g.length,pts:s('pts')/g.length,reb:s('reb')/g.length,ast:s('ast')/g.length,stl:s('stl')/g.length,blk:s('blk')/g.length,
+      tix:tixT/g.length,ts:tixT/g.length>=10?s('pts')/tixT/2:null});
+  }
+  return out;
+}
+function renderLeaders(){
+  const d=LEAD.find(x=>x.k===leadStat);
+  $('#leadTabs').innerHTML=LEAD.map(x=>`<button type="button" data-lead="${x.k}" aria-pressed="${x.k===leadStat}">${x.l}</button>`).join('');
+  $('#leadHelp').textContent=d.help||'';
+  if(!ALL.length){$('#leadNote').textContent='';$('#leaders').innerHTML='';return}
+  const end=new Date(THROUGH_ISO+'T12:00:00Z');
+  $('#leadNote').textContent=`Per game, ${day(new Date(end-6*864e5).toISOString().slice(0,10))} to ${THROUGH}. At least 2 games that week. Tap a player to load him.`;
+  const top=weekRows().filter(r=>r[d.k]!=null).sort((a,b)=>b[d.k]-a[d.k]).slice(0,5);
+  $('#leaders').innerHTML=top.length?top.map((r,i)=>`<li><button type="button" data-pick="p${r.j.id}"><span class="rk">${i+1}</span><span class="nm">${esc(r.j.name)}<small>${esc(r.j.team)} · ${r.games} games</small></span><span class="val ${d.c||''}">${d.fmt?d.fmt(r[d.k]):f1(r[d.k])}</span></button></li>`).join('')
+    :'<li class="sub">Nobody has 2 games in the last 7 days yet.</li>';
+}
+
+/* Consistent scorers: last 10 games against his season average. */
+let band=+(store.get('pp.band'))||4;
+function renderSteady(){
+  $('#band').value=band;
+  if(!ALL.length){$('#steady').innerHTML='';$('#steadyNote').textContent='';return}
+  const rows=[];
+  for(const j of ALL){
+    const g=j.last10;if(g.length<8||j.season.min<20)continue;
+    const avgPts=j.season.pts,pts=g.map(x=>x.pts);
+    const near=pts.filter(p=>Math.abs(p-avgPts)<=band).length,over=pts.filter(p=>p>=avgPts).length;
+    const m=pts.reduce((a,b)=>a+b,0)/pts.length,spread=Math.sqrt(pts.reduce((a,b)=>a+(b-m)**2,0)/(pts.length-1));
+    rows.push({j,n:g.length,near,over,spread,avgPts});
+  }
+  rows.sort((a,b)=>b.near/b.n-a.near/a.n||a.spread-b.spread);
+  const top=rows.slice(0,10);
+  $('#steady').innerHTML=top.length?`<thead><tr><th>Player</th><th>Avg</th><th>Within ±${band}</th><th>At or above</th><th>Spread</th></tr></thead><tbody>${top.map(r=>`<tr><td><button type="button" class="linkbtn" data-pick="p${r.j.id}">${esc(r.j.name)}</button><small>${esc(r.j.team)}</small></td><td>${f1(r.avgPts)}</td><td>${r.near} of ${r.n}</td><td>${r.over} of ${r.n}</td><td>±${f1(r.spread)}</td></tr>`).join('')}</tbody>`:'';
+  const filling=INFO&&INFO.gamesStillToFetch>0;
+  $('#steadyNote').textContent=(top.length?'Ranked by games within the band, then by the smaller spread. Spread is how far his points usually land from his recent average, give or take. ':'Nobody qualifies yet. ')
+    +`Players need at least 8 games and 20 minutes a game.${filling?' More players appear as earlier games load over the next few nights.':''}`;
+}
+$('#band').addEventListener('input',ev=>{const n=parseInt(ev.target.value,10);if(n>=1&&n<=15){band=n;store.set('pp.band',n);renderSteady()}});
+
 function renderTune(){
   $('#tune').innerHTML=`<thead><tr><th>Factor</th><th>Option</th><th>Tickets %</th><th>Per ticket %</th></tr></thead><tbody>${FACTORS.filter(f=>!f.base).map(f=>f.opts.map((o,j)=>`<tr><td>${j===0?f.label:''}</td><td>${o.l}</td>${f.mult?`<td><input class="dial" type="number" step="0.1" data-t="${f.id}" data-j="${j}" data-k="m" value="${o.m}" aria-label="${f.label} ${o.l} multiplier"> ×</td><td></td>`:`<td><input class="dial" type="number" step="0.5" data-t="${f.id}" data-j="${j}" data-k="v" value="${o.v}" aria-label="${f.label} ${o.l} tickets"></td><td><input class="dial" type="number" step="0.5" data-t="${f.id}" data-j="${j}" data-k="e" value="${o.e}" aria-label="${f.label} ${o.l} per ticket"></td>`}</tr>`).join('')).join('')}</tbody>`;
 }
@@ -384,6 +471,8 @@ function render(){renderPlayers();$('#customBox').hidden=!PLAYERS[state.player].
 
 document.addEventListener('click',ev=>{
   const pb=ev.target.closest('[data-p]');if(pb){pick(pb.dataset.p);return}
+  const lb=ev.target.closest('[data-lead]');if(lb){leadStat=lb.dataset.lead;renderLeaders();return}
+  const kb=ev.target.closest('[data-pick]');if(kb){const j=BY_ID.get(kb.dataset.pick);if(j){pick(usePlayer(j));window.scrollTo(0,Math.max(0,$('#pic').getBoundingClientRect().top+scrollY-12))}return} /* jump up to the call */
   const fb=ev.target.closest('[data-f]');if(fb){state.sel[fb.dataset.f]=+fb.dataset.i;renderGroups();renderCall(compute());return}
 });
 $('#tune').addEventListener('input',ev=>{
@@ -399,7 +488,7 @@ async function start(){
   try{
     const [players,info]=await Promise.all([fetch('data/players.json').then(r=>{if(!r.ok)throw r;return r.json()}),fetch('data/updated.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
     ALL=players;BY_ID=new Map(ALL.map(j=>['p'+j.id,j]));INFO=info;
-    THROUGH=day(ALL.reduce((m,j)=>j.last10[0]&&j.last10[0].date>m?j.last10[0].date:m,''));
+    THROUGH_ISO=ALL.reduce((m,j)=>j.last10[0]&&j.last10[0].date>m?j.last10[0].date:m,'');THROUGH=day(THROUGH_ISO);
     recent=recent.filter(k=>BY_ID.has(k));recent.forEach(k=>usePlayer(BY_ID.get(k)));
     let first=recent[0];
     if(!first){ /* first visit: Brunson with a scoring big out, the scenario from the lesson */
@@ -414,7 +503,7 @@ async function start(){
   }catch(e){
     $('#asof').textContent="Couldn't load the stats. Check your connection, or use Custom player.";
   }
-  renderTune();render();
+  renderTune();render();renderLeaders();renderSteady();
 }
 start();
 }

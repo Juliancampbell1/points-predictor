@@ -23,6 +23,15 @@ const seasonLabel = `${season - 1}-${String(season).slice(2)}`;
 await mkdir(DATA, { recursive: true });
 const store = await loadStore();
 
+// `node scripts/fetch-data.mjs --rebuild` remakes players.json from the stored box scores
+// without calling the API (for when the output format changes).
+if (process.argv.includes('--rebuild')) {
+  const players = buildPlayers();
+  await writeJson('players.json', players);
+  console.log(`Rebuilt ${players.length} players from ${Object.keys(store.games).length} stored games. No API requests.`);
+  process.exit(0);
+}
+
 // 1. Which finished games are still missing?
 const games = await source.listSeasonGames(season);
 const finished = games.filter(g => g.finished).sort((a, b) => b.date.localeCompare(a.date));
@@ -117,6 +126,7 @@ function buildPlayers() {
       },
       last10: logs.slice(0, 10).map(l => ({
         date: l.date, opp: l.opp, home: l.home, min: l.min, pts: l.pts, fga: l.fga, fta: l.fta, tov: l.tov,
+        reb: l.reb, ast: l.ast, stl: l.stl, blk: l.blk,
       })),
     });
   }
