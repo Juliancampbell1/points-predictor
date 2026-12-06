@@ -3,3 +3,7 @@
 .agents/
 .claude/skills/
 .taste-skill/
+
+# Research notes and reports (kept local)
+research_notes/
+reports/
