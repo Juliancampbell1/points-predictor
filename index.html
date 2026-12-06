@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Points Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+/* VOICE everyday analytics for a coach who wants to think like a front office
+   IDEA a scorer's bridge: usual points, plus what volume adds, minus what efficiency costs, equals the call
+   PICTURE a waterfall from usual points to the prediction, with the likely range on the final bar
+   COLOUR white ground, near-black ink, ball orange for volume and the call, court blue for efficiency
+   TYPE Barlow Condensed for numbers and titles, Inter for text
+   LAYOUT laptop: dials left, the call and bridge right and sticky; phone: title, call, dials, with a slim sticky result bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#15161a,#f1f1ee);--muted:light-dark(#5c5f66,#a6a9ae);--line:light-dark(#e3e1dc,#2b2d31);--surface:light-dark(#f5f3ef,#1a1c1f);--vol:light-dark(#d9501c,#ff7a45);--eff:light-dark(#1f5fd6,#7aa2ff);--onvol:light-dark(#ffffff,#1a0d06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,48px)}
+h2{font-size:30px;margin-bottom:6px}
+.sub{color:var(--muted);margin:6px 0 0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding-bottom:0}
+.players{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.chip:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid var(--vol);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.pic{position:sticky;top:16px;align-self:start;order:2}.dials{order:1}}
+.pic{background:var(--surface);border-radius:14px;padding:22px}
+.callrow{display:flex;flex-wrap:wrap;align-items:end;gap:6px 22px}
+.big{font-size:clamp(72px,10vw,104px);font-weight:700;color:var(--vol)}
+.big small{font-size:.32em;color:var(--ink);margin-left:6px}
+.range{font-size:18px;font-weight:600}
+.formula{font-family:"Barlow Condensed",Inter,sans-serif;font-size:22px;margin:8px 0 2px;white-space:normal}
+.formula b.v{color:var(--vol)}.formula b.e{color:var(--eff)}
+.verdict{margin:4px 0 0;max-width:60ch}
+.fig{position:relative;height:290px;margin-top:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--surface);stroke-width:4px;font:13px Inter,sans-serif;fill:var(--ink)}
+svg text.val{font:700 18px "Barlow Condensed",Inter,sans-serif}
+svg text.cat{font-weight:600}svg text.note{fill:var(--muted);font-size:12px}
+.active{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding:0;list-style:none}
+.active li{font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 8px}
+.active li span{color:var(--muted)}
+.mini{display:none}
+@media(max-width:899px){.mini{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;justify-content:space-between;align-items:center;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;margin-bottom:12px}.mini .num{font-size:26px}}
+.group{border-top:1px solid var(--line);padding:14px 0}
+.group:first-of-type{border-top:0;padding-top:0}
+.glabel{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.glabel span{font-weight:400;color:var(--muted);font-size:13px;text-align:right}
+.ghelp{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 11px;min-height:44px;font-size:14px;text-align:left;line-height:1.25}
+.seg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.seg button em{display:block;font-style:normal;font-size:12px;color:var(--muted);font-weight:400}
+.custom{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px;margin-top:10px}
+.custom label{font-size:13px;color:var(--muted);display:grid;gap:3px}
+input{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input.dial{width:5.2em;padding:6px 8px}
+.stats{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;border-top:1px solid var(--line)}
+@media(min-width:900px){.stats{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.insight{font-weight:500;max-width:62ch}
+.games{display:grid;gap:8px;margin-top:10px}
+.game{display:grid;grid-template-columns:4.6em 4.6em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px}
+.game .bar{height:14px;background:var(--line);border-radius:3px;position:relative}
+.game .bar i{position:absolute;inset:0 auto 0 0;background:var(--vol);border-radius:3px}
+.game .bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.game .p{font-weight:700;text-align:right;font-family:"Barlow Condensed",Inter,sans-serif;font-size:18px}
+.game .d{color:var(--muted)}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tune td{white-space:normal}
+.reset{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 14px;min-height:44px;margin-top:12px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px 28px;margin:10px 0 0;padding:0;list-style:none}
+.gloss b{display:block}
+.src{font-size:13px;color:var(--muted)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.pic{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.game .bar i{transition:width .3s}}
+</style>
+
+<section class="band"><div class="wrap top">
+  <div><h1>Points Predictor</h1><p class="sub">Points = tickets × points per ticket. Pick a player, set what's different tonight, and see which side wins.</p></div>
+  <div class="players" id="players"></div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap main">
+  <div class="pic" id="pic">
+    <div class="callrow">
+      <div class="num big" id="pred">0</div>
+      <div><div class="range" id="range"></div><div class="sub" id="who" style="margin:0"></div></div>
+    </div>
+    <p class="formula" id="formula"></p>
+    <p class="verdict" id="verdict"></p>
+    <div class="fig" id="bridge"></div>
+    <ul class="active" id="active"></ul>
+  </div>
+  <div class="dials" id="dials">
+    <div class="mini"><span id="miniName"></span><span class="num" id="miniPred"></span></div>
+    <div id="customBox" hidden>
+      <div class="group"><div class="glabel">Your player</div><p class="ghelp">Per-game numbers from any stats page. Saved in this browser.</p>
+      <div class="custom">
+        <label>Name<input id="c_name" type="text" value="Custom player"></label>
+        <label>Points<input id="c_pts" type="number" step="0.1" inputmode="decimal"></label>
+        <label>FGA<input id="c_fga" type="number" step="0.1" inputmode="decimal"></label>
+        <label>FTA<input id="c_fta" type="number" step="0.1" inputmode="decimal"></label>
+        <label>Turnovers<input id="c_to" type="number" step="0.1" inputmode="decimal"></label>
+        <label>Minutes<input id="c_min" type="number" step="0.1" inputmode="decimal"></label>
+      </div></div>
+    </div>
+    <div id="groups"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap stats">
+  <div>
+    <h2>Season vs last 5</h2>
+    <p class="insight" id="insight"></p>
+    <div class="scroll"><table id="statTable"></table></div>
+    <p class="src" id="src"></p>
+  </div>
+  <div>
+    <h2>Last 5 games</h2>
+    <p class="sub" style="margin-top:0">Points per game. The black tick is his season average.</p>
+    <div class="games" id="games"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <details id="tuneBox"><summary>Tune the dials</summary>
+    <p class="sub">These are starting estimates, not laws. Change how much each option moves volume (tickets) and efficiency (points per ticket), in percent. Saved in this browser.</p>
+    <div class="scroll"><table class="tune" id="tune"></table></div>
+    <button class="reset" id="reset" type="button">Reset to starting estimates</button>
+  </details>
+  <details><summary>The terms</summary>
+    <ul class="gloss">
+      <li><b>Tickets (true shooting attempts)</b>FGA + 0.44 × FTA. Free throws mostly come in pairs, so about 2 free throws use 1 possession.</li>
+      <li><b>Points per ticket</b>Points ÷ tickets. Halve it and you get true shooting %.</li>
+      <li><b>Turnovers</b>Tickets worth zero. They count toward usage, and they climb when a player's load goes up.</li>
+      <li><b>Volume vs efficiency</b>A missing teammate usually means more tickets but harder ones. The call depends on which effect is bigger.</li>
+    </ul>
+  </details>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=n=>(Math.round(n*10)/10).toFixed(1);
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const sgn=n=>(n>=0?'+':'−')+f1(Math.abs(n));
+const AS_OF='Dec 2, 2026';
+const PLAYERS={
+  brunson:{name:'Jalen Brunson',short:'Brunson',team:'Knicks',season:{g:21,min:34.6,pts:25.9,fga:21.1,fta:6.3,to:2.1},
+    last5:[{d:'Dec 1',o:'@ CHI',min:35,pts:27,fga:30,fta:0,to:1},{d:'Nov 29',o:'vs ATL',min:31,pts:20,fga:17,fta:4,to:2},{d:'Nov 27',o:'vs MIA',min:40,pts:27,fga:19,fta:10,to:5},{d:'Nov 25',o:'vs CLE',min:36,pts:19,fga:22,fta:6,to:2},{d:'Nov 22',o:'vs IND',min:32,pts:22,fga:18,fta:7,to:4}]},
+  luka:{name:'Luka Dončić',short:'Luka',team:'Lakers',season:{g:19,min:691/19,pts:681/19,fga:484/19,fta:178/19,to:93/19},
+    last5:[{d:'Nov 30',o:'@ HOU',min:37,pts:26,fga:26,fta:6,to:5},{d:'Nov 29',o:'@ MEM',min:36,pts:38,fga:27,fta:6,to:4},{d:'Nov 27',o:'@ SA',min:39,pts:31,fga:31,fta:3,to:3},{d:'Nov 23',o:'vs UTA',min:33,pts:28,fga:24,fta:10,to:4},{d:'Nov 20',o:'vs SAC',min:36,pts:25,fga:18,fta:6,to:6}]},
+  custom:{name:'Custom player',short:'Custom',custom:true}
+};
+const FACTORS=[
+  {id:'mode',label:'Starting point',help:'Which numbers count as "usual" for him.',base:true,opts:[{l:'Season'},{l:'Last 5'},{l:'Blend',s:'half and half'}],def:0},
+  {id:'out',label:'Teammate out',help:'His tickets get handed out. The star takes the biggest share, not all of it.',opts:[{l:'Nobody',v:0,e:0},{l:'Role player',v:3,e:0},{l:'Starting big',v:5,e:-3},{l:'Second scorer',v:12,e:-4},{l:'Scoring big',s:'2nd scorer + starting centre',v:15,e:-6}],def:0},
+  {id:'cast',label:'Supporting cast',help:'How much of the missing tickets the others can take. Scales the teammate-out volume.',mult:true,opts:[{l:'Strong',s:'second good guard',m:.6},{l:'Average',m:1},{l:'Thin',m:1.4}],def:1},
+  {id:'health',label:'His own health',help:'Coming back means a minutes limit and rust.',opts:[{l:'Healthy',v:0,e:0},{l:'Just back',s:'minutes limit',v:-15,e:-5},{l:'Playing hurt',v:-5,e:-4}],def:0},
+  {id:'back',label:'Teammate returning',help:'A star coming back takes tickets but opens the floor.',opts:[{l:'Nobody',v:0,e:0},{l:'Role player back',v:-2,e:1},{l:'Star back',v:-8,e:4}],def:0},
+  {id:'def',label:'Opponent defence',help:'Better defenders and schemes make each ticket harder.',opts:[{l:'Elite',v:0,e:-6},{l:'Average',v:0,e:0},{l:'Weak',v:0,e:5}],def:1},
+  {id:'pace',label:'Pace',help:'More possessions in the game means more tickets for everyone.',opts:[{l:'Slow',v:-4,e:0},{l:'Average',v:0,e:0},{l:'Fast',v:4,e:0}],def:1},
+  {id:'rest',label:'Rest',help:'Tired legs show up in jump shots first.',opts:[{l:'Extra rest',v:0,e:1},{l:'Normal',v:0,e:0},{l:'Back-to-back',v:-2,e:-3}],def:1},
+  {id:'blow',label:'Blowout risk',help:'A big lead or deficit can sit him for the fourth.',opts:[{l:'Low',v:0,e:0},{l:'Medium',v:-4,e:0},{l:'High',v:-9,e:0}],def:0},
+  {id:'venue',label:'Venue',help:'A small edge at home.',opts:[{l:'Either',v:0,e:0},{l:'Home',v:0,e:1.5},{l:'Away',v:0,e:-1.5}],def:0}
+];
+const DEFAULT_DIALS=JSON.stringify(FACTORS.map(f=>f.opts.map(o=>({v:o.v,e:o.e,m:o.m}))));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const saved=store.get('pp.dials');
+if(saved&&saved.length===FACTORS.length)FACTORS.forEach((f,i)=>f.opts.forEach((o,j)=>{const s=saved[i]&&saved[i][j];if(s){o.v=s.v;o.e=s.e;o.m=s.m}}));
+const cs=store.get('pp.custom')||{name:'Custom player',pts:20,fga:16,fta:5,to:2,min:32};
+const state={player:'brunson',sel:{}};
+FACTORS.forEach(f=>state.sel[f.id]=f.def);
+state.sel.out=4; /* opening example: Brunson with a scoring big out, the scenario from the lesson */
+
+const avg=(rows,k)=>rows.reduce((a,r)=>a+r[k],0)/rows.length;
+function lines(p){
+  if(p.custom)return{season:{...cs},last5:null};
+  const l=p.last5;return{season:p.season,last5:{min:avg(l,'min'),pts:avg(l,'pts'),fga:avg(l,'fga'),fta:avg(l,'fta'),to:avg(l,'to')}};
+}
+const tix=s=>s.fga+0.44*s.fta;
+function baseLine(p){
+  const L=lines(p);const m=p.custom?0:state.sel.mode;
+  if(m===1)return L.last5;
+  if(m===2){const o={};for(const k of['min','pts','fga','fta','to'])o[k]=(L.season[k]+L.last5[k])/2;return o}
+  return L.season;
+}
+function compute(){
+  const p=PLAYERS[state.player],b=baseLine(p);
+  const bt=tix(b),bppt=b.pts/bt;
+  const castM=FACTORS.find(f=>f.id==='cast').opts[state.sel.cast].m;
+  let v=0,e=0;const act=[];
+  FACTORS.forEach(f=>{
+    if(f.base||f.mult)return;
+    const o=f.opts[state.sel[f.id]];let ov=o.v;
+    if(f.id==='out')ov=o.v*castM;
+    v+=ov;e+=o.e;
+    if(ov||o.e)act.push({l:o.l,v:ov,e:o.e});
+  });
+  const nt=bt*(1+v/100),nppt=bppt*(1+e/100),pred=nt*nppt;
+  const volEff=bppt*(nt-bt),effEff=nt*(nppt-bppt);
+  let spread=pred*0.15;
+  if(!p.custom){const pts=p.last5.map(r=>r.pts),m=avg(p.last5,'pts');const sd=Math.sqrt(pts.reduce((a,x)=>a+(x-m)**2,0)/(pts.length-1));spread=Math.max(3,sd*pred/Math.max(m,1))}
+  const to=b.to*(1+(v>0?1.2:1)*v/100);
+  return{p,b,bt,bppt,nt,nppt,pred,volEff,effEff,base:b.pts,lo:Math.max(0,pred-spread),hi:pred+spread,v,e,act,to};
+}
+
+function renderPlayers(){
+  $('#players').innerHTML=Object.entries(PLAYERS).map(([k,p])=>`<button class="chip" type="button" data-p="${k}" aria-pressed="${state.player===k}">${esc(p.custom?cs.name||'Custom':p.name)}</button>`).join('');
+}
+function renderGroups(){
+  const p=PLAYERS[state.player];
+  $('#groups').innerHTML=FACTORS.map(f=>{
+    if(f.base&&p.custom)return'';
+    const cur=f.opts[state.sel[f.id]];
+    const eff=f.base?'':f.mult?`×${cur.m} on teammate volume`:(cur.v||cur.e?[cur.v?`tickets ${sgn(cur.v).replace('.0','')}%`:'',cur.e?`per ticket ${sgn(cur.e).replace('.0','')}%`:''].filter(Boolean).join(', '):'no change');
+    return`<div class="group"><div class="glabel">${f.label}<span>${eff}</span></div><p class="ghelp">${f.help}</p><div class="seg">${f.opts.map((o,i)=>`<button type="button" data-f="${f.id}" data-i="${i}" aria-pressed="${state.sel[f.id]===i}">${o.l}${o.s?`<em>${o.s}</em>`:''}</button>`).join('')}</div></div>`;
+  }).join('');
+}
+function renderCall(r){
+  const name=r.p.custom?(cs.name||'Custom player'):r.p.name;
+  $('#pred').innerHTML=`${f1(r.pred)}<small>pts</small>`;
+  $('#range').textContent=`Likely ${Math.round(r.lo)}–${Math.round(r.hi)}`;
+  $('#who').textContent=`${name} · usual ${f1(r.base)} · about ${f1(r.to)} turnovers`;
+  $('#miniName').textContent=name;$('#miniPred').textContent=f1(r.pred)+' pts';
+  $('#formula').innerHTML=`<b class="v">${f1(r.nt)} tickets</b> × <b class="e">${f2(r.nppt)} per ticket</b> = ${f1(r.pred)}`;
+  let vd;
+  if(Math.abs(r.volEff)<0.05&&Math.abs(r.effEff)<0.05)vd='Nothing set yet, so the call is his usual number. Pick what is different tonight.';
+  else{
+    const gain=r.volEff+r.effEff;
+    vd=`Volume ${r.volEff>=0?'adds':'takes away'} ${f1(Math.abs(r.volEff))}, efficiency ${r.effEff>=0?'adds':'costs'} ${f1(Math.abs(r.effEff))}. `;
+    if(r.volEff>0&&r.effEff<0)vd+=gain>=0?'The volume boost beats the efficiency drop.':'The efficiency drop beats the volume boost, so more shots still means fewer points.';
+    else vd+=gain>=0?`Net ${sgn(gain)} on his usual.`:`Net ${sgn(gain)} on his usual.`;
+  }
+  $('#verdict').textContent=vd;
+  $('#active').innerHTML=r.act.map(a=>`<li>${esc(a.l)} <span>${a.v?`T ${sgn(a.v).replace('.0','')}%`:''}${a.v&&a.e?' · ':''}${a.e?`E ${sgn(a.e).replace('.0','')}%`:''}</span></li>`).join('');
+  last=r;drawBridge();
+}
+let last=null;
+function drawBridge(){
+  const s=$('#bridge'),r=last;if(!r)return;
+  const W=s.clientWidth,H=s.clientHeight,m={t:30,r:10,b:46,l:10};
+  const run1=r.base+r.volEff;
+  const max=Math.max(r.base,run1,r.pred,r.hi)*1.08||1;
+  const y=v=>m.t+(1-v/max)*(H-m.t-m.b);
+  const cw=(W-m.l-m.r)/4,bw=Math.min(cw*.56,110);
+  const cx=i=>m.l+cw*i+cw/2;
+  const bars=[
+    {k:'Usual',n:`${f1(r.bt)} tk × ${f2(r.bppt)}`,a:0,b:r.base,c:'var(--muted)',t:f1(r.base)},
+    {k:'Volume',n:'more or fewer tickets',a:r.base,b:run1,c:'var(--vol)',t:sgn(r.volEff)},
+    {k:'Efficiency',n:'value per ticket',a:run1,b:r.pred,c:'var(--eff)',t:sgn(r.effEff)},
+    {k:'Prediction',n:`range ${Math.round(r.lo)}–${Math.round(r.hi)}`,a:0,b:r.pred,c:'var(--vol)',t:f1(r.pred)}
+  ];
+  const narrow=W<460;
+  let g=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--line)"/>`;
+  bars.forEach((d,i)=>{
+    const top=Math.min(y(d.a),y(d.b)),h=Math.max(2,Math.abs(y(d.a)-y(d.b)));
+    g+=`<rect x="${cx(i)-bw/2}" y="${top}" width="${bw}" height="${h}" rx="3" style="fill:${d.c}"/>`;
+    if(i<3){const yy=y(d.b);g+=`<line x1="${cx(i)+bw/2}" x2="${cx(i+1)-bw/2}" y1="${yy}" y2="${yy}" style="stroke:var(--muted)" stroke-dasharray="3 3"/>`}
+    let ly=top-8;
+    if(i===3){const xw=cx(i)+bw/2+9;g+=`<line x1="${xw}" x2="${xw}" y1="${y(r.hi)}" y2="${y(r.lo)}" style="stroke:var(--ink)" stroke-width="2"/><line x1="${xw-5}" x2="${xw+5}" y1="${y(r.hi)}" y2="${y(r.hi)}" style="stroke:var(--ink)" stroke-width="2"/><line x1="${xw-5}" x2="${xw+5}" y1="${y(r.lo)}" y2="${y(r.lo)}" style="stroke:var(--ink)" stroke-width="2"/>`;ly=Math.min(ly,y(r.hi)-8)}
+    g+=`<text class="val" x="${cx(i)}" y="${ly}" text-anchor="middle">${d.t}</text>`;
+    g+=`<text class="cat" x="${cx(i)}" y="${H-m.b+20}" text-anchor="middle">${d.k}</text>`;
+    if(!narrow)g+=`<text class="note" x="${cx(i)}" y="${H-m.b+37}" text-anchor="middle">${d.n}</text>`;
+  });
+  s.innerHTML=`<svg role="img" aria-label="Bridge from usual points to predicted points">${g}</svg>`;
+}
+const ro=new ResizeObserver(drawBridge);ro.observe($('#bridge'));
+
+function renderStats(){
+  const p=PLAYERS[state.player],L=lines(p);
+  const cols=[['Season',L.season]];if(L.last5)cols.push(['Last 5',L.last5]);
+  const rows=[['Minutes',s=>f1(s.min)],['Points',s=>f1(s.pts)],['FGA',s=>f1(s.fga)],['FTA',s=>f1(s.fta)],['Turnovers',s=>f1(s.to)],['Tickets',s=>f1(tix(s))],['Points per ticket',s=>f2(s.pts/tix(s))],['True shooting',s=>Math.round(s.pts/tix(s)/2*1000)/10+'%']];
+  $('#statTable').innerHTML=`<thead><tr><th></th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td>${cols.map(c=>`<td>${r[1](c[1])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  if(!L.last5){$('#insight').textContent='Your numbers only. Add a game log by asking Claude to load this player.';$('#games').innerHTML='<p class="sub">No game log for a custom player.</p>';$('#src').textContent='';return}
+  const st=tix(L.season),lt=tix(L.last5),sp=L.season.pts/st,lp=L.last5.pts/lt;
+  const tWord=Math.abs(lt-st)<1?`about the same tickets (${f1(lt)} vs ${f1(st)})`:`${lt>st?'more':'fewer'} tickets (${f1(lt)} vs ${f1(st)})`;
+  const pWord=Math.abs(lp-sp)<.03?`each ticket worth about the same (${f2(lp)})`:`each ticket worth ${f2(lp)}, ${lp<sp?'down':'up'} from ${f2(sp)}`;
+  $('#insight').textContent=`${p.short}'s last 5: ${tWord}, ${pWord}. ${Math.abs(lp-sp)>=Math.abs(lt-st)/st*sp?'Efficiency is what moved.':'Volume is what moved.'}`;
+  const mx=Math.max(...p.last5.map(g=>g.pts),L.season.pts)*1.1;
+  $('#games').innerHTML=p.last5.map(g=>`<div class="game"><span class="d">${g.d}</span><span>${g.o}</span><span class="bar"><i style="width:${g.pts/mx*100}%"></i><b style="left:${L.season.pts/mx*100}%"></b></span><span class="p">${g.pts}</span></div>`).join('');
+  $('#src').innerHTML=`Source: <a href="https://www.espn.com/nba/player/gamelog/_/id/${state.player==='luka'?'3945274/luka-doncic':'3934672/jalen-brunson'}">ESPN game log</a>, as of ${AS_OF}. ${L.season.g} games played. Numbers are typed in and don't update on their own.`;
+}
+function renderTune(){
+  $('#tune').innerHTML=`<thead><tr><th>Factor</th><th>Option</th><th>Tickets %</th><th>Per ticket %</th></tr></thead><tbody>${FACTORS.filter(f=>!f.base).map(f=>f.opts.map((o,j)=>`<tr><td>${j===0?f.label:''}</td><td>${o.l}</td>${f.mult?`<td><input class="dial" type="number" step="0.1" data-t="${f.id}" data-j="${j}" data-k="m" value="${o.m}" aria-label="${f.label} ${o.l} multiplier"> ×</td><td></td>`:`<td><input class="dial" type="number" step="0.5" data-t="${f.id}" data-j="${j}" data-k="v" value="${o.v}" aria-label="${f.label} ${o.l} tickets"></td><td><input class="dial" type="number" step="0.5" data-t="${f.id}" data-j="${j}" data-k="e" value="${o.e}" aria-label="${f.label} ${o.l} per ticket"></td>`}</tr>`).join('')).join('')}</tbody>`;
+}
+function saveDials(){store.set('pp.dials',FACTORS.map(f=>f.opts.map(o=>({v:o.v,e:o.e,m:o.m}))))}
+function render(){renderPlayers();$('#customBox').hidden=!PLAYERS[state.player].custom;renderGroups();renderCall(compute());renderStats()}
+
+document.addEventListener('click',ev=>{
+  const pb=ev.target.closest('[data-p]');if(pb){state.player=pb.dataset.p;render();return}
+  const fb=ev.target.closest('[data-f]');if(fb){state.sel[fb.dataset.f]=+fb.dataset.i;renderGroups();renderCall(compute());return}
+});
+$('#tune').addEventListener('input',ev=>{
+  const t=ev.target;if(!t.dataset.t)return;const n=parseFloat(t.value);if(!isFinite(n))return;
+  FACTORS.find(f=>f.id===t.dataset.t).opts[+t.dataset.j][t.dataset.k]=n;saveDials();renderGroups();renderCall(compute());
+});
+$('#reset').addEventListener('click',()=>{const d=JSON.parse(DEFAULT_DIALS);FACTORS.forEach((f,i)=>f.opts.forEach((o,j)=>Object.assign(o,d[i][j])));saveDials();renderTune();renderGroups();renderCall(compute())});
+['name','pts','fga','fta','to','min'].forEach(k=>{
+  const el=$('#c_'+k);el.value=cs[k];
+  el.addEventListener('input',()=>{cs[k]=k==='name'?el.value:(parseFloat(el.value)||0);if(!cs.fga&&!cs.fta)cs.fga=1;store.set('pp.custom',cs);if(k==='name')renderPlayers();renderCall(compute());renderStats()});
+});
+renderTune();render();
+}
+</script>
+
+</body>
+</html>
