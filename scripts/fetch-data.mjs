@@ -3,8 +3,9 @@
 // 1. Lists this season's games, then fetches box scores for finished games it hasn't stored yet,
 //    newest first, staying inside the free plan's daily request limit.
 // 2. Saves every box score in data/boxscores.json, so earlier games are never fetched twice.
-// 3. Builds data/players.json (season averages + last 10 games for every player who has played)
-//    and data/updated.json (when this ran and how complete the data is).
+// 3. Builds data/players.json (season averages + last 10 games for every player who has played),
+//    data/results.json (last 30 days of final scores, to grade saved calls),
+//    data/schedule.json (the next 14 days of games) and data/updated.json (when this ran).
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import * as source from './sources/highlightly.mjs';
@@ -28,6 +29,7 @@ const store = await loadStore();
 if (process.argv.includes('--rebuild')) {
   const players = buildPlayers();
   await writeJson('players.json', players);
+  await writeJson('results.json', buildResults());
   console.log(`Rebuilt ${players.length} players from ${Object.keys(store.games).length} stored games. No API requests.`);
   process.exit(0);
 }
@@ -62,6 +64,8 @@ console.log(`Fetched ${fetched} box scores with ${source.requestsUsed} requests.
 await saveStore();
 const players = buildPlayers();
 await writeJson('players.json', players);
+await writeJson('results.json', buildResults());
+await writeJson('schedule.json', buildSchedule(games));
 const stillMissing = finished.filter(g => !store.games[g.id]).length;
 await writeJson('updated.json', {
   updated: now.toISOString(),
@@ -131,6 +135,40 @@ function buildPlayers() {
     });
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// Final box scores from the last 30 days, for grading saved calls on the page.
+// games: every stored final game, so the page can tell "didn't play" from "not played yet".
+// players: { playerId: [[date, points, minutes], ...] }, including 0-minute (did not play) rows.
+function buildResults() {
+  const from = isoDaysAgo(30);
+  const out = { from, games: [], players: {} };
+  const ids = Object.keys(store.games).filter(id => store.games[id].date >= from)
+    .sort((a, b) => store.games[a].date.localeCompare(store.games[b].date));
+  for (const id of ids) {
+    const g = store.games[id];
+    out.games.push({ date: g.date, home: g.home, away: g.away });
+    for (const arr of g.players) {
+      const pid = arr[COLS.indexOf('playerId')];
+      (out.players[pid] ??= []).push([g.date, arr[COLS.indexOf('pts')], arr[COLS.indexOf('min')]]);
+    }
+  }
+  return out;
+}
+
+// Games still to be played in the next 14 days, so "Save this call" can offer his next game.
+function buildSchedule(games) {
+  const today = easternToday(), until = isoDaysAgo(-14);
+  return games.filter(g => !g.finished && g.date >= today && g.date <= until)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map(g => ({ date: g.date, home: g.home, away: g.away }));
+}
+
+function easternToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(now); }
+function isoDaysAgo(n) {
+  const d = new Date(easternToday() + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
 }
 
 function round(n) { return Math.round(n * 10) / 10; }

@@ -33,3 +33,11 @@
 - Tap a player in either list to load him into the predictor.
 - The game logs in `players.json` now include rebounds, assists, steals and blocks.
 - Consistent scorers now requires 10+ points a game, so low scorers don't look steady just because they barely score.
+
+## Version 2, Step 5 (Dec 6, 2026)
+
+- "Save this call" under the prediction stores the player, game, the dials you picked, the call and the range. It offers his next games from the schedule, or "Another game…" for any date. Saving the same player and date again replaces the old call.
+- The nightly job now also writes `data/results.json` (the last 30 days of final scores) and `data/schedule.json` (the next 14 days of games).
+- "How my calls are doing" grades each call when its box score arrives: what he scored, the miss and whether it landed inside the range. It shows the average miss, whether you run high or low, and the share inside the range.
+- "Which dials you misjudge" groups the misses by each dial you picked, so you can see which ones to tune.
+- Calls are saved in this browser. Export my calls and Import calls move them to another device or keep a backup.

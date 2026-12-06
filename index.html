@@ -56,6 +56,36 @@ button{font:inherit;color:inherit;cursor:pointer}
 .linkbtn{border:0;background:none;padding:0;min-height:44px;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .linkbtn:hover{text-decoration-color:var(--ink)}
 .linkbtn:focus-visible,.board button:focus-visible{outline:2px solid var(--vol);outline-offset:2px}
+h3{font:700 22px/1.1 "Barlow Condensed",Inter,sans-serif;margin:0 0 6px}
+.savebox{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.saverow{display:flex;flex-wrap:wrap;align-items:end;gap:8px 10px}
+.saverow .flabel{flex-basis:100%}
+select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;flex:1 1 12rem}
+select:focus-visible,.savebtn:focus-visible,.reset:focus-visible{outline:2px solid var(--vol);outline-offset:2px}
+.other{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.other label{font-size:13px;color:var(--muted);display:grid;gap:3px;flex:1 1 9rem}
+.other input{min-height:44px}
+.savebtn{border:0;border-radius:999px;background:var(--vol);color:var(--onvol);font-weight:600;padding:10px 20px;min-height:44px}
+.savemsg{font-size:14px;margin:8px 0 0;color:var(--muted)}
+.savemsg b{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:12px;margin:16px 0 8px}
+.tile{background:var(--surface);border-radius:12px;padding:14px 16px}
+.tile .num{font-size:40px;font-weight:700}
+.tile span{display:block;color:var(--muted);font-size:14px}
+.misjudge{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.misjudge li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.misjudge li small{display:block;color:var(--muted);font-size:13px}
+.misjudge .lo{color:var(--vol);font-weight:600}.misjudge .hi{color:var(--eff);font-weight:600}
+.calltable td{vertical-align:middle}.calltable td:first-child{white-space:normal}
+.calltable small{display:block;color:var(--muted);font-size:12px}
+.calltable .del{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:44px;height:44px;font-size:18px;line-height:1}
+.calltable .del:hover{border-color:var(--ink)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;border:1px solid var(--line)}
+.pill.in{background:var(--eff);color:var(--bg);border-color:var(--eff)}
+.pill.out{border-color:var(--vol);color:var(--vol)}
+.iobar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.iobar .reset{margin-top:0}
+@media(prefers-reduced-motion:no-preference){.savebtn{transition:transform .12s,filter .12s}.savebtn:hover{transform:translateY(-1px);filter:brightness(1.05)}.savebtn:active{transform:translateY(0) scale(.97)}}
 .steady td{vertical-align:middle}.steady td:first-child{white-space:normal}
 .steady small{display:block;color:var(--muted);font-size:12px;font-weight:400}
 @media(prefers-reduced-motion:no-preference){.board button{transition:transform .12s,border-color .12s}.board button:hover{transform:translateY(-1px)}.board button:active{transform:translateY(0) scale(.98)}}
@@ -142,6 +172,18 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <p class="verdict" id="verdict"></p>
     <div class="fig" id="bridge"></div>
     <ul class="active" id="active"></ul>
+    <div class="savebox" id="saveBox">
+      <div class="saverow" id="saveRow">
+        <label class="flabel" for="gamePick">Which game?</label>
+        <select id="gamePick"></select>
+        <div class="other" id="otherGame" hidden>
+          <label>Game date<input id="gameDate" type="date"></label>
+          <label>Opponent<input id="gameOpp" type="text" placeholder="like MEM" maxlength="5" autocapitalize="characters"></label>
+        </div>
+        <button class="savebtn" id="saveCall" type="button">Save this call</button>
+      </div>
+      <p class="savemsg" id="saveMsg" role="status"></p>
+    </div>
   </div>
   <div class="dials" id="dials">
     <div class="mini"><span id="miniName"></span><span class="num" id="miniPred"></span></div>
@@ -188,6 +230,31 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <label class="bandctl">Counts as close: within ±<input class="dial" id="band" type="number" min="1" max="15" step="1" inputmode="numeric"> points of his average</label>
     <div class="scroll"><table class="steady" id="steady"></table></div>
     <p class="src" id="steadyNote"></p>
+  </div>
+</div></section>
+
+<section class="band" id="calls"><div class="wrap">
+  <div class="callshead">
+    <h2>How my calls are doing</h2>
+    <p class="sub" style="margin-top:0">Every saved call is checked against the real box score the morning after the game. Your calls are saved in this browser, so export them now and then as a backup.</p>
+  </div>
+  <div class="tiles" id="callSum"></div>
+  <div class="stats" style="border-top:0">
+    <div>
+      <h3>Which dials you misjudge</h3>
+      <p class="sub" style="margin-top:0"><b>Low</b> means he scored more than you called, so that option should push harder. <b>High</b> means it pushes too hard.</p>
+      <ul class="misjudge" id="byFactor"></ul>
+    </div>
+    <div>
+      <h3>Your calls</h3>
+      <div class="scroll"><table class="calltable" id="callList"></table></div>
+    </div>
+  </div>
+  <div class="iobar">
+    <button class="reset" id="exportCalls" type="button">Export my calls</button>
+    <button class="reset" id="importBtn" type="button">Import calls</button>
+    <input type="file" id="importCalls" accept="application/json,.json" hidden>
+    <span class="savemsg" id="ioMsg" role="status"></span>
   </div>
 </div></section>
 
@@ -463,11 +530,121 @@ function renderSteady(){
 }
 $('#band').addEventListener('input',ev=>{const n=parseInt(ev.target.value,10);if(n>=1&&n<=15){band=n;store.set('pp.band',n);renderSteady()}});
 
+/* ---- Call log: save a call, grade it against the box score, find the dials he misjudges ---- */
+let RESULTS=null,SCHEDULE=[];
+let calls=(store.get('pp.calls')||[]).filter(c=>c&&c.pid&&c.date&&isFinite(c.pred));
+const saveCalls=()=>store.set('pp.calls',calls);
+const r1=n=>Math.round(n*10)/10;
+const longDay=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+const todayLocal=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const missWords=m=>Math.abs(m)<0.5?'spot on':`${f1(Math.abs(m))} ${m>0?'low':'high'}`;
+
+function pickedFactors(){
+  const out=[];
+  FACTORS.forEach(f=>{
+    const i=state.sel[f.id],o=f.opts[i];
+    if(f.base){if(i!==f.def)out.push(`${f.label}: ${o.l}`);return}
+    if(f.mult){if(f.opts[i]&&FACTORS.find(x=>x.id==='out').opts[state.sel.out].v&&i!==f.def)out.push(`${f.label}: ${o.l}`);return}
+    if(o.v||o.e)out.push(`${f.label}: ${o.l}`);
+  });
+  return out;
+}
+function renderSave(){
+  const p=PLAYERS[state.player];
+  const row=$('#saveRow'),msg=$('#saveMsg');
+  if(!p||p.custom){row.hidden=true;msg.textContent='Custom players can’t be graded. Search for a real player to save a call.';return}
+  row.hidden=false;
+  const games=SCHEDULE.filter(g=>g.home===p.team||g.away===p.team).slice(0,5);
+  $('#gamePick').innerHTML=games.map(g=>{const home=g.home===p.team,opp=home?g.away:g.home;return`<option value="${g.date}|${esc(opp)}|${home?1:0}">${longDay(g.date)} ${home?'vs':'@'} ${esc(opp)}</option>`}).join('')+'<option value="other">Another game…</option>';
+  $('#otherGame').hidden=games.length>0;
+  if(!$('#gameDate').value)$('#gameDate').value=todayLocal();
+  if(!games.length)$('#gamePick').value='other';
+}
+$('#gamePick').addEventListener('change',()=>{$('#otherGame').hidden=$('#gamePick').value!=='other'});
+$('#saveCall').addEventListener('click',()=>{
+  const p=PLAYERS[state.player];if(!p||p.custom||!last)return;
+  let date,opp,home=null;const v=$('#gamePick').value;
+  if(v==='other'){date=$('#gameDate').value;opp=$('#gameOpp').value.trim().toUpperCase();if(!date){$('#saveMsg').textContent='Pick the game date first.';return}}
+  else{[date,opp,home]=v.split('|');home=home==='1'}
+  const call={id:Date.now(),savedAt:new Date().toISOString(),pid:+state.player.slice(1),name:p.name,team:p.team,date,opp,home,
+    picked:pickedFactors(),pred:r1(last.pred),lo:Math.round(last.lo),hi:Math.round(last.hi),usual:r1(last.base)};
+  const i=calls.findIndex(c=>c.pid===call.pid&&c.date===call.date);
+  if(i>=0)calls[i]=call;else calls.push(call);
+  saveCalls();renderCalls();
+  $('#saveMsg').innerHTML=`${i>=0?'Updated':'Saved'}: <b>${esc(p.name)}${opp?` ${home===false?'@':'vs'} ${esc(opp)}`:''}, ${longDay(date)}: ${f1(call.pred)} (${call.lo}–${call.hi})</b>. ${(g=>g.s==='graded'?`Already graded: he scored ${g.actual}.`:g.s==='dnp'?'He didn’t play that game.':date<todayLocal()?'It gets graded once that box score is stored.':'It gets graded the morning after the game.')(grade(call))}`;
+});
+
+function grade(c){
+  if(!RESULTS)return{s:'pending'};
+  const r=(RESULTS.players[c.pid]||[]).find(x=>x[0]===c.date);
+  if(r){if(!r[2])return{s:'dnp'};const actual=r[1],miss=actual-c.pred;return{s:'graded',actual,miss,inside:actual>=c.lo&&actual<=c.hi}}
+  if(RESULTS.games.some(g=>g.date===c.date&&(g.home===c.team||g.away===c.team)))return{s:'dnp'};
+  if(c.date<RESULTS.from)return{s:'old'};
+  return{s:'pending'};
+}
+function renderCalls(){
+  const rows=calls.map(c=>({c,g:grade(c)})).sort((a,b)=>b.c.date.localeCompare(a.c.date)||b.c.id-a.c.id);
+  const done=rows.filter(r=>r.g.s==='graded');
+  const pending=rows.filter(r=>r.g.s==='pending').length;
+  if(!done.length){
+    $('#callSum').innerHTML=`<div class="tile"><span class="num">${calls.length}</span><span>${calls.length===1?'call':'calls'} saved${pending?`, ${pending} waiting for the game`:''}. Grades show up here the morning after each game.</span></div>`;
+  }else{
+    const avgAbs=done.reduce((a,r)=>a+Math.abs(r.g.miss),0)/done.length,bias=done.reduce((a,r)=>a+r.g.miss,0)/done.length;
+    const inside=done.filter(r=>r.g.inside).length;
+    $('#callSum').innerHTML=`<div class="tile"><span class="num">${done.length}</span><span>calls graded${pending?` · ${pending} waiting`:''}</span></div>
+      <div class="tile"><span class="num">${f1(avgAbs)}</span><span>average miss, in points. Overall you run ${missWords(bias)}.</span></div>
+      <div class="tile"><span class="num">${Math.round(inside/done.length*100)}%</span><span>landed inside your range (${inside} of ${done.length})</span></div>`;
+  }
+  /* group the misses by every factor option he picked */
+  const groups=new Map();
+  const NONE='(none)';
+  for(const r of done){const keys=r.c.picked&&r.c.picked.length?r.c.picked:[NONE];for(const k of keys){if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r.g.miss)}}
+  const g=[...groups].map(([k,m])=>({k,n:m.length,avg:m.reduce((a,b)=>a+b,0)/m.length})).sort((a,b)=>Math.abs(b.avg)-Math.abs(a.avg));
+  $('#byFactor').innerHTML=g.length?g.map(x=>`<li>${x.k===NONE?'When you leave every dial at his usual':`When you pick <b>${esc(x.k)}</b>`}, you're <span class="${x.avg>=0?'lo':'hi'}">${Math.abs(x.avg)<0.5?'right on':`${f1(Math.abs(x.avg))} points ${x.avg>0?'low':'high'}`}</span> on average.<small>${x.n} graded call${x.n===1?'':'s'}${x.n<3?'. Wait for a few more before tuning this one.':''}</small></li>`).join('')
+    :'<li class="sub" style="border:0;padding:0">Once a few calls are graded, this shows which options you lean on too much or too little.</li>';
+  $('#callList').innerHTML=rows.length?`<thead><tr><th>Game</th><th>Call</th><th>Actual</th><th>Result</th><th></th></tr></thead><tbody>${rows.map(({c,g})=>{
+    let res;
+    if(g.s==='graded')res=`<span class="pill ${g.inside?'in':'out'}">${g.inside?'In range':'Missed'}</span><small>${missWords(g.miss)}</small>`;
+    else if(g.s==='dnp')res='<span class="pill">Didn’t play</span><small>not counted</small>';
+    else if(g.s==='old')res='<span class="pill">No result</span><small>too old to check</small>';
+    else res='<span class="pill">Waiting</span>';
+    return`<tr><td>${esc(c.name)}<small>${longDay(c.date)}${c.opp?` ${c.home===false?'@':'vs'} ${esc(c.opp)}`:''}</small></td><td>${f1(c.pred)}<small>${c.lo}–${c.hi}</small></td><td>${g.s==='graded'?g.actual:'–'}</td><td>${res}</td><td><button class="del" type="button" data-del="${c.id}" aria-label="Delete the call for ${esc(c.name)} on ${longDay(c.date)}">×</button></td></tr>`}).join('')}</tbody>`
+    :'<tbody><tr><td class="sub" style="border:0">No calls yet. Set up a player and tap <b>Save this call</b>.</td></tr></tbody>';
+}
+$('#callList').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-del]');if(!b)return;
+  const c=calls.find(x=>x.id===+b.dataset.del);if(!c)return;
+  if(!confirm(`Delete your call for ${c.name} on ${longDay(c.date)}? This can't be undone unless you've exported it.`))return;
+  calls=calls.filter(x=>x!==c);saveCalls();renderCalls();
+});
+$('#exportCalls').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify({app:'points-predictor',version:1,exported:new Date().toISOString(),calls},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`points-predictor-calls-${todayLocal()}.json`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $('#ioMsg').textContent=`Exported ${calls.length} call${calls.length===1?'':'s'}. Keep the file somewhere safe; Import brings them back.`;
+});
+$('#importBtn').addEventListener('click',()=>$('#importCalls').click());
+$('#importCalls').addEventListener('change',async ev=>{
+  const file=ev.target.files[0];ev.target.value='';if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());const list=Array.isArray(data)?data:data.calls;
+    if(!Array.isArray(list))throw new Error('no calls');
+    let added=0,had=0;
+    for(const c of list){
+      if(!c||!c.pid||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||!isFinite(c.pred))continue;
+      if(calls.some(x=>x.pid===c.pid&&x.date===c.date)){had++;continue}
+      calls.push({...c,picked:Array.isArray(c.picked)?c.picked.map(String):[]});added++;
+    }
+    saveCalls();renderCalls();
+    $('#ioMsg').textContent=`Imported ${added} call${added===1?'':'s'}${had?` (${had} already here)`:''}.`;
+  }catch(e){$('#ioMsg').textContent='That file isn’t a Points Predictor export. Use a file made with Export my calls.'}
+});
+
 function renderTune(){
   $('#tune').innerHTML=`<thead><tr><th>Factor</th><th>Option</th><th>Tickets %</th><th>Per ticket %</th></tr></thead><tbody>${FACTORS.filter(f=>!f.base).map(f=>f.opts.map((o,j)=>`<tr><td>${j===0?f.label:''}</td><td>${o.l}</td>${f.mult?`<td><input class="dial" type="number" step="0.1" data-t="${f.id}" data-j="${j}" data-k="m" value="${o.m}" aria-label="${f.label} ${o.l} multiplier"> ×</td><td></td>`:`<td><input class="dial" type="number" step="0.5" data-t="${f.id}" data-j="${j}" data-k="v" value="${o.v}" aria-label="${f.label} ${o.l} tickets"></td><td><input class="dial" type="number" step="0.5" data-t="${f.id}" data-j="${j}" data-k="e" value="${o.e}" aria-label="${f.label} ${o.l} per ticket"></td>`}</tr>`).join('')).join('')}</tbody>`;
 }
 function saveDials(){store.set('pp.dials',FACTORS.map(f=>f.opts.map(o=>({v:o.v,e:o.e,m:o.m}))))}
-function render(){renderPlayers();$('#customBox').hidden=!PLAYERS[state.player].custom;renderGroups();renderCall(compute());renderStats()}
+function render(){renderPlayers();$('#customBox').hidden=!PLAYERS[state.player].custom;renderGroups();renderCall(compute());renderStats();renderSave();$('#saveMsg').textContent=PLAYERS[state.player].custom?$('#saveMsg').textContent:''}
 
 document.addEventListener('click',ev=>{
   const pb=ev.target.closest('[data-p]');if(pb){pick(pb.dataset.p);return}
@@ -488,6 +665,8 @@ async function start(){
   try{
     const [players,info]=await Promise.all([fetch('data/players.json').then(r=>{if(!r.ok)throw r;return r.json()}),fetch('data/updated.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
     ALL=players;BY_ID=new Map(ALL.map(j=>['p'+j.id,j]));INFO=info;
+    const opt=f=>fetch(f).then(r=>r.ok?r.json():null).catch(()=>null);
+    [RESULTS,SCHEDULE]=await Promise.all([opt('data/results.json'),opt('data/schedule.json').then(s=>s||[])]);
     THROUGH_ISO=ALL.reduce((m,j)=>j.last10[0]&&j.last10[0].date>m?j.last10[0].date:m,'');THROUGH=day(THROUGH_ISO);
     recent=recent.filter(k=>BY_ID.has(k));recent.forEach(k=>usePlayer(BY_ID.get(k)));
     let first=recent[0];
@@ -503,7 +682,7 @@ async function start(){
   }catch(e){
     $('#asof').textContent="Couldn't load the stats. Check your connection, or use Custom player.";
   }
-  renderTune();render();renderLeaders();renderSteady();
+  renderTune();render();renderLeaders();renderSteady();renderCalls();
 }
 start();
 }
