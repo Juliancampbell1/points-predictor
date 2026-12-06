@@ -19,3 +19,9 @@
 
 - A nightly GitHub Action ("Nightly data", 4 AM Central, or run by hand from the Actions tab) pulls box scores from Highlightly and writes `data/players.json` (every player's season averages and last 10 games) and `data/updated.json`.
 - The free plan allows 100 requests a day, so the season so far fills in over about 4 nights (all games by about Dec 10). After that, each night adds the newest games.
+
+## Version 2, Step 3 (Dec 6, 2026)
+
+- A "Find a player" search box replaces the Brunson and Luka buttons. Type part of a name or a team (accents and capitals don't matter), and his season and last-5 numbers load into the predictor and the tables.
+- Your last 5 picks stay as quick buttons (saved in this browser). Custom player still works for typing in numbers by hand.
+- A "Stats as of" line shows how fresh the data is, and says when earlier games are still filling in.

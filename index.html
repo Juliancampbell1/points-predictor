@@ -33,6 +33,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip:hover{border-color:var(--ink)}
 .chip:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid var(--vol);outline-offset:2px}
+.finder{display:grid;gap:8px;flex:1 1 20rem;max-width:32rem}
+.flabel{font-weight:600;font-size:14px}
+.combo{position:relative}
+.combo input{min-height:44px;padding:10px 14px}
+.combo ul{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:10;margin:0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgb(0 0 0/.12);max-height:min(60vh,26rem);overflow-y:auto}
+.combo li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:8px;cursor:pointer}
+.combo li span{color:var(--muted);font-size:13px;white-space:nowrap}
+.combo li[aria-selected=true],.combo li:hover{background:var(--surface)}
+.combo li[aria-disabled=true]{cursor:default;color:var(--muted);background:none}
+.asof{font-size:13px;color:var(--muted);margin:0}
+@media(prefers-reduced-motion:no-preference){.chip{transition:transform .12s,border-color .12s}.chip:hover{transform:translateY(-1px)}.chip:active{transform:translateY(0) scale(.97)}}
 .main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 @media(min-width:900px){.main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.pic{position:sticky;top:16px;align-self:start;order:2}.dials{order:1}}
 .pic{background:var(--surface);border-radius:14px;padding:22px}
@@ -94,7 +105,15 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 
 <section class="band"><div class="wrap top">
   <div><h1>Points Predictor</h1><p class="sub">Points = tickets × points per ticket. Pick a player, set what's different tonight, and see which side wins.</p></div>
-  <div class="players" id="players"></div>
+  <div class="finder">
+    <label class="flabel" for="q">Find a player</label>
+    <div class="combo">
+      <input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name or team, like Brunson or NY">
+      <ul id="qlist" role="listbox" aria-label="Matching players" hidden></ul>
+    </div>
+    <div class="players" id="players" role="group" aria-label="Recent players"></div>
+    <p class="asof" id="asof">Loading stats…</p>
+  </div>
 </div></section>
 
 <section class="band" style="padding-top:8px"><div class="wrap main">
@@ -133,7 +152,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <p class="src" id="src"></p>
   </div>
   <div>
-    <h2>Last 5 games</h2>
+    <h2 id="lastHead">Last 5 games</h2>
     <p class="sub" style="margin-top:0">Points per game. The black tick is his season average.</p>
     <div class="games" id="games"></div>
   </div>
@@ -162,14 +181,19 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const f1=n=>(Math.round(n*10)/10).toFixed(1);
 const f2=n=>(Math.round(n*100)/100).toFixed(2);
 const sgn=n=>(n>=0?'+':'−')+f1(Math.abs(n));
-const AS_OF='Dec 2, 2026';
-const PLAYERS={
-  brunson:{name:'Jalen Brunson',short:'Brunson',team:'Knicks',season:{g:21,min:34.6,pts:25.9,fga:21.1,fta:6.3,to:2.1},
-    last5:[{d:'Dec 1',o:'@ CHI',min:35,pts:27,fga:30,fta:0,to:1},{d:'Nov 29',o:'vs ATL',min:31,pts:20,fga:17,fta:4,to:2},{d:'Nov 27',o:'vs MIA',min:40,pts:27,fga:19,fta:10,to:5},{d:'Nov 25',o:'vs CLE',min:36,pts:19,fga:22,fta:6,to:2},{d:'Nov 22',o:'vs IND',min:32,pts:22,fga:18,fta:7,to:4}]},
-  luka:{name:'Luka Dončić',short:'Luka',team:'Lakers',season:{g:19,min:691/19,pts:681/19,fga:484/19,fta:178/19,to:93/19},
-    last5:[{d:'Nov 30',o:'@ HOU',min:37,pts:26,fga:26,fta:6,to:5},{d:'Nov 29',o:'@ MEM',min:36,pts:38,fga:27,fta:6,to:4},{d:'Nov 27',o:'@ SA',min:39,pts:31,fga:31,fta:3,to:3},{d:'Nov 23',o:'vs UTA',min:33,pts:28,fga:24,fta:10,to:4},{d:'Nov 20',o:'vs SAC',min:36,pts:25,fga:18,fta:6,to:6}]},
-  custom:{name:'Custom player',short:'Custom',custom:true}
-};
+/* Players come from data/players.json, refreshed every night by the "Nightly data" GitHub Action.
+   PLAYERS holds the ones loaded into the page so far (key "p<id>"), plus the custom player. */
+const PLAYERS={custom:{name:'Custom player',short:'Custom',custom:true}};
+let ALL=[],BY_ID=new Map(),INFO=null,THROUGH='';
+const SUFFIX=/^(jr\.?|sr\.?|ii|iii|iv|v)$/i;
+const shortName=n=>{const w=n.split(' ').filter(x=>!SUFFIX.test(x));return w.length>1?w[w.length-1]:n};
+const day=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+function toPlayer(j){
+  return{name:j.name,short:shortName(j.name),team:j.team,
+    season:{g:j.season.games,min:j.season.min,pts:j.season.pts,fga:j.season.fga,fta:j.season.fta,to:j.season.tov},
+    last5:j.last10.slice(0,5).map(g=>({d:day(g.date),o:(g.home?'vs ':'@ ')+g.opp,min:g.min,pts:g.pts,fga:g.fga,fta:g.fta,to:g.tov}))};
+}
+function usePlayer(j){const k='p'+j.id;if(!PLAYERS[k])PLAYERS[k]=toPlayer(j);return k}
 const FACTORS=[
   {id:'mode',label:'Starting point',help:'Which numbers count as "usual" for him.',base:true,opts:[{l:'Season'},{l:'Last 5'},{l:'Blend',s:'half and half'}],def:0},
   {id:'out',label:'Teammate out',help:'His tickets get handed out. The star takes the biggest share, not all of it.',opts:[{l:'Nobody',v:0,e:0},{l:'Role player',v:3,e:0},{l:'Starting big',v:5,e:-3},{l:'Second scorer',v:12,e:-4},{l:'Scoring big',s:'2nd scorer + starting centre',v:15,e:-6}],def:0},
@@ -187,9 +211,9 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 const saved=store.get('pp.dials');
 if(saved&&saved.length===FACTORS.length)FACTORS.forEach((f,i)=>f.opts.forEach((o,j)=>{const s=saved[i]&&saved[i][j];if(s){o.v=s.v;o.e=s.e;o.m=s.m}}));
 const cs=store.get('pp.custom')||{name:'Custom player',pts:20,fga:16,fta:5,to:2,min:32};
-const state={player:'brunson',sel:{}};
+const state={player:'custom',sel:{}};
 FACTORS.forEach(f=>state.sel[f.id]=f.def);
-state.sel.out=4; /* opening example: Brunson with a scoring big out, the scenario from the lesson */
+let recent=(store.get('pp.recent')||[]).filter(k=>typeof k==='string');
 
 const avg=(rows,k)=>rows.reduce((a,r)=>a+r[k],0)/rows.length;
 function lines(p){
@@ -197,6 +221,7 @@ function lines(p){
   const l=p.last5;return{season:p.season,last5:{min:avg(l,'min'),pts:avg(l,'pts'),fga:avg(l,'fga'),fta:avg(l,'fta'),to:avg(l,'to')}};
 }
 const tix=s=>s.fga+0.44*s.fta;
+const ppt=s=>tix(s)>0?s.pts/tix(s):0;
 function baseLine(p){
   const L=lines(p);const m=p.custom?0:state.sel.mode;
   if(m===1)return L.last5;
@@ -205,7 +230,7 @@ function baseLine(p){
 }
 function compute(){
   const p=PLAYERS[state.player],b=baseLine(p);
-  const bt=tix(b),bppt=b.pts/bt;
+  const bt=tix(b),bppt=ppt(b);
   const castM=FACTORS.find(f=>f.id==='cast').opts[state.sel.cast].m;
   let v=0,e=0;const act=[];
   FACTORS.forEach(f=>{
@@ -218,14 +243,60 @@ function compute(){
   const nt=bt*(1+v/100),nppt=bppt*(1+e/100),pred=nt*nppt;
   const volEff=bppt*(nt-bt),effEff=nt*(nppt-bppt);
   let spread=pred*0.15;
-  if(!p.custom){const pts=p.last5.map(r=>r.pts),m=avg(p.last5,'pts');const sd=Math.sqrt(pts.reduce((a,x)=>a+(x-m)**2,0)/(pts.length-1));spread=Math.max(3,sd*pred/Math.max(m,1))}
+  if(!p.custom&&p.last5.length>1){const pts=p.last5.map(r=>r.pts),m=avg(p.last5,'pts');const sd=Math.sqrt(pts.reduce((a,x)=>a+(x-m)**2,0)/(pts.length-1));spread=Math.max(3,sd*pred/Math.max(m,1))}
   const to=b.to*(1+(v>0?1.2:1)*v/100);
   return{p,b,bt,bppt,nt,nppt,pred,volEff,effEff,base:b.pts,lo:Math.max(0,pred-spread),hi:pred+spread,v,e,act,to};
 }
 
 function renderPlayers(){
-  $('#players').innerHTML=Object.entries(PLAYERS).map(([k,p])=>`<button class="chip" type="button" data-p="${k}" aria-pressed="${state.player===k}">${esc(p.custom?cs.name||'Custom':p.name)}</button>`).join('');
+  const keys=[...recent.filter(k=>PLAYERS[k]),'custom'];
+  $('#players').innerHTML=keys.map(k=>{const p=PLAYERS[k];return`<button class="chip" type="button" data-p="${k}" aria-pressed="${state.player===k}">${esc(p.custom?cs.name||'Custom player':p.name)}</button>`}).join('');
 }
+function pick(k){
+  state.player=k;
+  if(k!=='custom'){recent=[k,...recent.filter(x=>x!==k)].slice(0,5);store.set('pp.recent',recent)}
+  render();
+}
+
+/* Search: ignores accents and capitals, so "doncic", "Dončić" and "LAL" all work. */
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function search(q){
+  const words=norm(q).split(/[\s,.'-]+/).filter(Boolean);if(!words.length)return[];
+  const hits=[];
+  for(const j of ALL){
+    const n=norm(j.name),parts=n.split(/[\s'-]+/),team=norm(j.team);
+    if(!words.every(w=>team===w||parts.some(x=>x.startsWith(w))||(w.length>=3&&n.includes(w))))continue;
+    let score=0;for(const w of words){if(parts.some(x=>x.startsWith(w)))score+=2;if(team===w)score+=1}
+    hits.push({j,score});
+  }
+  return hits.sort((a,b)=>b.score-a.score||b.j.season.min-a.j.season.min).slice(0,8).map(h=>h.j);
+}
+const q=$('#q'),list=$('#qlist');let results=[],active=-1;
+function showList(){
+  const text=q.value.trim();
+  if(!text||!ALL.length){closeList();return}
+  results=search(text);active=results.length?0:-1;
+  list.innerHTML=results.length?results.map((j,i)=>`<li role="option" id="opt${i}" data-i="${i}" aria-selected="${i===active}"><b>${esc(j.name)}</b><span>${esc(j.team)} · ${f1(j.season.pts)} pts · ${j.season.games} games</span></li>`).join('')
+    :`<li role="option" aria-disabled="true">No player matches “${esc(text)}”. Try a last name, or a team like LAL.</li>`;
+  list.hidden=false;q.setAttribute('aria-expanded','true');setActive(active);
+}
+function setActive(i){
+  active=i;[...list.querySelectorAll('[data-i]')].forEach(li=>li.setAttribute('aria-selected',+li.dataset.i===i));
+  if(i>=0){q.setAttribute('aria-activedescendant','opt'+i);list.querySelector('#opt'+i)?.scrollIntoView({block:'nearest'})}else q.removeAttribute('aria-activedescendant');
+}
+function closeList(){list.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant');active=-1}
+function choose(i){const j=results[i];if(!j)return;q.value='';closeList();pick(usePlayer(j))}
+q.addEventListener('input',showList);
+q.addEventListener('focus',()=>{if(q.value.trim())showList()});
+q.addEventListener('keydown',ev=>{
+  if(ev.key==='ArrowDown'){ev.preventDefault();if(list.hidden)showList();else if(results.length)setActive((active+1)%results.length)}
+  else if(ev.key==='ArrowUp'){ev.preventDefault();if(results.length)setActive((active-1+results.length)%results.length)}
+  else if(ev.key==='Enter'){if(!list.hidden&&active>=0){ev.preventDefault();choose(active)}}
+  else if(ev.key==='Escape'){if(!list.hidden){ev.preventDefault();closeList()}}
+});
+q.addEventListener('blur',()=>setTimeout(closeList,150));
+list.addEventListener('mousedown',ev=>ev.preventDefault()); /* keep focus in the box until the pick lands */
+list.addEventListener('click',ev=>{const li=ev.target.closest('[data-i]');if(li)choose(+li.dataset.i)});
 function renderGroups(){
   const p=PLAYERS[state.player];
   $('#groups').innerHTML=FACTORS.map(f=>{
@@ -287,17 +358,23 @@ const ro=new ResizeObserver(drawBridge);ro.observe($('#bridge'));
 
 function renderStats(){
   const p=PLAYERS[state.player],L=lines(p);
-  const cols=[['Season',L.season]];if(L.last5)cols.push(['Last 5',L.last5]);
-  const rows=[['Minutes',s=>f1(s.min)],['Points',s=>f1(s.pts)],['FGA',s=>f1(s.fga)],['FTA',s=>f1(s.fta)],['Turnovers',s=>f1(s.to)],['Tickets',s=>f1(tix(s))],['Points per ticket',s=>f2(s.pts/tix(s))],['True shooting',s=>Math.round(s.pts/tix(s)/2*1000)/10+'%']];
+  const n=p.last5?p.last5.length:5,lastLabel=`Last ${n}`;
+  $('#lastHead').textContent=n===1?'Last game':`Last ${n} games`;
+  const cols=[['Season',L.season]];if(L.last5)cols.push([lastLabel,L.last5]);
+  const rows=[['Minutes',s=>f1(s.min)],['Points',s=>f1(s.pts)],['FGA',s=>f1(s.fga)],['FTA',s=>f1(s.fta)],['Turnovers',s=>f1(s.to)],['Tickets',s=>f1(tix(s))],['Points per ticket',s=>f2(ppt(s))],['True shooting',s=>Math.round(ppt(s)/2*1000)/10+'%']];
   $('#statTable').innerHTML=`<thead><tr><th></th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td>${cols.map(c=>`<td>${r[1](c[1])}</td>`).join('')}</tr>`).join('')}</tbody>`;
-  if(!L.last5){$('#insight').textContent='Your numbers only. Add a game log by asking Claude to load this player.';$('#games').innerHTML='<p class="sub">No game log for a custom player.</p>';$('#src').textContent='';return}
-  const st=tix(L.season),lt=tix(L.last5),sp=L.season.pts/st,lp=L.last5.pts/lt;
+  if(!L.last5){$('#insight').textContent='Your numbers only. To use real stats, search for the player above.';$('#games').innerHTML='<p class="sub">No game log for a custom player.</p>';$('#src').textContent='';return}
+  const st=tix(L.season),lt=tix(L.last5),sp=ppt(L.season),lp=ppt(L.last5);
   const tWord=Math.abs(lt-st)<1?`about the same tickets (${f1(lt)} vs ${f1(st)})`:`${lt>st?'more':'fewer'} tickets (${f1(lt)} vs ${f1(st)})`;
   const pWord=Math.abs(lp-sp)<.03?`each ticket worth about the same (${f2(lp)})`:`each ticket worth ${f2(lp)}, ${lp<sp?'down':'up'} from ${f2(sp)}`;
-  $('#insight').textContent=`${p.short}'s last 5: ${tWord}, ${pWord}. ${Math.abs(lp-sp)>=Math.abs(lt-st)/st*sp?'Efficiency is what moved.':'Volume is what moved.'}`;
+  let moved;
+  if(L.season.g<=n)moved=`These are all the games we have for him so far, so season and ${lastLabel.toLowerCase()} match until earlier games load.`;
+  else if(Math.abs(lt-st)<1&&Math.abs(lp-sp)<.03)moved='Neither side moved much.';
+  else moved=Math.abs(lp-sp)>=Math.abs(lt-st)/Math.max(st,0.1)*sp?'Efficiency is what moved.':'Volume is what moved.';
+  $('#insight').textContent=`${p.short}'s ${lastLabel.toLowerCase()}: ${tWord}, ${pWord}. ${moved}`;
   const mx=Math.max(...p.last5.map(g=>g.pts),L.season.pts)*1.1;
   $('#games').innerHTML=p.last5.map(g=>`<div class="game"><span class="d">${g.d}</span><span>${g.o}</span><span class="bar"><i style="width:${g.pts/mx*100}%"></i><b style="left:${L.season.pts/mx*100}%"></b></span><span class="p">${g.pts}</span></div>`).join('');
-  $('#src').innerHTML=`Source: <a href="https://www.espn.com/nba/player/gamelog/_/id/${state.player==='luka'?'3945274/luka-doncic':'3934672/jalen-brunson'}">ESPN game log</a>, as of ${AS_OF}. ${L.season.g} games played. Numbers are typed in and don't update on their own.`;
+  $('#src').textContent=`Source: Highlightly box scores, games through ${THROUGH}. ${p.name} (${p.team}) has played ${L.season.g} game${L.season.g===1?'':'s'} so far in our data. Updates every night.`;
 }
 function renderTune(){
   $('#tune').innerHTML=`<thead><tr><th>Factor</th><th>Option</th><th>Tickets %</th><th>Per ticket %</th></tr></thead><tbody>${FACTORS.filter(f=>!f.base).map(f=>f.opts.map((o,j)=>`<tr><td>${j===0?f.label:''}</td><td>${o.l}</td>${f.mult?`<td><input class="dial" type="number" step="0.1" data-t="${f.id}" data-j="${j}" data-k="m" value="${o.m}" aria-label="${f.label} ${o.l} multiplier"> ×</td><td></td>`:`<td><input class="dial" type="number" step="0.5" data-t="${f.id}" data-j="${j}" data-k="v" value="${o.v}" aria-label="${f.label} ${o.l} tickets"></td><td><input class="dial" type="number" step="0.5" data-t="${f.id}" data-j="${j}" data-k="e" value="${o.e}" aria-label="${f.label} ${o.l} per ticket"></td>`}</tr>`).join('')).join('')}</tbody>`;
@@ -306,7 +383,7 @@ function saveDials(){store.set('pp.dials',FACTORS.map(f=>f.opts.map(o=>({v:o.v,e
 function render(){renderPlayers();$('#customBox').hidden=!PLAYERS[state.player].custom;renderGroups();renderCall(compute());renderStats()}
 
 document.addEventListener('click',ev=>{
-  const pb=ev.target.closest('[data-p]');if(pb){state.player=pb.dataset.p;render();return}
+  const pb=ev.target.closest('[data-p]');if(pb){pick(pb.dataset.p);return}
   const fb=ev.target.closest('[data-f]');if(fb){state.sel[fb.dataset.f]=+fb.dataset.i;renderGroups();renderCall(compute());return}
 });
 $('#tune').addEventListener('input',ev=>{
@@ -318,7 +395,28 @@ $('#reset').addEventListener('click',()=>{const d=JSON.parse(DEFAULT_DIALS);FACT
   const el=$('#c_'+k);el.value=cs[k];
   el.addEventListener('input',()=>{cs[k]=k==='name'?el.value:(parseFloat(el.value)||0);if(!cs.fga&&!cs.fta)cs.fga=1;store.set('pp.custom',cs);if(k==='name')renderPlayers();renderCall(compute());renderStats()});
 });
-renderTune();render();
+async function start(){
+  try{
+    const [players,info]=await Promise.all([fetch('data/players.json').then(r=>{if(!r.ok)throw r;return r.json()}),fetch('data/updated.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
+    ALL=players;BY_ID=new Map(ALL.map(j=>['p'+j.id,j]));INFO=info;
+    THROUGH=day(ALL.reduce((m,j)=>j.last10[0]&&j.last10[0].date>m?j.last10[0].date:m,''));
+    recent=recent.filter(k=>BY_ID.has(k));recent.forEach(k=>usePlayer(BY_ID.get(k)));
+    let first=recent[0];
+    if(!first){ /* first visit: Brunson with a scoring big out, the scenario from the lesson */
+      const b=ALL.find(j=>norm(j.name)==='jalen brunson');
+      if(b){first=usePlayer(b);state.sel.out=4}else if(ALL.length)first=usePlayer(ALL[0]);
+    }
+    if(first){state.player=first;if(!recent.includes(first))recent=[first,...recent].slice(0,5)}
+    const when=info?new Date(info.updated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+    let msg=`Stats as of ${THROUGH} games${when?` (updated ${when})`:''}. ${ALL.length} players.`;
+    if(info&&info.gamesStillToFetch>0)msg+=` Season numbers are still filling in: ${info.gamesStillToFetch} earlier games load over the next few nights.`;
+    $('#asof').textContent=msg;
+  }catch(e){
+    $('#asof').textContent="Couldn't load the stats. Check your connection, or use Custom player.";
+  }
+  renderTune();render();
+}
+start();
 }
 </script>
 
