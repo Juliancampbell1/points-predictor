@@ -36,6 +36,7 @@ Research two or three NBA stats sources and show Dijon a short comparison: cost,
 
 ## Step 3: Player lookup
 
+- Data is in `data/players.json` (built in Step 2). Names come without accents ("Luka Doncic"), so make the search ignore accents and case, so "Dončić" and "doncic" both find him.
 - Replace the hard-coded Brunson and Luka buttons with a search box: type part of any name, pick the player, and his season and last-5 numbers load into the predictor and the stats tables.
 - Keep the custom-player option for entering numbers by hand.
 - Show "Stats as of ..." from `updated.json`.
