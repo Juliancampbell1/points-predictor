@@ -83,6 +83,22 @@ select:focus-visible,.savebtn:focus-visible,.reset:focus-visible{outline:2px sol
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;border:1px solid var(--line)}
 .pill.in{background:var(--eff);color:var(--bg);border-color:var(--eff)}
 .pill.out{border-color:var(--vol);color:var(--vol)}
+.whybox{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.whybox b.v{color:var(--vol)}.whybox b.e{color:var(--eff)}
+.whysum{margin:8px 0 0;font-weight:500;max-width:70ch}
+.whysum small{display:block;font-weight:400;color:var(--muted)}
+.whylist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.whylist li{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.whyhead{display:flex;justify-content:space-between;gap:4px 10px;align-items:baseline;flex-wrap:wrap}
+.whyhead small{display:block;color:var(--muted);font-size:13px}
+.whycause{margin:8px 0 10px;font-size:15px}
+.whybars{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3em;gap:6px 8px;align-items:center;font-size:13px}
+.whybars .track{position:relative;height:12px}
+.whybars .track::before{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.whybars i{position:absolute;top:0;bottom:0;border-radius:3px}
+.whybars i.v{background:var(--vol)}.whybars i.e{background:var(--eff)}
+.whybars b{text-align:right;font-variant-numeric:tabular-nums}
+.whyfacts{display:block;color:var(--muted);font-size:12px;margin-top:10px}
 .iobar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
 .iobar .reset{margin-top:0}
 @media(prefers-reduced-motion:no-preference){.steps button{transition:border-color .12s}}
@@ -313,6 +329,12 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
       <h3>Your calls</h3>
       <div class="scroll"><table class="calltable" id="callList"></table></div>
     </div>
+  </div>
+  <div class="whybox">
+    <h3>Why it missed</h3>
+    <p class="sub" style="margin-top:0">After each game the miss gets split the same way as the call: <b class="v">minutes</b> and <b class="v">shots per minute</b> (volume), then <b class="e">points per ticket</b> (efficiency). The biggest piece names the cause.</p>
+    <p class="whysum" id="whySum"></p>
+    <ul class="whylist" id="whyList"></ul>
   </div>
   <div class="iobar">
     <button class="reset" id="exportCalls" type="button">Export my calls</button>
@@ -642,7 +664,8 @@ $('#saveCall').addEventListener('click',()=>{
   const{date,opp,home}=gm;
   const call={id:Date.now(),savedAt:new Date().toISOString(),pid:+state.player.slice(1),name:p.name,team:p.team,date,opp,home,
     read:numIn('#myRead'),pick:numIn('#myPick'),match:r1(compute(MATCHUP).pred),
-    picked:pickedFactors(),pred:r1(last.pred),lo:Math.round(last.lo),hi:Math.round(last.hi),usual:r1(last.base)};
+    picked:pickedFactors(),pred:r1(last.pred),lo:Math.round(last.lo),hi:Math.round(last.hi),usual:r1(last.base),
+    exp:expected(last)};
   const i=calls.findIndex(c=>c.pid===call.pid&&c.date===call.date);
   if(i>=0)calls[i]=call;else calls.push(call);
   saveCalls();renderCalls();
@@ -709,6 +732,83 @@ $('#myPick').addEventListener('keydown',ev=>{if(ev.key==='Enter')goStep(3)});
 ['#gamePick','#gameDate','#gameOpp'].forEach(s=>$(s).addEventListener('input',renderRead));
 $('#newCall').addEventListener('click',()=>{$('#myRead').value='';$('#myPick').value='';pickTouched=false;$('#saveMsg').textContent='';goStep(1);$('#myRead').focus()});
 
+/* ---- Why it missed: split the miss into minutes, shots per minute and points per ticket ---- */
+/* What the call expected. Blowout risk and a minutes limit work through minutes, so they shrink the expected minutes too. */
+function expected(r){
+  const minDials=['blow','health'].reduce((a,id)=>{const f=FACTORS.find(x=>x.id===id);return a+(f.opts[state.sel[id]].v||0)},0);
+  return{min:r1(r.b.min*(1+minDials/100)),tix:r1(r.nt),ppt:Math.round(r.nppt*1000)/1000,tov:r1(r.to)};
+}
+const WHY_TIPS={
+  'Blowout':'Set Blowout risk higher when one team is clearly stronger. Stars sit the fourth quarter.',
+  'Left early':'Nothing to tune here. Check the injury report the next morning.',
+  'Extra minutes':'Close games and overtime add minutes. Hard to call ahead of time.',
+  'Stopped shooting':'Look for a teammate coming back or a new role taking his shots, and use Teammate returning.',
+  'Took over':'Someone else\'s shots went to him. Check whether a teammate was out that you didn\'t set.',
+  'Cold shooting or tough defence':'If this keeps happening against good defences, make Elite defence push harder in Tune the dials.',
+  'Hot night':'Hard to predict. If it keeps happening, his usual may be out of date, so try Last 5 as the starting point.'
+};
+function explain(c){
+  if(!RESULTS)return null;
+  const row=(RESULTS.players[c.pid]||[]).find(x=>x[0]===c.date);
+  if(!row||row.length<6||!row[2])return null;
+  const[,pts,min,fga,fta,tov,team]=row;
+  let e=c.exp;
+  if(!e){ /* calls saved before this existed: use his season numbers */
+    const j=BY_ID.get('p'+c.pid);if(!j)return null;const t=j.season.fga+0.44*j.season.fta;
+    e={min:j.season.min,tix:t,ppt:t?c.pred/t:0,tov:j.season.tov};
+  }
+  if(!e.min||!e.tix)return null;
+  const at=fga+0.44*fta,appt=at?pts/at:0,rate=e.tix/e.min;
+  const minP=e.ppt*rate*(min-e.min),volP=e.ppt*(at-e.tix),rateP=volP-minP,effP=at*(appt-e.ppt);
+  const tm=team||c.team,gm=RESULTS.games.find(x=>x.date===c.date&&(x.home===tm||x.away===tm));
+  const margin=gm&&Number.isFinite(gm.hs)?(gm.home===tm?gm.hs-gm.as:gm.as-gm.hs):null;
+  const miss=pts-c.pred,dir=Math.sign(miss)||1;
+  const parts=[{k:'min',l:'Minutes',c:'v',v:minP},{k:'rate',l:'Shots per minute',c:'v',v:rateP},{k:'eff',l:'Points per ticket',c:'e',v:effP}];
+  const main=parts.filter(p=>Math.sign(p.v)===dir).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v))[0]||parts[0];
+  const ts=x=>Math.round(x/2*1000)/10;
+  const gameWord=margin===null?'game':`${Math.abs(margin)}-point ${margin>0?'win':'loss'}`;
+  let cause,text;
+  if(Math.abs(miss)<3){cause='Close call';text='Within 3 points. The pieces below still show what moved.'}
+  else if(main.k==='min'&&dir<0){
+    if(margin!==null&&Math.abs(margin)>=20){cause='Blowout';text=`His team ${margin>0?'won':'lost'} by ${Math.abs(margin)}, so he played ${min} minutes instead of about ${Math.round(e.min)}.`}
+    else{cause='Left early';text=`He played ${min} minutes instead of about ${Math.round(e.min)}, in a ${gameWord} that wasn't a blowout. Check whether he got hurt or had foul trouble.`}
+  }
+  else if(main.k==='min'){cause='Extra minutes';text=`He played ${min} minutes instead of about ${Math.round(e.min)}${margin!==null&&Math.abs(margin)<=5?`, in a close ${gameWord} (maybe overtime)`:''}.`}
+  else if(main.k==='rate'){
+    const pct=Math.round((at/min/rate-1)*100),exp=rate*min;
+    if(dir<0){cause='Stopped shooting';text=`He played his minutes but took ${f1(at)} tickets when about ${f1(exp)} were expected: ${Math.abs(pct)}% fewer shots per minute.`}
+    else{cause='Took over';text=`He took ${f1(at)} tickets when about ${f1(exp)} were expected: ${pct}% more shots per minute.`}
+  }
+  else if(dir<0){
+    cause='Cold shooting or tough defence';
+    text=`The shots came, but each ticket was worth ${f2(appt)} instead of ${f2(e.ppt)} (${ts(appt)}% true shooting). The box score can't tell a slump from good defending.`;
+    if((c.picked||[]).includes('Opponent defence: Elite'))text+=' You had already set Elite defence, so it was even colder than that.';
+  }
+  else{cause='Hot night';text=`Each ticket was worth ${f2(appt)} instead of ${f2(e.ppt)} (${ts(appt)}% true shooting).`}
+  if(tov>=e.tov+3)text+=` Also ${tov} turnovers (about ${f1(e.tov)} expected): tickets worth zero.`;
+  return{cause,text,parts,pts,min,at,appt,tov,e,margin,miss};
+}
+function renderWhy(rows){
+  const done=rows.filter(r=>r.g.s==='graded').map(r=>({c:r.c,w:explain(r.c)})).filter(x=>x.w);
+  if(!done.length){
+    $('#whySum').textContent=RESULTS&&rows.some(r=>r.g.s==='graded')?'Details show up after the next nightly data run.':'Once a call is graded, this shows what moved his points: minutes, shots or shooting.';
+    $('#whyList').innerHTML='';return;
+  }
+  const big=done.filter(x=>x.w.cause!=='Close call'),count=new Map();
+  for(const x of big)count.set(x.w.cause,(count.get(x.w.cause)||0)+1);
+  const ranked=[...count].sort((a,b)=>b[1]-a[1]);
+  $('#whySum').innerHTML=big.length?`Your misses of 3+ points: ${ranked.map(([k,n])=>`<b>${esc(k)}</b> ×${n}`).join(' · ')}.<small>${esc(WHY_TIPS[ranked[0][0]]||'')}${big.length<3?' Wait for a few more before changing anything.':''}</small>`
+    :`All ${done.length} graded call${done.length===1?' was':'s were'} within 3 points.`;
+  $('#whyList').innerHTML=done.slice(0,8).map(({c,w})=>{
+    const scale=Math.max(1,...w.parts.map(p=>Math.abs(p.v)));
+    const bars=w.parts.map(p=>{const wd=Math.min(50,Math.abs(p.v)/scale*50);return`<span>${p.l}</span><span class="track"><i class="${p.c}" style="left:${p.v<0?50-wd:50}%;width:${wd}%"></i></span><b>${sgn(p.v)}</b>`}).join('');
+    return`<li><div class="whyhead"><div><b>${esc(c.name)}</b><small>${longDay(c.date)}${c.opp?` ${c.home===false?'@':'vs'} ${esc(c.opp)}`:''} · called ${f1(c.pred)}, scored ${w.pts}</small></div><span class="pill ${Math.abs(w.miss)<3?'in':'out'}">${missWords(w.miss)}</span></div>
+      <p class="whycause"><b>${esc(w.cause)}.</b> ${esc(w.text)}</p>
+      <div class="whybars" role="img" aria-label="Minutes ${sgn(w.parts[0].v)}, shots per minute ${sgn(w.parts[1].v)}, points per ticket ${sgn(w.parts[2].v)} points">${bars}</div>
+      <small class="whyfacts">${w.min} min (expected ${Math.round(w.e.min)}) · ${f1(w.at)} tickets (expected ${f1(w.e.tix)}) · ${f2(w.appt)} per ticket (expected ${f2(w.e.ppt)}) · ${w.tov} turnover${w.tov===1?'':'s'} (expected ${f1(w.e.tov)})${w.margin!==null?` · final margin ${w.margin>0?'+':''}${w.margin}`:''}</small></li>`;
+  }).join('');
+}
+
 function grade(c){
   if(!RESULTS)return{s:'pending'};
   const r=(RESULTS.players[c.pid]||[]).find(x=>x[0]===c.date);
@@ -745,12 +845,13 @@ function renderCalls(){
     :'<li class="sub" style="border:0;padding:0">Once a few calls are graded, this shows which options you lean on too much or too little.</li>';
   $('#callList').innerHTML=rows.length?`<thead><tr><th>Game</th><th>True shooting<small>range · your read · pick</small></th><th>Actual</th><th>Result</th><th></th></tr></thead><tbody>${rows.map(({c,g})=>{
     let res;
-    if(g.s==='graded')res=`<span class="pill ${g.inside?'in':'out'}">${g.inside?'In range':'Missed'}</span><small>${missWords(g.miss)}</small>`;
+    if(g.s==='graded'){const w=explain(c);res=`<span class="pill ${g.inside?'in':'out'}">${g.inside?'In range':'Missed'}</span><small>${missWords(g.miss)}${w&&w.cause!=='Close call'?` · ${esc(w.cause)}`:''}</small>`}
     else if(g.s==='dnp')res='<span class="pill">Didn’t play</span><small>not counted</small>';
     else if(g.s==='old')res='<span class="pill">No result</span><small>too old to check</small>';
     else res='<span class="pill">Waiting</span>';
     return`<tr><td>${esc(c.name)}<small>${longDay(c.date)}${c.opp?` ${c.home===false?'@':'vs'} ${esc(c.opp)}`:''}</small></td><td>${f1(c.pred)}<small>${c.lo}–${c.hi}</small>${Number.isFinite(c.read)||Number.isFinite(c.pick)?`<small>you ${Number.isFinite(c.read)?f1(c.read):'–'} · ${Number.isFinite(c.pick)?f1(c.pick):'–'}</small>`:''}</td><td>${g.s==='graded'?g.actual:'–'}</td><td>${res}</td><td><button class="del" type="button" data-del="${c.id}" aria-label="Delete the call for ${esc(c.name)} on ${longDay(c.date)}">×</button></td></tr>`}).join('')}</tbody>`
     :'<tbody><tr><td class="sub" style="border:0">No calls yet. Pick a player, go through the three steps and tap <b>Save all three</b>.</td></tr></tbody>';
+  renderWhy(rows);
 }
 $('#callList').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-del]');if(!b)return;

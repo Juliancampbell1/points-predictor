@@ -50,3 +50,9 @@
 
 - A call is now made in three steps. **1 Your read:** pick the game and see his last 5 games, with the model hidden, then type your prediction. **2 The matchup:** set the matchup dials (starting point, defence, pace, rest, blowout, venue); the tool suggests a matchup number that you keep or change as your pick. **3 True shooting:** the roster dials join in and the full tickets × points-per-ticket call appears, with all three numbers side by side.
 - "Save all three" stores your read, your pick and the true-shooting call. "How my calls are doing" shows each step's average miss and marks whichever is closest so far.
+
+## Why it missed (Dec 6, 2026)
+
+- Every graded call now gets split the same way the call was built: **minutes** and **shots per minute** (volume), then **points per ticket** (efficiency). The biggest piece names the cause: Blowout, Left early (check if he got hurt), Extra minutes, Stopped shooting, Took over, Cold shooting or tough defence, Hot night, or Close call. Big turnover nights get flagged too.
+- A summary counts which kind of miss happens most, with a tip on what to change. The call table shows the cause next to each miss.
+- The nightly results file now also stores shots, free throws, turnovers and each game's final score.

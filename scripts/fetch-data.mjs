@@ -139,7 +139,9 @@ function buildPlayers() {
 
 // Final box scores from the last 30 days, for grading saved calls on the page.
 // games: every stored final game, so the page can tell "didn't play" from "not played yet".
-// players: { playerId: [[date, points, minutes], ...] }, including 0-minute (did not play) rows.
+// games: { date, home, away, hs, as } with the final score (hs = home points), to spot blowouts.
+// players: { playerId: [[date, points, minutes, FGA, FTA, turnovers, team], ...] }, including
+// 0-minute (did not play) rows. The page uses the extra columns to explain why a call missed.
 function buildResults() {
   const from = isoDaysAgo(30);
   const out = { from, games: [], players: {} };
@@ -147,11 +149,13 @@ function buildResults() {
     .sort((a, b) => store.games[a].date.localeCompare(store.games[b].date));
   for (const id of ids) {
     const g = store.games[id];
-    out.games.push({ date: g.date, home: g.home, away: g.away });
+    const score = {};
     for (const arr of g.players) {
-      const pid = arr[COLS.indexOf('playerId')];
-      (out.players[pid] ??= []).push([g.date, arr[COLS.indexOf('pts')], arr[COLS.indexOf('min')]]);
+      const r = Object.fromEntries(COLS.map((c, i) => [c, arr[i]]));
+      score[r.team] = (score[r.team] ?? 0) + r.pts;
+      (out.players[r.playerId] ??= []).push([g.date, r.pts, r.min, r.fga, r.fta, r.tov, r.team]);
     }
+    out.games.push({ date: g.date, home: g.home, away: g.away, hs: score[g.home] ?? 0, as: score[g.away] ?? 0 });
   }
   return out;
 }
