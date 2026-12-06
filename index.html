@@ -195,6 +195,8 @@ svg text.cat{font-weight:600}svg text.note{fill:var(--muted);font-size:12px}
 .threeup .ts b{color:var(--vol)}
 .main.solo{grid-template-columns:minmax(0,1fr)}
 .main.solo .pic{position:static;max-width:40rem;order:0}
+.tile.usual{border-style:dashed}
+.tile b.beat{color:var(--eff)}.tile b.lost{color:var(--vol)}
 .tile.best{box-shadow:inset 0 0 0 2px var(--eff)}
 .tile .tag{display:inline-block;margin-top:4px;color:var(--eff);font-weight:600}
 @media(max-width:899px){.mini{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;justify-content:space-between;align-items:center;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;margin-bottom:12px}.mini .num{font-size:26px}}
@@ -1074,11 +1076,16 @@ function renderCalls(){
     const per=[['read','Your read'],['pick','Your matchup pick'],['pred','True shooting']].map(([k,l])=>{
       const d=done.filter(r=>Number.isFinite(r.c[k]));if(!d.length)return null;
       const ms=d.map(r=>r.g.actual-r.c[k]);
-      return{k,l,n:d.length,abs:ms.reduce((a,m)=>a+Math.abs(m),0)/d.length,bias:ms.reduce((a,m)=>a+m,0)/d.length};
+      /* the bar to beat: his usual number on the same games (a call that can't beat it isn't adding anything) */
+      const u=d.filter(r=>Number.isFinite(r.c.usual)),uAbs=u.length===d.length?u.reduce((a,r)=>a+Math.abs(r.g.actual-r.c.usual),0)/u.length:null;
+      return{k,l,n:d.length,abs:ms.reduce((a,m)=>a+Math.abs(m),0)/d.length,bias:ms.reduce((a,m)=>a+m,0)/d.length,uAbs};
     }).filter(Boolean);
+    const uRows=done.filter(r=>Number.isFinite(r.c.usual)),usualAbs=uRows.length?uRows.reduce((a,r)=>a+Math.abs(r.g.actual-r.c.usual),0)/uRows.length:null;
+    const vsUsual=x=>x.uAbs===null?'':(d=>Math.abs(d)<0.1?' Same as his usual.':` <b class="${d>0?'beat':'lost'}">${f1(Math.abs(d))} ${d>0?'closer than':'further off than'}</b> his usual.`)(x.uAbs-x.abs);
     const best=per.length>1?per.reduce((a,b)=>b.abs<a.abs?b:a):null;
     $('#callSum').innerHTML=`<div class="tile"><span class="num">${done.length}</span><span>call${done.length===1?'':'s'} graded${pending?` · ${pending} waiting`:''}</span></div>`+
-      per.map(x=>`<div class="tile${x===best?' best':''}"><span class="num">${f1(x.abs)}</span><span><b>${x.l}</b>: average miss in points. You run ${missWords(x.bias)}.${x.n<done.length?` (${x.n} of ${done.length} calls)`:''}</span>${x===best?'<span class="tag">Closest so far</span>':''}</div>`).join('')+
+      per.map(x=>`<div class="tile${x===best?' best':''}"><span class="num">${f1(x.abs)}</span><span><b>${x.l}</b>: average miss in points. You run ${missWords(x.bias)}.${vsUsual(x)}${x.n<done.length?` (${x.n} of ${done.length} calls)`:''}</span>${x===best?'<span class="tag">Closest so far</span>':''}</div>`).join('')+
+      (usualAbs!==null?`<div class="tile usual"><span class="num">${f1(usualAbs)}</span><span><b>His usual</b>: average miss if you had just used his usual number. The bar to beat.${done.length<10?' Give it 10+ calls before reading much into who wins.':''}</span></div>`:'')+
       `<div class="tile"><span class="num">${Math.round(inside/done.length*100)}%</span><span>landed inside the true-shooting range (${inside} of ${done.length})</span></div>`;
   }
   /* group the misses by every factor option he picked */

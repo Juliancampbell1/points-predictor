@@ -90,4 +90,6 @@ Dijon only needs recent games. `WINDOW_DAYS` (30) in `scripts/fetch-data.mjs` li
 
 **The idea (Dijon, Dec 6, 2026):** something that makes basketball easy to understand. Not the predictor itself, but what goes into a game and why a player is doing well, framed around **opportunity**: what chances a player gets given the circumstances (minutes, role, who's out, pace, the defence, the score), and what he does with them.
 
+**Format idea (Dijon, Dec 6, 2026):** like the Avatar Extras episodes, where pop-ups appeared during a scene explaining what went into it. Here: pop-up notes on a real game or player line (minutes, who was out, the defence, the score) explaining what created his opportunities and what he did with them.
+
 **Plan when it starts:** use the learn skill to shape it as teaching material, and /deep-research for the content. The research report saved locally at `reports/NBA player points projection inputs.md` (and the offence follow-up) is the starting material.

@@ -97,3 +97,7 @@
 - The breakdown also checks the schedule: how good the defences (or offences) it faced were, and its rating adjusted for that.
 - Trust labels: grades from fewer than 8 games have a dashed outline and say "early read". The one-week view says so once in the column heading.
 - Step 2's opponent defence suggestion now adds the defence's style when it's in the league's top or bottom 5: gives up a lot of threes or takes the three away, fouls a lot or rarely fouls, forces lots of turnovers.
+
+## Scorecard against his usual number (Dec 6, 2026)
+
+- Your calls now has a "His usual" tile: how far off you'd have been just using his usual number on the same games. That's the bar to beat. Each step's tile says how much closer or further off than his usual it was.
