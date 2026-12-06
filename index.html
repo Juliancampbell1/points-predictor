@@ -157,6 +157,16 @@ svg text.cat{font-weight:600}svg text.note{fill:var(--muted);font-size:12px}
 .kicker{font:700 15px "Barlow Condensed",Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .stephelp{margin:0 0 14px;max-width:52ch}
 .numin{margin-top:16px}
+.notein{margin-top:14px}
+.notein label{display:block;font-weight:600;margin-bottom:4px}
+.notein label span{font-weight:400;color:var(--muted)}
+.notein textarea{font:16px/1.45 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;resize:vertical;box-sizing:border-box}
+.notein textarea:focus-visible{outline:2px solid var(--vol);outline-offset:2px}
+.callnote{display:block;color:var(--muted);font-size:13px;max-width:70ch;overflow-wrap:anywhere;white-space:normal}
+.calltable tr:has(+ .noterow) td{border-bottom:0;padding-bottom:2px}
+.calltable .noterow td{padding-top:0}
+.whynote{font-size:14px;margin:4px 0 6px;color:var(--muted)}
+.whynote b{color:var(--ink);font-weight:600}
 .numin label{display:block;font-weight:600;margin-bottom:4px}
 .inrow{display:flex;align-items:center;gap:10px}
 .numin input{width:6.5em;min-height:56px;font:700 32px "Barlow Condensed",Inter,sans-serif}
@@ -283,6 +293,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <ul class="active" id="active"></ul>
     <div class="savebox" id="saveBox">
       <div class="threeup" id="threeUp"></div>
+      <div class="notein" id="noteBox"><label for="myNote">Your notes <span>(optional)</span></label><textarea id="myNote" rows="3" maxlength="500" placeholder="Why you called it this way, like: Bane out, so Morant gets more shots. Lakers switch everything."></textarea></div>
       <div class="stepnav" id="saveNav"><button class="reset" type="button" data-go="2">Back</button><button class="savebtn" id="saveCall" type="button">Save all three</button><button class="reset" id="newCall" type="button">Start a new call</button></div>
       <p class="savemsg" id="saveMsg" role="status"></p>
     </div>
@@ -479,7 +490,7 @@ function renderPlayers(){
   $('#players').innerHTML=keys.map(k=>{const p=PLAYERS[k];return`<button class="chip" type="button" data-p="${k}" aria-pressed="${state.player===k}">${esc(p.custom?cs.name||'Custom player':p.name)}</button>`}).join('');
 }
 function pick(k){
-  if(k!==state.player){state.step=1;sugg=null;$('#myRead').value='';$('#myPick').value='';pickTouched=false;$('#s1Msg').textContent='';$('#s2Msg').textContent=''}
+  if(k!==state.player){state.step=1;sugg=null;$('#myNote').value='';$('#myRead').value='';$('#myPick').value='';pickTouched=false;$('#s1Msg').textContent='';$('#s2Msg').textContent=''}
   state.player=k;
   if(k!=='custom'){recent=[k,...recent.filter(x=>x!==k)].slice(0,5);store.set('pp.recent',recent)}
   render();
@@ -784,7 +795,8 @@ $('#saveCall').addEventListener('click',()=>{
   const call={id:Date.now(),savedAt:new Date().toISOString(),pid:+state.player.slice(1),name:p.name,team:p.team,date,opp,home,
     read:numIn('#myRead'),pick:numIn('#myPick'),match:r1(compute(MATCHUP).pred),
     picked:pickedFactors(),pred:r1(last.pred),lo:Math.round(last.lo),hi:Math.round(last.hi),usual:r1(last.base),
-    exp:expected(last)};
+    exp:expected(last),note:$('#myNote').value.trim().slice(0,500)};
+  if(!call.note)delete call.note;
   const i=calls.findIndex(c=>c.pid===call.pid&&c.date===call.date);
   if(i>=0)calls[i]=call;else calls.push(call);
   saveCalls();renderCalls();
@@ -831,7 +843,7 @@ function renderFlow(){
     const rd=numIn('#myRead'),pk=numIn('#myPick');
     $('#threeUp').innerHTML=`<div><b>${rd===null?'–':f1(rd)}</b><span>Your read</span></div><div><b>${pk===null?'–':f1(pk)}</b><span>Your pick</span></div><div class="ts"><b>${last?f1(last.pred):'–'}</b><span>True shooting</span></div>`;
   }
-  $('#threeUp').hidden=custom;$('#saveNav').hidden=custom;
+  $('#threeUp').hidden=custom;$('#saveNav').hidden=custom;$('#noteBox').hidden=custom;
   if(custom)$('#saveMsg').textContent='Custom players can’t be graded. Search for a real player to save a call.';
 }
 function goStep(n){
@@ -850,7 +862,7 @@ $('#myRead').addEventListener('input',()=>{$('#s1Msg').textContent='';renderFlow
 $('#myRead').addEventListener('keydown',ev=>{if(ev.key==='Enter')goStep(2)});
 $('#myPick').addEventListener('keydown',ev=>{if(ev.key==='Enter')goStep(3)});
 ['#gamePick','#gameDate','#gameOpp'].forEach(s=>$(s).addEventListener('input',renderRead));
-$('#newCall').addEventListener('click',()=>{$('#myRead').value='';$('#myPick').value='';pickTouched=false;$('#saveMsg').textContent='';goStep(1);$('#myRead').focus()});
+$('#newCall').addEventListener('click',()=>{$('#myNote').value='';$('#myRead').value='';$('#myPick').value='';pickTouched=false;$('#saveMsg').textContent='';goStep(1);$('#myRead').focus()});
 
 /* ---- Suggested matchup dials: from the team rankings (last 30 days), the schedule and the game you picked.
    Set once per player and game, so a dial you change stays changed. ---- */
@@ -961,7 +973,7 @@ function renderWhy(rows){
     const scale=Math.max(1,...w.parts.map(p=>Math.abs(p.v)));
     const bars=w.parts.map(p=>{const wd=Math.min(50,Math.abs(p.v)/scale*50);return`<span>${p.l}</span><span class="track"><i class="${p.c}" style="left:${p.v<0?50-wd:50}%;width:${wd}%"></i></span><b>${sgn(p.v)}</b>`}).join('');
     return`<li><div class="whyhead"><div><b>${esc(c.name)}</b><small>${longDay(c.date)}${c.opp?` ${c.home===false?'@':'vs'} ${esc(c.opp)}`:''} · called ${f1(c.pred)}, scored ${w.pts}</small></div><span class="pill ${Math.abs(w.miss)<3?'in':'out'}">${missWords(w.miss)}</span></div>
-      <p class="whycause"><b>${esc(w.cause)}.</b> ${esc(w.text)}</p>
+      ${c.note?`<p class="whynote"><b>Your note:</b> ${esc(c.note)}</p>`:''}<p class="whycause"><b>${esc(w.cause)}.</b> ${esc(w.text)}</p>
       <div class="whybars" role="img" aria-label="Minutes ${sgn(w.parts[0].v)}, shots per minute ${sgn(w.parts[1].v)}, points per ticket ${sgn(w.parts[2].v)} points">${bars}</div>
       <small class="whyfacts">${w.min} min (expected ${Math.round(w.e.min)}) · ${f1(w.at)} tickets (expected ${f1(w.e.tix)}) · ${f2(w.appt)} per ticket (expected ${f2(w.e.ppt)}) · ${w.tov} turnover${w.tov===1?'':'s'} (expected ${f1(w.e.tov)})${w.margin!==null?` · final margin ${w.margin>0?'+':''}${w.margin}`:''}</small></li>`;
   }).join('');
@@ -1021,7 +1033,7 @@ function renderCalls(){
     else if(g.s==='dnp')res='<span class="pill">Didn’t play</span><small>not counted</small>';
     else if(g.s==='old')res='<span class="pill">No result</span><small>too old to check</small>';
     else res='<span class="pill">Waiting</span>';
-    return`<tr><td>${esc(c.name)}<small>${longDay(c.date)}${c.opp?` ${c.home===false?'@':'vs'} ${esc(c.opp)}`:''}</small></td><td>${f1(c.pred)}<small>${c.lo}–${c.hi}</small>${Number.isFinite(c.read)||Number.isFinite(c.pick)?`<small>you ${Number.isFinite(c.read)?f1(c.read):'–'} · ${Number.isFinite(c.pick)?f1(c.pick):'–'}</small>`:''}</td><td>${g.s==='graded'?g.actual:'–'}</td><td>${res}</td><td><button class="del" type="button" data-del="${c.id}" aria-label="Delete the call for ${esc(c.name)} on ${longDay(c.date)}">×</button></td></tr>`}).join('')}</tbody>`
+    return`<tr><td>${esc(c.name)}<small>${longDay(c.date)}${c.opp?` ${c.home===false?'@':'vs'} ${esc(c.opp)}`:''}</small></td><td>${f1(c.pred)}<small>${c.lo}–${c.hi}</small>${Number.isFinite(c.read)||Number.isFinite(c.pick)?`<small>you ${Number.isFinite(c.read)?f1(c.read):'–'} · ${Number.isFinite(c.pick)?f1(c.pick):'–'}</small>`:''}</td><td>${g.s==='graded'?g.actual:'–'}</td><td>${res}</td><td><button class="del" type="button" data-del="${c.id}" aria-label="Delete the call for ${esc(c.name)} on ${longDay(c.date)}">×</button></td></tr>${c.note?`<tr class="noterow"><td colspan="5"><span class="callnote">Your note: ${esc(c.note)}</span></td></tr>`:''}`}).join('')}</tbody>`
     :'<tbody><tr><td class="sub" style="border:0">No calls yet. Pick a player, go through the three steps and tap <b>Save all three</b>.</td></tr></tbody>';
   renderWhy(rows);renderBackup();
 }
@@ -1049,7 +1061,7 @@ $('#importCalls').addEventListener('change',async ev=>{
     for(const c of list){
       if(!c||!c.pid||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||!isFinite(c.pred))continue;
       if(calls.some(x=>x.pid===c.pid&&x.date===c.date)){had++;continue}
-      calls.push({...c,picked:Array.isArray(c.picked)?c.picked.map(String):[]});added++;
+      calls.push({...c,picked:Array.isArray(c.picked)?c.picked.map(String):[],...(c.note?{note:String(c.note).slice(0,500)}:{})});added++;
     }
     saveCalls();renderCalls();
     $('#ioMsg').textContent=`Imported ${added} call${added===1?'':'s'}${had?` (${had} already here)`:''}.`;

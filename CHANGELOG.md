@@ -86,3 +86,7 @@
 ## Backup reminder (Dec 6, 2026)
 
 - Under Export and Import, a line now says when you last exported and how many calls you've saved since. It turns into a "Time for a backup" reminder when you've never exported, saved 5 calls since, or gone a week. Saving a call while a backup is due adds a "Back up your calls" link that jumps to the Export button.
+
+## Notes on each call (Dec 6, 2026)
+
+- Step 3 has an optional "Your notes" box for why you called it that way (up to 500 characters). The note is saved with the call, shown under it in Your calls, shown next to the cause in Why it missed once the game is graded, and kept in exports and imports.
