@@ -61,3 +61,9 @@
 
 - The nightly job now only fetches and counts games from the last 30 days, since calls are made day by day and week by week. The fill-in finishes in about 2 nights (around Dec 8) instead of 4 or 5, which leaves spare requests for later features.
 - "Season" is now "Last 30 days" everywhere on the page: the starting point, the stats table, the last-5 chart and Consistent scorers. Older stored games stay in the file but don't count.
+
+## Team rankings: defence and offence (Dec 6, 2026)
+
+- New "Team rankings" section. Defence ranks teams by points allowed per 100 possessions; offence by points scored per 100. Switch between this week and the last 30 days, and tap any column to sort by it.
+- Each team gets a grade (Elite, Average or Weak) by how far it sits from the league average, plus the "how": opponent true shooting allowed, turnovers forced, opponent 3P% (marked as mostly luck), pace, and points per game for comparison. The team of the player you picked is shaded.
+- The nightly job now writes `data/teams.json`: each team's totals for every game in the last 30 days.

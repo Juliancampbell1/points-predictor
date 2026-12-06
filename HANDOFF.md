@@ -79,3 +79,7 @@ Dijon's workflow, built into the predictor: (1) casual read from the matchup and
 ## Rolling 30-day window (Dec 6, 2026)
 
 Dijon only needs recent games. `WINDOW_DAYS` (30) in `scripts/fetch-data.mjs` limits what is fetched and what counts: the `season` block in `players.json` is really the last 30 days, and the page labels it "Last 30 days". Change the one number to widen it.
+
+## Team rankings (Dec 6, 2026)
+
+`data/teams.json` holds team totals per game (`TEAM_COLS` in fetch-data.mjs). The page (`teamStats()`, `renderRanks()`) ranks offence and defence per 100 possessions for this week or the last 30 days. Possessions = FGA + 0.44 FTA + TOV − 0.24 × missed FG (estimated offensive rebounds, since the box score only has total rebounds), averaged over both teams. Grades: Elite/Weak at ±0.75 standard deviations from the league average. Next idea, not built: use the 30-day defence grade (shrunk toward average, per the research report) to suggest the step 2 defence dial.

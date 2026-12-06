@@ -5,7 +5,7 @@
 //    Dijon works day by day and week by week, so older games aren't needed.
 // 2. Saves every box score in data/boxscores.json, so earlier games are never fetched twice.
 // 3. Builds data/players.json (30-day averages + last 10 games for every player who has played),
-//    data/results.json (last 30 days of final scores, to grade saved calls),
+//    data/results.json (last 30 days of final scores, to grade saved calls), data/teams.json (team totals per game),
 //    data/schedule.json (the next 14 days of games) and data/updated.json (when this ran).
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -18,6 +18,8 @@ const WINDOW_DAYS = Number(process.env.WINDOW_DAYS ?? 30); // how far back the a
 
 // Box score rows are stored as arrays in this column order, to keep the file small.
 const COLS = ['playerId', 'team', 'min', 'pts', 'fgm', 'fga', 'fg3m', 'fg3a', 'ftm', 'fta', 'reb', 'ast', 'tov', 'stl', 'blk', 'pm'];
+// Team totals per game (data/teams.json), in this column order.
+const TEAM_COLS = ['date', 'team', 'opp', 'home', 'min', 'pts', 'fgm', 'fga', 'fg3m', 'fg3a', 'ftm', 'fta', 'reb', 'ast', 'tov', 'stl', 'blk'];
 
 const now = new Date();
 const season = now.getUTCMonth() >= 7 ? now.getUTCFullYear() + 1 : now.getUTCFullYear(); // Aug onward = next season
@@ -33,6 +35,7 @@ if (process.argv.includes('--rebuild')) {
   const players = buildPlayers();
   await writeJson('players.json', players);
   await writeJson('results.json', buildResults());
+  await writeJson('teams.json', buildTeams());
   console.log(`Rebuilt ${players.length} players from ${Object.keys(store.games).length} stored games. No API requests.`);
   process.exit(0);
 }
@@ -68,6 +71,7 @@ await saveStore();
 const players = buildPlayers();
 await writeJson('players.json', players);
 await writeJson('results.json', buildResults());
+await writeJson('teams.json', buildTeams());
 await writeJson('schedule.json', buildSchedule(games));
 const stillMissing = finished.filter(g => !store.games[g.id]).length;
 await writeJson('updated.json', {
@@ -164,6 +168,27 @@ function buildResults() {
     out.games.push({ date: g.date, home: g.home, away: g.away, hs: score[g.home] ?? 0, as: score[g.away] ?? 0 });
   }
   return out;
+}
+
+// Team totals for every game in the window: one row per team per game, so the page can rank
+// offences and defences (points per 100 possessions, shooting, turnovers, pace) for any span of days.
+function buildTeams() {
+  const rows = [];
+  for (const g of Object.values(store.games)) {
+    if (g.date < windowFrom) continue;
+    const tot = {};
+    for (const arr of g.players) {
+      const r = Object.fromEntries(COLS.map((c, i) => [c, arr[i]]));
+      const t = (tot[r.team] ??= Object.fromEntries(TEAM_COLS.slice(4).map(c => [c, 0])));
+      for (const c of TEAM_COLS.slice(4)) t[c] += r[c] ?? 0;
+    }
+    for (const [team, t] of Object.entries(tot)) {
+      const home = team === g.home;
+      rows.push([g.date, team, home ? g.away : g.home, home ? 1 : 0, ...TEAM_COLS.slice(4).map(c => t[c])]);
+    }
+  }
+  rows.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+  return { from: windowFrom, cols: TEAM_COLS, rows };
 }
 
 // Games still to be played in the next 14 days, so "Save this call" can offer his next game.
