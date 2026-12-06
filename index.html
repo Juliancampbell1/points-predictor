@@ -114,6 +114,11 @@ select:focus-visible,.savebtn:focus-visible,.reset:focus-visible{outline:2px sol
 .grade{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--line)}
 .grade.g-elite{background:var(--eff);border-color:var(--eff);color:var(--bg)}
 .grade.g-weak{border-color:var(--vol);color:var(--vol)}
+.backup{font-size:14px;color:var(--muted);margin:8px 0 0}
+.backup.due{color:var(--ink);border-left:3px solid var(--vol);background:var(--surface);padding:8px 10px;border-radius:0 6px 6px 0}
+.backup.due b{color:var(--vol)}
+.linkbtn{all:unset;cursor:pointer;color:var(--eff);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:focus-visible{outline:2px solid var(--vol);outline-offset:2px;border-radius:4px}
 .iobar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
 .iobar .reset{margin-top:0}
 @media(prefers-reduced-motion:no-preference){.steps button{transition:border-color .12s}}
@@ -372,6 +377,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <input type="file" id="importCalls" accept="application/json,.json" hidden>
     <span class="savemsg" id="ioMsg" role="status"></span>
   </div>
+  <p class="backup" id="backupNote"></p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -782,7 +788,7 @@ $('#saveCall').addEventListener('click',()=>{
   const i=calls.findIndex(c=>c.pid===call.pid&&c.date===call.date);
   if(i>=0)calls[i]=call;else calls.push(call);
   saveCalls();renderCalls();
-  $('#saveMsg').innerHTML=`${i>=0?'Updated':'Saved'}: <b>${esc(p.name)}${opp?` ${home===false?'@':'vs'} ${esc(opp)}`:''}, ${longDay(date)}: ${f1(call.pred)} (${call.lo}–${call.hi})</b>. ${(g=>g.s==='graded'?`Already graded: he scored ${g.actual}.`:g.s==='dnp'?'He didn’t play that game.':date<todayLocal()?'It gets graded once that box score is stored.':'It gets graded the morning after the game.')(grade(call))}`;
+  $('#saveMsg').innerHTML=`${i>=0?'Updated':'Saved'}: <b>${esc(p.name)}${opp?` ${home===false?'@':'vs'} ${esc(opp)}`:''}, ${longDay(date)}: ${f1(call.pred)} (${call.lo}–${call.hi})</b>. ${(g=>g.s==='graded'?`Already graded: he scored ${g.actual}.`:g.s==='dnp'?'He didn’t play that game.':date<todayLocal()?'It gets graded once that box score is stored.':'It gets graded the morning after the game.')(grade(call))}${backupState().due?' <button type="button" class="linkbtn" id="toBackup">Back up your calls</button>':''}`;
 });
 
 /* ---- The three steps: your read, your matchup pick, the true-shooting call ---- */
@@ -969,6 +975,20 @@ function grade(c){
   if(c.date<RESULTS.from)return{s:'old'};
   return{s:'pending'};
 }
+/* Backup reminder: calls live only in this browser, so nudge an export after 5 new calls or a week. */
+function backupState(){
+  const last=store.get('pp.lastExport'),since=calls.filter(c=>!last||(c.savedAt||'')>last).length;
+  const days=last?Math.floor((Date.now()-new Date(last))/864e5):null;
+  return{last,since,days,due:since>0&&(!last||since>=5||days>=7)};
+}
+function renderBackup(){
+  const b=backupState(),el=$('#backupNote');
+  el.classList.toggle('due',b.due);
+  if(!calls.length){el.textContent='Your calls are saved only in this browser. Export them now and then as a backup.';return}
+  const when=b.last?(b.days===0?'today':b.days===1?'yesterday':`${b.days} days ago`):null;
+  el.innerHTML=b.due?`<b>Time for a backup.</b> ${when?`Last export ${when}, and ${b.since} call${b.since===1?'':'s'} saved since.`:`You haven't exported yet, and ${b.since} call${b.since===1?' lives':'s live'} only in this browser.`} Clearing your browser data or switching phones would lose ${b.since===1?'it':'them'}. Tap <b>Export my calls</b> and keep the file in Google Drive or email it to yourself.`
+    :`Last export ${when}${b.since?`, ${b.since} call${b.since===1?'':'s'} saved since`:', nothing new since'}.`;
+}
 function renderCalls(){
   const rows=calls.map(c=>({c,g:grade(c)})).sort((a,b)=>b.c.date.localeCompare(a.c.date)||b.c.id-a.c.id);
   const done=rows.filter(r=>r.g.s==='graded');
@@ -1003,7 +1023,7 @@ function renderCalls(){
     else res='<span class="pill">Waiting</span>';
     return`<tr><td>${esc(c.name)}<small>${longDay(c.date)}${c.opp?` ${c.home===false?'@':'vs'} ${esc(c.opp)}`:''}</small></td><td>${f1(c.pred)}<small>${c.lo}–${c.hi}</small>${Number.isFinite(c.read)||Number.isFinite(c.pick)?`<small>you ${Number.isFinite(c.read)?f1(c.read):'–'} · ${Number.isFinite(c.pick)?f1(c.pick):'–'}</small>`:''}</td><td>${g.s==='graded'?g.actual:'–'}</td><td>${res}</td><td><button class="del" type="button" data-del="${c.id}" aria-label="Delete the call for ${esc(c.name)} on ${longDay(c.date)}">×</button></td></tr>`}).join('')}</tbody>`
     :'<tbody><tr><td class="sub" style="border:0">No calls yet. Pick a player, go through the three steps and tap <b>Save all three</b>.</td></tr></tbody>';
-  renderWhy(rows);
+  renderWhy(rows);renderBackup();
 }
 $('#callList').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-del]');if(!b)return;
@@ -1011,10 +1031,12 @@ $('#callList').addEventListener('click',ev=>{
   if(!confirm(`Delete your call for ${c.name} on ${longDay(c.date)}? This can't be undone unless you've exported it.`))return;
   calls=calls.filter(x=>x!==c);saveCalls();renderCalls();
 });
+document.addEventListener('click',ev=>{if(ev.target.id==='toBackup'){$('#exportCalls').scrollIntoView({block:'center'});$('#exportCalls').focus({preventScroll:true})}});
 $('#exportCalls').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify({app:'points-predictor',version:1,exported:new Date().toISOString(),calls},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`points-predictor-calls-${todayLocal()}.json`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  store.set('pp.lastExport',new Date().toISOString());renderBackup();
   $('#ioMsg').textContent=`Exported ${calls.length} call${calls.length===1?'':'s'}. Keep the file somewhere safe; Import brings them back.`;
 });
 $('#importBtn').addEventListener('click',()=>$('#importCalls').click());

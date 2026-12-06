@@ -82,3 +82,7 @@
 ## "Data is old" warning (Dec 6, 2026)
 
 - If the nightly update hasn't run for more than 30 hours, the line under the search box turns into a warning that says how many days old the data is, that recent calls can't be graded yet, and where to look (the Actions tab on GitHub) if it doesn't fix itself the next night.
+
+## Backup reminder (Dec 6, 2026)
+
+- Under Export and Import, a line now says when you last exported and how many calls you've saved since. It turns into a "Time for a backup" reminder when you've never exported, saved 5 calls since, or gone a week. Saving a call while a backup is due adds a "Back up your calls" link that jumps to the Export button.
