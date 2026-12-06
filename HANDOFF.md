@@ -82,7 +82,7 @@ Dijon only needs recent games. `WINDOW_DAYS` (30) in `scripts/fetch-data.mjs` li
 
 ## Team rankings (Dec 6, 2026)
 
-`data/teams.json` holds team totals per game (`TEAM_COLS` in fetch-data.mjs). The page (`teamStats()`, `renderRanks()`) ranks offence and defence per 100 possessions for this week or the last 30 days. Possessions = FGA + 0.44 FTA + TOV − 0.24 × missed FG (estimated offensive rebounds, since the box score only has total rebounds), averaged over both teams. Grades: Elite/Weak at ±0.75 standard deviations from the league average. Next idea, not built: use the 30-day defence grade (shrunk toward average, per the research report) to suggest the step 2 defence dial.
+`data/teams.json` holds team totals per game (`TEAM_COLS` in fetch-data.mjs). The page (`teamStats()`, `renderRanks()`) ranks offence and defence per 100 possessions for this week or the last 30 days. Possessions = FGA + 0.44 FTA + TOV − 0.24 × missed FG (estimated offensive rebounds, since the box score only has total rebounds), averaged over both teams. Grades: Elite/Weak at ±0.75 standard deviations from the league average. Built: `suggestDials()` uses the luck-adjusted 30-day defence grade, both teams' pace, the schedule (back-to-back) and the chosen game (venue) to pre-set the step 2 dials once per player and game.
 
 ## Parked for later: a basketball explainer (start only when the predictor is done)
 

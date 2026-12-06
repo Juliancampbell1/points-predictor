@@ -178,6 +178,9 @@ svg text.cat{font-weight:600}svg text.note{fill:var(--muted);font-size:12px}
 .glabel{display:flex;justify-content:space-between;gap:10px;font-weight:600}
 .glabel span{font-weight:400;color:var(--muted);font-size:13px;text-align:right}
 .ghelp{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.sugg{font-size:14px;margin:-2px 0 8px;padding:6px 10px;border-left:3px solid var(--eff);background:var(--surface);border-radius:0 6px 6px 0}
+.sugg b{font-weight:600}
+.sugg em{font-style:normal;color:var(--vol);font-weight:600}
 .injlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-6px 0 4px;color:var(--eff);font-size:14px;font-weight:600;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .15s}
 .injlink:hover{text-decoration-color:currentColor}
 .injlink:active{opacity:.7}
@@ -251,7 +254,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     </div>
     <div class="stepview" id="step2" hidden>
       <p class="kicker">Step 2 of 3 · The matchup</p>
-      <p class="sub stephelp">Set the matchup dials. The tool turns them into a matchup number: keep it as your pick, or change it.</p>
+      <p class="sub stephelp">The tool sets the matchup dials from the team rankings and the schedule (each says why). Change any you disagree with. It turns them into a matchup number: keep it as your pick, or change it.</p>
       <div class="callrow">
         <div class="num big" id="matchNum">0</div>
         <div><div class="range" id="matchRange"></div><div class="sub" id="matchWho" style="margin:0"></div></div>
@@ -468,7 +471,7 @@ function renderPlayers(){
   $('#players').innerHTML=keys.map(k=>{const p=PLAYERS[k];return`<button class="chip" type="button" data-p="${k}" aria-pressed="${state.player===k}">${esc(p.custom?cs.name||'Custom player':p.name)}</button>`}).join('');
 }
 function pick(k){
-  if(k!==state.player){state.step=1;$('#myRead').value='';$('#myPick').value='';pickTouched=false;$('#s1Msg').textContent='';$('#s2Msg').textContent=''}
+  if(k!==state.player){state.step=1;sugg=null;$('#myRead').value='';$('#myPick').value='';pickTouched=false;$('#s1Msg').textContent='';$('#s2Msg').textContent=''}
   state.player=k;
   if(k!=='custom'){recent=[k,...recent.filter(x=>x!==k)].slice(0,5);store.set('pp.recent',recent)}
   render();
@@ -525,7 +528,8 @@ function renderGroups(){
     if(!p.custom&&state.step===2&&!MATCHUP.includes(f.id))return'';
     const cur=f.opts[state.sel[f.id]];
     const eff=f.base?'':f.mult?`×${cur.m} on teammate volume`:(cur.v||cur.e?[cur.v?`tickets ${sgn(cur.v).replace('.0','')}%`:'',cur.e?`per ticket ${sgn(cur.e).replace('.0','')}%`:''].filter(Boolean).join(', '):'no change');
-    return`<div class="group"><div class="glabel">${f.label}<span>${eff}</span></div><p class="ghelp">${f.help}</p>${f.id==='out'&&!p.custom&&p.team?injuryLink(p.team):''}<div class="seg">${f.opts.map((o,i)=>`<button type="button" data-f="${f.id}" data-i="${i}" aria-pressed="${state.sel[f.id]===i}">${o.l}${o.s?`<em>${o.s}</em>`:''}</button>`).join('')}</div></div>`;
+    const sg=!p.custom&&state.step>=2&&sugg&&sugg[f.id];
+    return`<div class="group"><div class="glabel">${f.label}<span>${eff}</span></div><p class="ghelp">${f.help}</p>${sg?`<p class="sugg"><b>Suggested: ${f.opts[sg.i].l}.</b> ${esc(sg.why)}${state.sel[f.id]!==sg.i?' <em>You changed it.</em>':''}</p>`:''}${f.id==='out'&&!p.custom&&p.team?injuryLink(p.team):''}<div class="seg">${f.opts.map((o,i)=>`<button type="button" data-f="${f.id}" data-i="${i}" aria-pressed="${state.sel[f.id]===i}">${o.l}${o.s?`<em>${o.s}</em>`:''}</button>`).join('')}</div></div>`;
   }).join('');
 }
 function renderCall(r){
@@ -656,10 +660,10 @@ $('#band').addEventListener('input',ev=>{const n=parseInt(ev.target.value,10);if
 /* ---- Team rankings: offence and defence per 100 possessions, this week or the last 30 days ---- */
 let TEAMS=null,rkSide='def',rkWin='week',rkSort=null;
 const ORB_RATE=0.24; /* about how many missed shots the offence rebounds; the box score only has total rebounds */
-function teamStats(){
+function teamStats(win=rkWin){
   if(!TEAMS||!THROUGH_ISO)return[];
   const ix=Object.fromEntries(TEAMS.cols.map((c,i)=>[c,i]));
-  const from=rkWin==='week'?new Date(new Date(THROUGH_ISO+'T12:00:00Z')-6*864e5).toISOString().slice(0,10):TEAMS.from;
+  const from=win==='week'?new Date(new Date(THROUGH_ISO+'T12:00:00Z')-6*864e5).toISOString().slice(0,10):TEAMS.from;
   const rows=TEAMS.rows.filter(r=>r[ix.date]>=from);
   const byKey=new Map(rows.map(r=>[r[ix.date]+'|'+r[ix.team],r]));
   /* possessions: tickets + turnovers - offensive rebounds (estimated from misses), averaged over both teams */
@@ -827,6 +831,7 @@ function goStep(n){
   else if(n>=2&&!chosenGame().date){$('#s1Msg').textContent='Pick the game first.';n=1}
   else if(n===3&&numIn('#myPick')===null){$('#s2Msg').textContent='Type your pick first, or keep the matchup number.';n=2}
   else{$('#s1Msg').textContent='';$('#s2Msg').textContent=''}
+  if(n>=2)applySuggestions();
   const moved=n!==state.step;state.step=n;renderGroups();renderCall(compute());
   if(moved){const t=$('#pic').getBoundingClientRect().top;if(t<0)window.scrollTo(0,Math.max(0,t+scrollY-12))}
 }
@@ -838,6 +843,44 @@ $('#myRead').addEventListener('keydown',ev=>{if(ev.key==='Enter')goStep(2)});
 $('#myPick').addEventListener('keydown',ev=>{if(ev.key==='Enter')goStep(3)});
 ['#gamePick','#gameDate','#gameOpp'].forEach(s=>$(s).addEventListener('input',renderRead));
 $('#newCall').addEventListener('click',()=>{$('#myRead').value='';$('#myPick').value='';pickTouched=false;$('#saveMsg').textContent='';goStep(1);$('#myRead').focus()});
+
+/* ---- Suggested matchup dials: from the team rankings (last 30 days), the schedule and the game you picked.
+   Set once per player and game, so a dial you change stays changed. ---- */
+let sugg=null,suggKey='';
+function suggestDials(){
+  const p=PLAYERS[state.player];if(!p||p.custom)return null;
+  const gm=chosenGame();if(!gm.date)return null;
+  const out={};
+  if(gm.home!==null)out.venue={i:gm.home?1:2,why:gm.home?'He plays at home.':'He plays on the road.'};
+  /* rest: did his team play the day before, or have two full days off? */
+  const dates=new Set([...(RESULTS?RESULTS.games:[]),...SCHEDULE].filter(g=>g.home===p.team||g.away===p.team).map(g=>g.date));
+  const before=n=>new Date(new Date(gm.date+'T12:00:00Z')-n*864e5).toISOString().slice(0,10);
+  if(RESULTS&&RESULTS.from<=before(3)){
+    if(dates.has(before(1)))out.rest={i:2,why:`${p.team} also played ${longDay(before(1))}, so this is the second night of a back-to-back.`};
+    else if(!dates.has(before(2)))out.rest={i:0,why:`${p.team} has had at least two full days off.`};
+    else out.rest={i:1,why:`${p.team} had one day off, the usual.`};
+  }
+  const all=teamStats('30');if(all.length<20)return out;
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const t=all.find(x=>x.team===gm.opp),me=all.find(x=>x.team===p.team);
+  if(t){
+    /* luck-adjusted points allowed per 100: what the defence earned, not whether opponents made their threes */
+    const v=all.map(x=>x.defAdj),m=mean(v),sd=Math.sqrt(v.reduce((a,x)=>a+(x-m)**2,0)/(v.length-1))||1,z=(m-t.defAdj)/sd;
+    const rank=[...all].sort((a,b)=>a.defAdj-b.defAdj).indexOf(t)+1;
+    out.def={i:z>=0.75?0:z<=-0.75?2:1,why:`${t.team} allows ${f1(t.defAdj)} points per 100 with luck taken out, #${rank} of ${all.length} over the last 30 days (league ${f1(m)}).`};
+  }
+  if(t&&me){
+    /* a game's pace is roughly both teams' paces multiplied, over the league's */
+    const lg=mean(all.map(x=>x.pace)),g=me.pace*t.pace/lg;
+    out.pace={i:g>=lg+2.5?2:g<=lg-2.5?0:1,why:`${me.team} plays at ${f1(me.pace)} possessions per 48 and ${t.team} at ${f1(t.pace)}, so expect about ${f1(g)} (league ${f1(lg)}).`};
+  }
+  return out;
+}
+function applySuggestions(){
+  sugg=suggestDials();
+  const k=state.player+'|'+JSON.stringify(chosenGame());
+  if(sugg&&k!==suggKey){suggKey=k;for(const id in sugg)state.sel[id]=sugg[id].i}
+}
 
 /* ---- Why it missed: split the miss into minutes, shots per minute and points per ticket ---- */
 /* What the call expected. Blowout risk and a minutes limit work through minutes, so they shrink the expected minutes too. */
