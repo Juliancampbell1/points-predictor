@@ -14,6 +14,13 @@ It needs Node 22+. If the install fails, tell Dijon and carry on.
 
 Research two or three NBA stats sources and show Dijon a short comparison: cost, whether the terms allow automated use, whether it needs an API key, and whether it has season averages, game logs and box scores. Some big stats sites forbid scraping, so leave those out. Recommend one, and wait for his pick before writing code.
 
+**Decided (Dec 5, 2026):**
+- **Stats:** the Kaggle dataset "NBA Dataset: Box Scores and Stats (1947 - Today)" by Eoin A Moore (`eoinamoore/historical-nba-data-and-player-box-scores`). CC0, updated nightly, game-by-game player box scores. Download it with Kaggle's official API; the Kaggle username and key go in repository secrets. The numbers come from NBA.com, so credit NBA.com on the page.
+  - Known risks: it's one volunteer's pipeline (the author reported nightly-upload trouble in Dec 2026, and whole-dataset downloads sometimes fail, so download single files). NBA.com's terms restrict "comprehensive, regularly updated" stats sites, which makes this a gray area for a personal, non-commercial tool.
+  - Keep the download in one swappable module, so BALLDONTLIE All-Star ($9.99/mo, clear terms) can replace it.
+- **Injuries:** Sleeper's free public API (`https://api.sleeper.app/v1/players/nba`, no key, non-commercial use allowed). Fields: `injury_status`, `injury_body_part`, `news_updated`. Pull once a day. NBA isn't officially documented by Sleeper, so it could change.
+- **Ruled out:** NBA.com, ESPN, Basketball-Reference, StatMuse and theScore. Their terms forbid automated collection or comprehensive stats sites.
+
 ## Step 2: Nightly data pipeline
 
 - A Node script in `scripts/` pulls the data and writes JSON files to `data/`:
