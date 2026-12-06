@@ -83,3 +83,11 @@ Dijon only needs recent games. `WINDOW_DAYS` (30) in `scripts/fetch-data.mjs` li
 ## Team rankings (Dec 6, 2026)
 
 `data/teams.json` holds team totals per game (`TEAM_COLS` in fetch-data.mjs). The page (`teamStats()`, `renderRanks()`) ranks offence and defence per 100 possessions for this week or the last 30 days. Possessions = FGA + 0.44 FTA + TOV − 0.24 × missed FG (estimated offensive rebounds, since the box score only has total rebounds), averaged over both teams. Grades: Elite/Weak at ±0.75 standard deviations from the league average. Next idea, not built: use the 30-day defence grade (shrunk toward average, per the research report) to suggest the step 2 defence dial.
+
+## Parked for later: a basketball explainer (start only when the predictor is done)
+
+**When:** after Dijon says the predictor is finished, meaning no more features and only daily use and beta testing. Don't start it before then.
+
+**The idea (Dijon, Dec 6, 2026):** something that makes basketball easy to understand. Not the predictor itself, but what goes into a game and why a player is doing well, framed around **opportunity**: what chances a player gets given the circumstances (minutes, role, who's out, pace, the defence, the score), and what he does with them.
+
+**Plan when it starts:** use the learn skill to shape it as teaching material, and /deep-research for the content. The research report saved locally at `reports/NBA player points projection inputs.md` (and the offence follow-up) is the starting material.
