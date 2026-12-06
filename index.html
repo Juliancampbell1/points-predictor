@@ -103,8 +103,8 @@ select:focus-visible,.savebtn:focus-visible,.reset:focus-visible{outline:2px sol
 .rktable th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;gap:4px}
 .rktable th button:focus-visible{outline:2px solid var(--vol);outline-offset:2px;border-radius:4px}
 .rktable th[aria-sort] button{color:var(--ink)}
-.rktable th small{display:block;font-weight:400;font-size:11px}
-.rktable td:first-child,.rktable th:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+.rktable th small,.rktable td small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.rktable td:first-child,.rktable th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;box-shadow:1px 0 0 var(--line);padding-right:10px}
 .rktable td:first-child{font-weight:600}
 .rktable td:first-child span{display:inline-block;width:1.8em;color:var(--muted);font:700 15px "Barlow Condensed",Inter,sans-serif}
 .rktable .key{font:700 18px "Barlow Condensed",Inter,sans-serif}
@@ -664,20 +664,29 @@ function teamStats(){
   const byKey=new Map(rows.map(r=>[r[ix.date]+'|'+r[ix.team],r]));
   /* possessions: tickets + turnovers - offensive rebounds (estimated from misses), averaged over both teams */
   const poss=r=>r[ix.fga]+0.44*r[ix.fta]+r[ix.tov]-ORB_RATE*(r[ix.fga]-r[ix.fgm]);
-  const T=new Map(),K=['pts','fga','fta','fg3a','fg3m','tov'];
+  const T=new Map(),K=['pts','fgm','fga','fg3m','fg3a','ftm','fta','tov'],zero=()=>Object.fromEntries(K.map(k=>[k,0]));
   for(const r of rows){
     const o=byKey.get(r[ix.date]+'|'+r[ix.opp]);if(!o)continue;
-    const a=T.get(r[ix.team])||{team:r[ix.team],g:0,poss:0,min:0,f:Object.fromEntries(K.map(k=>[k,0])),a:Object.fromEntries(K.map(k=>[k,0]))};
-    a.g++;a.poss+=(poss(r)+poss(o))/2;a.min+=r[ix.min]/5;
-    for(const k of K){a.f[k]+=r[ix[k]];a.a[k]+=o[ix[k]]}
-    T.set(r[ix.team],a);
+    const t=T.get(r[ix.team])||{team:r[ix.team],g:0,poss:0,min:0,f:zero(),a:zero()};
+    t.g++;t.poss+=(poss(r)+poss(o))/2;t.min+=r[ix.min]/5;
+    for(const k of K){t.f[k]+=r[ix[k]];t.a[k]+=o[ix[k]]}
+    T.set(r[ix.team],t);
   }
-  const out=[...T.values()].map(a=>{
-    const ts=x=>x.pts/(2*(x.fga+0.44*x.fta));
-    return{team:a.team,g:a.g,pace:48*a.poss/a.min,
-      off:100*a.f.pts/a.poss,def:100*a.a.pts/a.poss,ppg:a.f.pts/a.g,oppg:a.a.pts/a.g,
-      ts:ts(a.f),ots:ts(a.a),tov:100*a.f.tov/a.poss,otov:100*a.a.tov/a.poss,
-      r3:a.f.fg3a/a.f.fga,o3:a.a.fg3m/a.a.fg3a};
+  const L=zero();for(const t of T.values())for(const k of K)L[k]+=t.f[k];
+  const lg3=L.fg3m/L.fg3a,lgFT=L.ftm/L.fta;
+  /* the Four Factors and friends, for a team's own shots (f) or its opponents' (a) */
+  const efg=x=>(x.fgm+0.5*x.fg3m)/x.fga,ts=x=>x.pts/(2*(x.fga+0.44*x.fta)),tovp=x=>x.tov/(x.fga+0.44*x.fta+x.tov),
+        ftr=x=>x.fta/x.fga,r3=x=>x.fg3a/x.fga,p3=x=>x.fg3a?x.fg3m/x.fg3a:lg3;
+  const out=[...T.values()].map(t=>{
+    const per=n=>100*n/t.poss;
+    /* luck: a defence barely controls whether opponents make their threes and free throws, so use league rates.
+       An offence's own 3-point shooting is about half skill, so keep half of its edge over the league. */
+    const s3=(p3(t.f)+lg3)/2;
+    return{team:t.team,g:t.g,pace:48*t.poss/t.min,
+      off:per(t.f.pts),offAdj:per(t.f.pts-3*(t.f.fg3m-t.f.fg3a*s3)),ppg:t.f.pts/t.g,
+      efg:efg(t.f),ts:ts(t.f),tov:tovp(t.f),ftr:ftr(t.f),r3:r3(t.f),p3:p3(t.f),
+      def:per(t.a.pts),defAdj:per(t.a.pts-3*(t.a.fg3m-t.a.fg3a*lg3)-(t.a.ftm-t.a.fta*lgFT)),oppg:t.a.pts/t.g,
+      oefg:efg(t.a),ots:ts(t.a),otov:tovp(t.a),oftr:ftr(t.a),or3:r3(t.a),o3:p3(t.a)};
   });
   /* grade: how far from the league average, in standard deviations (lower is better for defence) */
   for(const side of['off','def']){
@@ -685,15 +694,29 @@ function teamStats(){
     for(const t of out){const z=(side==='def'?m-t[side]:t[side]-m)/sd;t[side+'Z']=z;t[side+'G']=z>=0.75?'Elite':z<=-0.75?'Weak':'Average'}
     out[side+'Avg']=m;
   }
-  out.from=from;return out;
+  out.from=from;out.lg3=lg3;out.lgFT=lgFT;return out;
 }
+const pct1=x=>(x*100).toFixed(1),pct0=x=>(x*100).toFixed(0)+'%',rate2=x=>x.toFixed(2);
+/* luck = how many points per 100 the bounces were worth to this team */
+const luckNote=d=>Math.abs(d)<0.5?'luck about even':d>0?`lucky by ${f1(d)}`:`unlucky by ${f1(-d)}`;
+/* [stat, heading, sub-heading, format, sort direction (1 = low first)] */
 const RK_COLS={
-  def:[['def','Pts allowed',' per 100',x=>f1(x),1],['grade','Grade','',null,0],['oppg','Pts allowed','per game',x=>f1(x),1],['ots','Opp TS%','shooting allowed',x=>(x*100).toFixed(1),1],['otov','Turnovers forced','per 100',x=>f1(x),-1],['o3','Opp 3P%','mostly luck',x=>(x*100).toFixed(1),1],['pace','Pace','poss. per 48',x=>f1(x),-1]],
-  off:[['off','Pts scored',' per 100',x=>f1(x),-1],['grade','Grade','',null,0],['ppg','Pts scored','per game',x=>f1(x),-1],['ts','TS%','shooting',x=>(x*100).toFixed(1),-1],['tov','Turnovers','per 100',x=>f1(x),1],['r3','3PA share','of all shots',x=>(x*100).toFixed(0)+'%',-1],['pace','Pace','poss. per 48',x=>f1(x),-1]]
+  def:[['def','Pts allowed','per 100',x=>f1(x),1],['grade','Grade','',null,0],
+    ['defAdj','Luck-adjusted','pts allowed per 100',(x,t)=>`${f1(x)}<small>${luckNote(x-t.def)}</small>`,1],
+    ['oefg','Opp eFG%','shot value allowed',pct1,1],['ots','Opp TS%','with free throws',pct1,1],
+    ['otov','Turnovers forced','% of possessions',pct1,-1],['oftr','Opp FT rate','free throws per shot',rate2,1],
+    ['or3','Opp 3PA share','skill: threes allowed',pct0,1],['o3','Opp 3P%','mostly luck',pct1,1],
+    ['oppg','Pts allowed','per game',x=>f1(x),1],['pace','Pace','poss. per 48',x=>f1(x),-1]],
+  off:[['off','Pts scored','per 100',x=>f1(x),-1],['grade','Grade','',null,0],
+    ['offAdj','Luck-adjusted','pts scored per 100',(x,t)=>`${f1(x)}<small>${luckNote(t.off-x)}</small>`,-1],
+    ['efg','eFG%','shot value',pct1,-1],['ts','TS%','with free throws',pct1,-1],
+    ['tov','Turnovers','% of possessions',pct1,1],['ftr','FT rate','free throws per shot',rate2,-1],
+    ['r3','3PA share','style',pct0,-1],['p3','3P%','about half luck',pct1,-1],
+    ['ppg','Pts scored','per game',x=>f1(x),-1],['pace','Pace','poss. per 48',x=>f1(x),-1]]
 };
 const RK_HELP={
-  def:'Best defence first. Pts allowed per 100 is the grade: Elite and Weak are teams well away from the league average. Opponent TS% and turnovers forced show how they do it.',
-  off:'Best offence first. Pts scored per 100 is the grade. TS% and turnovers show how they do it; 3PA share is style, not quality.'
+  def:'Best defence first, by points allowed per 100. A defence controls how many threes and free throws it gives up (3PA share, FT rate), but hardly whether opponents make them. Luck-adjusted swaps opponents\' 3-point and free-throw percentages for the league average to show what the defence earned.',
+  off:'Best offence first, by points scored per 100. eFG% and TS% are shot value, turnovers are possessions lost, FT rate is trips to the line. About half of a team\'s 3-point percentage edge is skill, so Luck-adjusted keeps half and treats the rest as luck.'
 };
 function renderRanks(){
   $('#rkSide').innerHTML=[['def','Defence'],['off','Offence']].map(([k,l])=>`<button type="button" data-rk-side="${k}" aria-pressed="${rkSide===k}">${l}</button>`).join('');
@@ -707,9 +730,9 @@ function renderRanks(){
   const ranked=[...all].sort((a,b)=>(a[key]-b[key])*cols[0][4]);const rank=new Map(ranked.map((t,i)=>[t.team,i+1]));
   const p=PLAYERS[state.player],mine=p&&!p.custom?p.team:null;
   $('#rkHelp').textContent=RK_HELP[rkSide];
-  $('#rkTable').innerHTML=`<thead><tr><th>Team</th><th>G</th>${cols.map(c=>`<th${sort.k===c[0]?` aria-sort="${sort.dir>0?'ascending':'descending'}"`:''}><button type="button" data-rk-sort="${c[0]}">${c[1]}${sort.k===c[0]?(sort.dir>0?' ↑':' ↓'):''}</button>${c[2]?`<small>${c[2]}</small>`:''}</th>`).join('')}</tr></thead><tbody>${rows.map(t=>`<tr${t.team===mine?' class="mine"':''}><td><span>${rank.get(t.team)}</span>${esc(t.team)}</td><td>${t.g}</td>${cols.map((c,i)=>c[0]==='grade'?`<td><span class="grade g-${t[key+'G'].toLowerCase()}">${t[key+'G']}</span></td>`:`<td${i===0?' class="key"':''}>${c[3](t[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#rkTable').innerHTML=`<thead><tr><th>Team</th><th>G</th>${cols.map(c=>`<th${sort.k===c[0]?` aria-sort="${sort.dir>0?'ascending':'descending'}"`:''}><button type="button" data-rk-sort="${c[0]}">${c[1]}${sort.k===c[0]?(sort.dir>0?' ↑':' ↓'):''}</button>${c[2]?`<small>${c[2]}</small>`:''}</th>`).join('')}</tr></thead><tbody>${rows.map(t=>`<tr${t.team===mine?' class="mine"':''}><td><span>${rank.get(t.team)}</span>${esc(t.team)}</td><td>${t.g}</td>${cols.map((c,i)=>c[0]==='grade'?`<td><span class="grade g-${t[key+'G'].toLowerCase()}">${t[key+'G']}</span></td>`:`<td${i===0?' class="key"':''}>${c[3](t[c[0]],t)}</td>`).join('')}</tr>`).join('')}</tbody>`;
   const gm=Math.round(all.reduce((a,t)=>a+t.g,0)/all.length);
-  $('#rkNote').textContent=`${rkWin==='week'?`Games from ${day(all.from)} to ${THROUGH}`:`Games since ${day(all.from)}`}: about ${gm} per team. League average ${f1(all[key+'Avg'])} points per 100. ${rkWin==='week'?'One week is only 3 or 4 games, so treat this as how teams are playing lately, not who they are. Last 30 days is steadier.':'Even 30 days is only half signal, so a team near the middle could really be anywhere in it.'} Possessions are estimated: the box score has no offensive rebounds, so about ${Math.round(ORB_RATE*100)}% of missed shots are assumed to be rebounded by the offence.${mine?` Shaded row: ${esc(mine)}, the team of the player you picked.`:''}`;
+  $('#rkNote').textContent=`${rkWin==='week'?`Games from ${day(all.from)} to ${THROUGH}`:`Games since ${day(all.from)}`}: about ${gm} per team. League average ${f1(all[key+'Avg'])} points per 100, ${pct1(all.lg3)}% on threes, ${pct1(all.lgFT)}% on free throws. ${rkWin==='week'?'One week is only 3 or 4 games, so treat this as how teams are playing lately, not who they are. Last 30 days is steadier.':'Even 30 days is only half signal, so a team near the middle could really be anywhere in it.'} Possessions are estimated: the box score has no offensive rebounds, so about ${Math.round(ORB_RATE*100)}% of missed shots are assumed to be rebounded by the offence.${mine?` Shaded row: ${esc(mine)}, the team of the player you picked.`:''}`;
 }
 
 /* ---- Call log: save a call, grade it against the box score, find the dials he misjudges ---- */

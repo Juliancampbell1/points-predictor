@@ -67,3 +67,9 @@
 - New "Team rankings" section. Defence ranks teams by points allowed per 100 possessions; offence by points scored per 100. Switch between this week and the last 30 days, and tap any column to sort by it.
 - Each team gets a grade (Elite, Average or Weak) by how far it sits from the league average, plus the "how": opponent true shooting allowed, turnovers forced, opponent 3P% (marked as mostly luck), pace, and points per game for comparison. The team of the player you picked is shaded.
 - The nightly job now writes `data/teams.json`: each team's totals for every game in the last 30 days.
+
+## Team rankings: matched columns and luck (Dec 6, 2026)
+
+- Offence and defence now show the same stats from each side, following the Four Factors: eFG% (shot value), TS% (with free throws), turnovers as a share of possessions, free throws per shot, 3-point attempt share and 3P%, plus points per game and pace.
+- New "Luck-adjusted" column on both sides, with how lucky or unlucky each team has been. Defence: opponents' 3-point and free-throw percentages are swapped for the league average, since a defence barely controls whether shots fall. Offence: half of a team's 3-point percentage edge is kept as skill and the rest treated as luck.
+- Opponent 3PA share is now on the defence table (a real, repeatable skill); opponent 3P% stays, marked "mostly luck".
