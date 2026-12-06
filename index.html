@@ -284,14 +284,14 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 
 <section class="band"><div class="wrap stats">
   <div>
-    <h2>Season vs last 5</h2>
+    <h2>Last 30 days vs last 5</h2>
     <p class="insight" id="insight"></p>
     <div class="scroll"><table id="statTable"></table></div>
     <p class="src" id="src"></p>
   </div>
   <div>
     <h2 id="lastHead">Last 5 games</h2>
-    <p class="sub" style="margin-top:0">Points per game. The black tick is his season average.</p>
+    <p class="sub" style="margin-top:0">Points per game. The black tick is his 30-day average.</p>
     <div class="games" id="games"></div>
   </div>
 </div></section>
@@ -306,7 +306,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   </div>
   <div>
     <h2>Consistent scorers</h2>
-    <p class="sub" style="margin-top:0">Whose points keep landing near his own average? Over each player's last 10 games: how many landed close to his season average, and how many met or beat it. Tap a name to load him.</p>
+    <p class="sub" style="margin-top:0">Whose points keep landing near his own average? Over each player's last 10 games: how many landed close to his 30-day average, and how many met or beat it. Tap a name to load him.</p>
     <label class="bandctl">Counts as close: within ±<input class="dial" id="band" type="number" min="1" max="15" step="1" inputmode="numeric"> points of his average</label>
     <div class="scroll"><table class="steady" id="steady"></table></div>
     <p class="src" id="steadyNote"></p>
@@ -381,7 +381,7 @@ function toPlayer(j){
 }
 function usePlayer(j){const k='p'+j.id;if(!PLAYERS[k])PLAYERS[k]=toPlayer(j);return k}
 const FACTORS=[
-  {id:'mode',label:'Starting point',help:'Which numbers count as "usual" for him.',base:true,opts:[{l:'Season'},{l:'Last 5'},{l:'Blend',s:'half and half'}],def:0},
+  {id:'mode',label:'Starting point',help:'Which numbers count as "usual" for him.',base:true,opts:[{l:'Last 30 days'},{l:'Last 5'},{l:'Blend',s:'half and half'}],def:0},
   {id:'out',label:'Teammate out',help:'His tickets get handed out. The star takes the biggest share, not all of it.',opts:[{l:'Nobody',v:0,e:0},{l:'Role player',v:3,e:0},{l:'Starting big',v:5,e:-3},{l:'Second scorer',v:12,e:-4},{l:'Scoring big',s:'2nd scorer + starting centre',v:15,e:-6}],def:0},
   {id:'cast',label:'Supporting cast',help:'How much of the missing tickets the others can take. Scales the teammate-out volume.',mult:true,opts:[{l:'Strong',s:'second good guard',m:.6},{l:'Average',m:1},{l:'Thin',m:1.4}],def:1},
   {id:'health',label:'His own health',help:'Coming back means a minutes limit and rust.',opts:[{l:'Healthy',v:0,e:0},{l:'Just back',s:'minutes limit',v:-15,e:-5},{l:'Playing hurt',v:-5,e:-4}],def:0},
@@ -558,7 +558,7 @@ function renderStats(){
   const p=PLAYERS[state.player],L=lines(p);
   const n=p.last5?p.last5.length:5,lastLabel=`Last ${n}`;
   $('#lastHead').textContent=n===1?'Last game':`Last ${n} games`;
-  const cols=[['Season',L.season]];if(L.last5)cols.push([lastLabel,L.last5]);
+  const cols=[['30 days',L.season]];if(L.last5)cols.push([lastLabel,L.last5]);
   const rows=[['Minutes',s=>f1(s.min)],['Points',s=>f1(s.pts)],['FGA',s=>f1(s.fga)],['FTA',s=>f1(s.fta)],['Turnovers',s=>f1(s.to)],['Tickets',s=>f1(tix(s))],['Points per ticket',s=>f2(ppt(s))],['True shooting',s=>Math.round(ppt(s)/2*1000)/10+'%']];
   $('#statTable').innerHTML=`<thead><tr><th></th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td>${cols.map(c=>`<td>${r[1](c[1])}</td>`).join('')}</tr>`).join('')}</tbody>`;
   if(!L.last5){$('#insight').textContent='Your numbers only. To use real stats, search for the player above.';$('#games').innerHTML='<p class="sub">No game log for a custom player.</p>';$('#src').textContent='';return}
@@ -566,13 +566,13 @@ function renderStats(){
   const tWord=Math.abs(lt-st)<1?`about the same tickets (${f1(lt)} vs ${f1(st)})`:`${lt>st?'more':'fewer'} tickets (${f1(lt)} vs ${f1(st)})`;
   const pWord=Math.abs(lp-sp)<.03?`each ticket worth about the same (${f2(lp)})`:`each ticket worth ${f2(lp)}, ${lp<sp?'down':'up'} from ${f2(sp)}`;
   let moved;
-  if(L.season.g<=n)moved=`These are all the games we have for him so far, so season and ${lastLabel.toLowerCase()} match until earlier games load.`;
+  if(L.season.g<=n)moved=`These are all the games we have for him so far, so the 30-day and ${lastLabel.toLowerCase()} numbers match until earlier games load.`;
   else if(Math.abs(lt-st)<1&&Math.abs(lp-sp)<.03)moved='Neither side moved much.';
   else moved=Math.abs(lp-sp)>=Math.abs(lt-st)/Math.max(st,0.1)*sp?'Efficiency is what moved.':'Volume is what moved.';
   $('#insight').textContent=`${p.short}'s ${lastLabel.toLowerCase()}: ${tWord}, ${pWord}. ${moved}`;
   const mx=Math.max(...p.last5.map(g=>g.pts),L.season.pts)*1.1;
   $('#games').innerHTML=p.last5.map(g=>`<div class="game"><span class="d">${g.d}</span><span>${g.o}</span><span class="bar"><i style="width:${g.pts/mx*100}%"></i><b style="left:${L.season.pts/mx*100}%"></b></span><span class="p">${g.pts}</span></div>`).join('');
-  $('#src').textContent=`Source: Highlightly box scores, games through ${THROUGH}. ${p.name} (${p.team}) has played ${L.season.g} game${L.season.g===1?'':'s'} so far in our data. Updates every night.`;
+  $('#src').textContent=`Source: Highlightly box scores, games through ${THROUGH}. ${p.name} (${p.team}) has played ${L.season.g} game${L.season.g===1?'':'s'} in the last 30 days of our data. Updates every night.`;
 }
 /* Leaders this week: per-game averages over the 7 days ending on the latest game date. */
 const LEAD=[
@@ -606,7 +606,7 @@ function renderLeaders(){
     :'<li class="sub">Nobody has 2 games in the last 7 days yet.</li>';
 }
 
-/* Consistent scorers: last 10 games against his season average. */
+/* Consistent scorers: last 10 games against his 30-day average. */
 let band=+(store.get('pp.band'))||4;
 function renderSteady(){
   $('#band').value=band;
@@ -686,7 +686,7 @@ function renderRead(){
   const a=l5.length?avg(l5,'pts'):0;
   $('#readInfo').innerHTML=`<p class="matchup">${esc(p.name)} ${vs}<small>${gm.date?longDay(gm.date):'Pick the game'} · ${esc(p.team)}</small></p>`+
     (l5.length?`<ol class="l5" aria-label="Points in his last ${l5.length} games">${l5.map(g=>`<li><b>${g.pts}</b><span>${esc(g.d)}<br>${esc(g.o)}</span></li>`).join('')}</ol>
-    <p class="l5avg"><b>${f1(a)} a game</b> over his last ${l5.length}${p.season&&p.season.g>l5.length?` · ${f1(p.season.pts)} for the season so far (${p.season.g} games)`:''}</p>`:'<p class="sub">No recent games stored for him yet.</p>');
+    <p class="l5avg"><b>${f1(a)} a game</b> over his last ${l5.length}${p.season&&p.season.g>l5.length?` · ${f1(p.season.pts)} over the last 30 days (${p.season.g} games)`:''}</p>`:'<p class="sub">No recent games stored for him yet.</p>');
 }
 function renderFlow(){
   const p=PLAYERS[state.player];if(!p)return;
@@ -920,7 +920,7 @@ async function start(){
     if(first){state.player=first;if(!recent.includes(first))recent=[first,...recent].slice(0,5)}
     const when=info?new Date(info.updated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
     let msg=`Stats as of ${THROUGH} games${when?` (updated ${when})`:''}. ${ALL.length} players.`;
-    if(info&&info.gamesStillToFetch>0)msg+=` Season numbers are still filling in: ${info.gamesStillToFetch} earlier games load over the next few nights.`;
+    if(info&&info.gamesStillToFetch>0)msg+=` The 30-day numbers are still filling in: ${info.gamesStillToFetch} earlier games load over the next night or two.`;
     $('#asof').textContent=msg;
   }catch(e){
     $('#asof').textContent="Couldn't load the stats. Check your connection, or use Custom player.";

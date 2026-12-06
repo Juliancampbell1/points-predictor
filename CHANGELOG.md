@@ -56,3 +56,8 @@
 - Every graded call now gets split the same way the call was built: **minutes** and **shots per minute** (volume), then **points per ticket** (efficiency). The biggest piece names the cause: Blowout, Left early (check if he got hurt), Extra minutes, Stopped shooting, Took over, Cold shooting or tough defence, Hot night, or Close call. Big turnover nights get flagged too.
 - A summary counts which kind of miss happens most, with a tip on what to change. The call table shows the cause next to each miss.
 - The nightly results file now also stores shots, free throws, turnovers and each game's final score.
+
+## Last 30 days instead of the whole season (Dec 6, 2026)
+
+- The nightly job now only fetches and counts games from the last 30 days, since calls are made day by day and week by week. The fill-in finishes in about 2 nights (around Dec 8) instead of 4 or 5, which leaves spare requests for later features.
+- "Season" is now "Last 30 days" everywhere on the page: the starting point, the stats table, the last-5 chart and Consistent scorers. Older stored games stay in the file but don't count.

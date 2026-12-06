@@ -1,9 +1,10 @@
 // Nightly data pull. Run by .github/workflows/nightly-data.yml (or by hand: node scripts/fetch-data.mjs).
 //
-// 1. Lists this season's games, then fetches box scores for finished games it hasn't stored yet,
-//    newest first, staying inside the free plan's daily request limit.
+// 1. Lists this season's games, then fetches box scores for finished games from the last
+//    WINDOW_DAYS (30) it hasn't stored yet, newest first, inside the free plan's daily request limit.
+//    Dijon works day by day and week by week, so older games aren't needed.
 // 2. Saves every box score in data/boxscores.json, so earlier games are never fetched twice.
-// 3. Builds data/players.json (season averages + last 10 games for every player who has played),
+// 3. Builds data/players.json (30-day averages + last 10 games for every player who has played),
 //    data/results.json (last 30 days of final scores, to grade saved calls),
 //    data/schedule.json (the next 14 days of games) and data/updated.json (when this ran).
 
@@ -13,6 +14,7 @@ import * as source from './sources/highlightly.mjs';
 const DATA = new URL('../data/', import.meta.url);
 const BUDGET = Number(process.env.REQUEST_BUDGET ?? 90); // of 100 a day; leaves room for a hand-run test
 const KEEP_IN_RESERVE = 5;
+const WINDOW_DAYS = Number(process.env.WINDOW_DAYS ?? 30); // how far back the averages and box scores go
 
 // Box score rows are stored as arrays in this column order, to keep the file small.
 const COLS = ['playerId', 'team', 'min', 'pts', 'fgm', 'fga', 'fg3m', 'fg3a', 'ftm', 'fta', 'reb', 'ast', 'tov', 'stl', 'blk', 'pm'];
@@ -20,6 +22,7 @@ const COLS = ['playerId', 'team', 'min', 'pts', 'fgm', 'fga', 'fg3m', 'fg3a', 'f
 const now = new Date();
 const season = now.getUTCMonth() >= 7 ? now.getUTCFullYear() + 1 : now.getUTCFullYear(); // Aug onward = next season
 const seasonLabel = `${season - 1}-${String(season).slice(2)}`;
+const windowFrom = isoDaysAgo(WINDOW_DAYS);
 
 await mkdir(DATA, { recursive: true });
 const store = await loadStore();
@@ -36,9 +39,9 @@ if (process.argv.includes('--rebuild')) {
 
 // 1. Which finished games are still missing?
 const games = await source.listSeasonGames(season);
-const finished = games.filter(g => g.finished).sort((a, b) => b.date.localeCompare(a.date));
+const finished = games.filter(g => g.finished && g.date >= windowFrom).sort((a, b) => b.date.localeCompare(a.date));
 const missing = finished.filter(g => !store.games[g.id]);
-console.log(`${seasonLabel}: ${games.length} games listed, ${finished.length} finished, ${missing.length} not stored yet`);
+console.log(`${seasonLabel}: ${games.length} games listed, ${finished.length} finished since ${windowFrom}, ${missing.length} not stored yet`);
 
 // 2. Fetch what the budget allows.
 let fetched = 0;
@@ -72,6 +75,8 @@ await writeJson('updated.json', {
   source: source.name,
   season: seasonLabel,
   gamesStored: Object.keys(store.games).length,
+  windowDays: WINDOW_DAYS,
+  windowFrom,
   gamesFinished: finished.length,
   gamesStillToFetch: stillMissing,
   players: players.length,
@@ -105,6 +110,7 @@ async function writeJson(file, value) {
 function buildPlayers() {
   const byPlayer = new Map();
   for (const [id, g] of Object.entries(store.games)) {
+    if (g.date < windowFrom) continue; // older games stay stored but don't count
     for (const arr of g.players) {
       const r = Object.fromEntries(COLS.map((c, i) => [c, arr[i]]));
       if (!r.min) continue; // on the roster but didn't play
@@ -123,7 +129,7 @@ function buildPlayers() {
       id: playerId,
       name: store.names[playerId] ?? String(playerId),
       team: logs[0].team, // team in his most recent game
-      season: {
+      season: { // the last WINDOW_DAYS, not the whole season (the page calls it "last 30 days")
         games: logs.length,
         min: avg(logs, 'min'), pts: avg(logs, 'pts'), fga: avg(logs, 'fga'), fta: avg(logs, 'fta'), tov: avg(logs, 'tov'),
         reb: avg(logs, 'reb'), ast: avg(logs, 'ast'), stl: avg(logs, 'stl'), blk: avg(logs, 'blk'),
@@ -137,13 +143,13 @@ function buildPlayers() {
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-// Final box scores from the last 30 days, for grading saved calls on the page.
+// Final box scores from the last WINDOW_DAYS, for grading saved calls on the page.
 // games: every stored final game, so the page can tell "didn't play" from "not played yet".
 // games: { date, home, away, hs, as } with the final score (hs = home points), to spot blowouts.
 // players: { playerId: [[date, points, minutes, FGA, FTA, turnovers, team], ...] }, including
 // 0-minute (did not play) rows. The page uses the extra columns to explain why a call missed.
 function buildResults() {
-  const from = isoDaysAgo(30);
+  const from = windowFrom;
   const out = { from, games: [], players: {} };
   const ids = Object.keys(store.games).filter(id => store.games[id].date >= from)
     .sort((a, b) => store.games[a].date.localeCompare(store.games[b].date));

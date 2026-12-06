@@ -75,3 +75,7 @@ Dijon is finishing a hand-worked walkthrough of the math (Deni Avdija) in chat. 
 Dijon's workflow, built into the predictor: (1) casual read from the matchup and last 5 games, model hidden, he types a number; (2) matchup dials only (`MATCHUP` in index.html), the tool suggests a number he keeps or changes; (3) every dial, the full true-shooting call. Saved calls carry `read`, `pick`, `match` (the tool's matchup number) and `pred`; the call log grades all three side by side.
 
 **Built (Dec 6, 2026):** "Why it missed" (`explain()` and `renderWhy()` in index.html; calls now also save `exp` = expected minutes, tickets, points per ticket and turnovers). After grading, split each miss into minutes, volume (tickets) and efficiency (points per ticket), and name the cause: blowout (fewer minutes, 20+ point margin), left early (far fewer minutes in a close game; say "check if he got hurt"), stopped shooting (fewer tickets per minute), cold shooting or tough defence (points per ticket down), turnovers, or a hot night. Needs `results.json` to also store FGA, FTA, turnovers and the final score. Then count which kind of miss happens most.
+
+## Rolling 30-day window (Dec 6, 2026)
+
+Dijon only needs recent games. `WINDOW_DAYS` (30) in `scripts/fetch-data.mjs` limits what is fetched and what counts: the `season` block in `players.json` is really the last 30 days, and the page labels it "Last 30 days". Change the one number to widen it.
