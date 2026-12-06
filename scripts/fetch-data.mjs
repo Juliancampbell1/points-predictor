@@ -1,0 +1,126 @@
+// Nightly data pull. Run by .github/workflows/nightly-data.yml (or by hand: node scripts/fetch-data.mjs).
+//
+// 1. Lists this season's games, then fetches box scores for finished games it hasn't stored yet,
+//    newest first, staying inside the free plan's daily request limit.
+// 2. Saves every box score in data/boxscores.json, so earlier games are never fetched twice.
+// 3. Builds data/players.json (season averages + last 10 games for every player who has played)
+//    and data/updated.json (when this ran and how complete the data is).
+
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import * as source from './sources/highlightly.mjs';
+
+const DATA = new URL('../data/', import.meta.url);
+const BUDGET = Number(process.env.REQUEST_BUDGET ?? 90); // of 100 a day; leaves room for a hand-run test
+const KEEP_IN_RESERVE = 5;
+
+// Box score rows are stored as arrays in this column order, to keep the file small.
+const COLS = ['playerId', 'team', 'min', 'pts', 'fgm', 'fga', 'fg3m', 'fg3a', 'ftm', 'fta', 'reb', 'ast', 'tov', 'stl', 'blk', 'pm'];
+
+const now = new Date();
+const season = now.getUTCMonth() >= 7 ? now.getUTCFullYear() + 1 : now.getUTCFullYear(); // Aug onward = next season
+const seasonLabel = `${season - 1}-${String(season).slice(2)}`;
+
+await mkdir(DATA, { recursive: true });
+const store = await loadStore();
+
+// 1. Which finished games are still missing?
+const games = await source.listSeasonGames(season);
+const finished = games.filter(g => g.finished).sort((a, b) => b.date.localeCompare(a.date));
+const missing = finished.filter(g => !store.games[g.id]);
+console.log(`${seasonLabel}: ${games.length} games listed, ${finished.length} finished, ${missing.length} not stored yet`);
+
+// 2. Fetch what the budget allows.
+let fetched = 0;
+for (const game of missing) {
+  if (source.requestsUsed >= BUDGET || source.requestsRemaining <= KEEP_IN_RESERVE) {
+    console.log(`Stopping for today: ${source.requestsUsed} requests used, ${source.requestsRemaining} left on the plan.`);
+    break;
+  }
+  try {
+    const rows = await source.getBoxScore(game);
+    if (rows.length === 0) { console.log(`  ${game.date} ${game.away} @ ${game.home}: no box score yet, will retry`); continue; }
+    for (const r of rows) store.names[r.playerId] = r.name;
+    store.games[game.id] = { date: game.date, home: game.home, away: game.away, players: rows.map(r => COLS.map(c => r[c] ?? 0)) };
+    fetched++;
+  } catch (err) {
+    console.log(`  ${game.date} ${game.away} @ ${game.home}: ${err.message}`);
+    if (/-> 429/.test(err.message)) break; // out of requests
+  }
+}
+console.log(`Fetched ${fetched} box scores with ${source.requestsUsed} requests.`);
+
+// 3. Write the files.
+await saveStore();
+const players = buildPlayers();
+await writeJson('players.json', players);
+const stillMissing = finished.filter(g => !store.games[g.id]).length;
+await writeJson('updated.json', {
+  updated: now.toISOString(),
+  source: source.name,
+  season: seasonLabel,
+  gamesStored: Object.keys(store.games).length,
+  gamesFinished: finished.length,
+  gamesStillToFetch: stillMissing,
+  players: players.length,
+  requestsUsed: source.requestsUsed,
+});
+console.log(`Wrote ${players.length} players. ${stillMissing ? `${stillMissing} games still to fetch on later nights.` : 'All finished games stored.'}`);
+
+// ---------------------------------------------------------------------------
+
+async function loadStore() {
+  try {
+    const s = JSON.parse(await readFile(new URL('boxscores.json', DATA), 'utf8'));
+    if (s.season === season) return s;
+    console.log(`New season (${seasonLabel}): starting a fresh box score file.`);
+  } catch { /* first run */ }
+  return { season, columns: COLS, names: {}, games: {} };
+}
+
+// One game per line, so each night's commit shows only the new games.
+async function saveStore() {
+  const ids = Object.keys(store.games).sort((a, b) => store.games[a].date.localeCompare(store.games[b].date) || a - b);
+  const lines = ids.map(id => `    ${JSON.stringify(id)}: ${JSON.stringify(store.games[id])}`);
+  const text = `{\n  "season": ${season},\n  "columns": ${JSON.stringify(COLS)},\n  "names": ${JSON.stringify(store.names)},\n  "games": {\n${lines.join(',\n')}\n  }\n}\n`;
+  await writeFile(new URL('boxscores.json', DATA), text);
+}
+
+async function writeJson(file, value) {
+  await writeFile(new URL(file, DATA), JSON.stringify(value, null, 1) + '\n');
+}
+
+function buildPlayers() {
+  const byPlayer = new Map();
+  for (const [id, g] of Object.entries(store.games)) {
+    for (const arr of g.players) {
+      const r = Object.fromEntries(COLS.map((c, i) => [c, arr[i]]));
+      if (!r.min) continue; // on the roster but didn't play
+      const opp = r.team === g.home ? g.away : g.home;
+      const log = { date: g.date, gameId: Number(id), team: r.team, opp, home: r.team === g.home, ...r };
+      if (!byPlayer.has(r.playerId)) byPlayer.set(r.playerId, []);
+      byPlayer.get(r.playerId).push(log);
+    }
+  }
+
+  const avg = (logs, key) => round(logs.reduce((s, l) => s + l[key], 0) / logs.length);
+  const out = [];
+  for (const [playerId, logs] of byPlayer) {
+    logs.sort((a, b) => b.date.localeCompare(a.date) || b.gameId - a.gameId);
+    out.push({
+      id: playerId,
+      name: store.names[playerId] ?? String(playerId),
+      team: logs[0].team, // team in his most recent game
+      season: {
+        games: logs.length,
+        min: avg(logs, 'min'), pts: avg(logs, 'pts'), fga: avg(logs, 'fga'), fta: avg(logs, 'fta'), tov: avg(logs, 'tov'),
+        reb: avg(logs, 'reb'), ast: avg(logs, 'ast'), stl: avg(logs, 'stl'), blk: avg(logs, 'blk'),
+      },
+      last10: logs.slice(0, 10).map(l => ({
+        date: l.date, opp: l.opp, home: l.home, min: l.min, pts: l.pts, fga: l.fga, fta: l.fta, tov: l.tov,
+      })),
+    });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function round(n) { return Math.round(n * 10) / 10; }

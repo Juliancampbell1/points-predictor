@@ -1,0 +1,37 @@
+name: Nightly data
+
+on:
+  schedule:
+    - cron: '0 10 * * *' # 10:00 UTC = 4 AM Central (5 AM during daylight saving), after West Coast games end
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-data
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pull stats
+        run: node scripts/fetch-data.mjs
+        env:
+          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+      - name: Commit changed data
+        run: |
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898809+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Nightly data: $(date -u +%Y-%m-%d)"
+          git push
