@@ -446,14 +446,16 @@ const FACTORS=[
   {id:'back',label:'Teammate returning',help:'A star coming back takes tickets but opens the floor.',opts:[{l:'Nobody',v:0,e:0},{l:'Role player back',v:-2,e:1},{l:'Star back',v:-8,e:4}],def:0},
   {id:'def',label:'Opponent defence',help:'Better defenders and schemes make each ticket harder.',opts:[{l:'Elite',v:0,e:-6},{l:'Average',v:0,e:0},{l:'Weak',v:0,e:5}],def:1},
   {id:'pace',label:'Pace',help:'More possessions in the game means more tickets for everyone.',opts:[{l:'Slow',v:-4,e:0},{l:'Average',v:0,e:0},{l:'Fast',v:4,e:0}],def:1},
-  {id:'rest',label:'Rest',help:'Tired legs show up in jump shots first.',opts:[{l:'Extra rest',v:0,e:1},{l:'Normal',v:0,e:0},{l:'Back-to-back',v:-2,e:-3}],def:1},
+  {id:'rest',label:'Rest',help:'Tired legs show up in jump shots first.',opts:[{l:'Extra rest',v:0,e:1},{l:'Normal',v:0,e:0},{l:'Back-to-back',v:-2,e:-2}],def:1},
   {id:'blow',label:'Blowout risk',help:'A big lead or deficit can sit him for the fourth.',opts:[{l:'Low',v:0,e:0},{l:'Medium',v:-4,e:0},{l:'High',v:-9,e:0}],def:0},
-  {id:'venue',label:'Venue',help:'A small edge at home.',opts:[{l:'Either',v:0,e:0},{l:'Home',v:0,e:1.5},{l:'Away',v:0,e:-1.5}],def:0}
+  {id:'venue',label:'Venue',help:'A small edge at home.',opts:[{l:'Either',v:0,e:0},{l:'Home',v:0,e:1},{l:'Away',v:0,e:-1}],def:0}
 ];
 const DEFAULT_DIALS=JSON.stringify(FACTORS.map(f=>f.opts.map(o=>({v:o.v,e:o.e,m:o.m}))));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const saved=store.get('pp.dials');
-if(saved&&saved.length===FACTORS.length)FACTORS.forEach((f,i)=>f.opts.forEach((o,j)=>{const s=saved[i]&&saved[i][j];if(s){o.v=s.v;o.e=s.e;o.m=s.m}}));
+const OLD_DEFAULTS={'rest.2.e':-3,'venue.1.e':1.5,'venue.2.e':-1.5}; /* before Dec 6, 2026 */
+if(saved&&saved.length===FACTORS.length)FACTORS.forEach((f,i)=>f.opts.forEach((o,j)=>{const s=saved[i]&&saved[i][j];if(s){
+  const keepE=OLD_DEFAULTS[f.id+'.'+j+'.e']===s.e;o.v=s.v;if(!keepE)o.e=s.e;o.m=s.m}}));
 const cs=store.get('pp.custom')||{name:'Custom player',pts:20,fga:16,fta:5,to:2,min:32};
 const state={player:'custom',sel:{},step:1};
 let pickTouched=false;
@@ -490,10 +492,18 @@ function compute(only){
   });
   const nt=bt*(1+v/100),nppt=bppt*(1+e/100),pred=nt*nppt;
   const volEff=bppt*(nt-bt),effEff=nt*(nppt-bppt);
-  let spread=pred*0.15;
-  if(!p.custom&&p.last5.length>1){const pts=p.last5.map(r=>r.pts),m=avg(p.last5,'pts');const sd=Math.sqrt(pts.reduce((a,x)=>a+(x-m)**2,0)/(pts.length-1));spread=Math.max(3,sd*pred/Math.max(m,1))}
+  /* Likely range = where about 8 in 10 games land: ±1.28 standard deviations, the high side a bit wider
+     (big nights stretch further than bad ones). The SD comes from every game in his last 30 days,
+     scaled to the call, and is never under a quarter of the call. */
+  let sd=pred*0.25;
+  if(!p.custom){
+    const log=RESULTS&&RESULTS.players[state.player.slice(1)];
+    let pts=log?log.filter(r=>r[2]>0).map(r=>r[1]):[];
+    if(pts.length<5)pts=p.last5.map(r=>r.pts);
+    if(pts.length>1){const m=pts.reduce((a,x)=>a+x,0)/pts.length;const s=Math.sqrt(pts.reduce((a,x)=>a+(x-m)**2,0)/(pts.length-1));sd=Math.max(sd,s*pred/Math.max(m,1))}
+  }
   const to=b.to*(1+(v>0?1.2:1)*v/100);
-  return{p,b,bt,bppt,nt,nppt,pred,volEff,effEff,base:b.pts,lo:Math.max(0,pred-spread),hi:pred+spread,v,e,act,to};
+  return{p,b,bt,bppt,nt,nppt,pred,volEff,effEff,base:b.pts,lo:Math.max(0,pred-1.2*sd),hi:pred+1.4*sd,v,e,act,to};
 }
 
 function renderPlayers(){
@@ -565,7 +575,7 @@ function renderGroups(){
 function renderCall(r){
   const name=r.p.custom?(cs.name||'Custom player'):r.p.name;
   $('#pred').innerHTML=`${f1(r.pred)}<small>pts</small>`;
-  $('#range').textContent=`Likely ${Math.round(r.lo)}–${Math.round(r.hi)}`;
+  $('#range').textContent=`Likely ${Math.round(r.lo)}–${Math.round(r.hi)} (8 in 10 games)`;
   $('#who').textContent=`${name} · usual ${f1(r.base)} · about ${f1(r.to)} turnovers`;
   $('#miniName').textContent=name;$('#miniPred').textContent=f1(r.pred)+' pts';
   $('#formula').innerHTML=`<b class="v">${f1(r.nt)} tickets</b> × <b class="e">${f2(r.nppt)} per ticket</b> = ${f1(r.pred)}`;
@@ -891,7 +901,7 @@ function renderFlow(){
   if(st===2){
     const m=compute(MATCHUP);
     $('#matchNum').innerHTML=`${f1(m.pred)}<small>pts</small>`;
-    $('#matchRange').textContent=`Likely ${Math.round(m.lo)}–${Math.round(m.hi)}`;
+    $('#matchRange').textContent=`Likely ${Math.round(m.lo)}–${Math.round(m.hi)} (8 in 10 games)`;
     $('#matchWho').textContent=`Matchup dials only · his usual ${f1(m.base)}`;
     $('#matchActive').innerHTML=m.act.length?m.act.map(a=>`<li>${esc(a.l)}</li>`).join(''):'<li>No matchup dials set yet</li>';
     if(!pickTouched)$('#myPick').value=f1(m.pred);
@@ -1086,7 +1096,7 @@ function renderCalls(){
     $('#callSum').innerHTML=`<div class="tile"><span class="num">${done.length}</span><span>call${done.length===1?'':'s'} graded${pending?` · ${pending} waiting`:''}</span></div>`+
       per.map(x=>`<div class="tile${x===best?' best':''}"><span class="num">${f1(x.abs)}</span><span><b>${x.l}</b>: average miss in points. You run ${missWords(x.bias)}.${vsUsual(x)}${x.n<done.length?` (${x.n} of ${done.length} calls)`:''}</span>${x===best?'<span class="tag">Closest so far</span>':''}</div>`).join('')+
       (usualAbs!==null?`<div class="tile usual"><span class="num">${f1(usualAbs)}</span><span><b>His usual</b>: average miss if you had just used his usual number. The bar to beat.${done.length<10?' Give it 10+ calls before reading much into who wins.':''}</span></div>`:'')+
-      `<div class="tile"><span class="num">${Math.round(inside/done.length*100)}%</span><span>landed inside the true-shooting range (${inside} of ${done.length})</span></div>`;
+      `<div class="tile"><span class="num">${Math.round(inside/done.length*100)}%</span><span>landed inside the true-shooting range (${inside} of ${done.length}). It should be about 80%: much lower means the range is too narrow, much higher means too wide.${done.length<30?' Under 30 calls this can swing a lot by chance.':''}</span></div>`;
   }
   /* group the misses by every factor option he picked */
   const groups=new Map();

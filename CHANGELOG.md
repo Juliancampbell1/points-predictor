@@ -101,3 +101,11 @@
 ## Scorecard against his usual number (Dec 6, 2026)
 
 - Your calls now has a "His usual" tile: how far off you'd have been just using his usual number on the same games. That's the bar to beat. Each step's tile says how much closer or further off than his usual it was.
+
+## Smaller rest and home dials, honest range (Dec 6, 2026)
+
+Dijon approved these model changes from the research report.
+
+- Back-to-back now costs 2% per ticket instead of 3% (studies find about 1.7%). Home and Away are now ±1% instead of ±1.5% (home court is worth about ±0.9% each side). If you had tuned these yourself, your values stay; untouched dials move to the new defaults.
+- "Likely" is now an honest 8-in-10 range: ±1.28 standard deviations of his points over his whole last 30 days (not just 5 games), scaled to the call, never narrower than a quarter of the call, with the high side a bit wider because big nights stretch further than bad ones. Ranges are wider and steadier than before.
+- The in-range tile now says the target is about 80%, and that under 30 calls it swings a lot by chance.
