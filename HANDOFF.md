@@ -64,6 +64,7 @@ Add both as sections on the page. Tapping a player in either one loads him into 
   - Average miss and the share of calls inside the range.
   - **Which factors he misjudges:** group the misses by each factor he picked (for example, "When you pick Teammate out: Second scorer, you're 3.1 points low on average"). This is the main point of the log, because it tells him which dials to tune.
 - Start with localStorage plus Export and Import buttons (a JSON file), so his calls don't get lost. Ask Dijon whether he wants them synced between phone and laptop later. He already uses Supabase for another app, which could do it.
+- **Decided (Dec 6, 2026): no sync for now.** Export and Import are enough. Calls stay in each browser's localStorage (`pp.calls`).
 
 ## Not in Claude Code
 
