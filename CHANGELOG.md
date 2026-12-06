@@ -41,3 +41,7 @@
 - "How my calls are doing" grades each call when its box score arrives: what he scored, the miss and whether it landed inside the range. It shows the average miss, whether you run high or low, and the share inside the range.
 - "Which dials you misjudge" groups the misses by each dial you picked, so you can see which ones to tune.
 - Calls are saved in this browser. Export my calls and Import calls move them to another device or keep a backup.
+
+## Injury report link (Dec 6, 2026)
+
+- Under "Teammate out", a link opens the player's team injury report on ESPN in a new tab. You read it yourself and set the dials; the page never downloads ESPN's data. (CBS Sports and Basketball-Reference were checked too: both forbid automatic downloads, and the free injury APIs need permission or payment.)
