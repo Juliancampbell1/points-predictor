@@ -14,12 +14,16 @@ It needs Node 22+. If the install fails, tell Dijon and carry on.
 
 Research two or three NBA stats sources and show Dijon a short comparison: cost, whether the terms allow automated use, whether it needs an API key, and whether it has season averages, game logs and box scores. Some big stats sites forbid scraping, so leave those out. Recommend one, and wait for his pick before writing code.
 
-**Decided (Dec 5, 2026):**
-- **Stats:** the Kaggle dataset "NBA Dataset: Box Scores and Stats (1947 - Today)" by Eoin A Moore (`eoinamoore/historical-nba-data-and-player-box-scores`). CC0, updated nightly, game-by-game player box scores. Download it with Kaggle's official API; the Kaggle username and key go in repository secrets. The numbers come from NBA.com, so credit NBA.com on the page.
-  - Known risks: it's one volunteer's pipeline (the author reported nightly-upload trouble in Dec 2026, and whole-dataset downloads sometimes fail, so download single files). NBA.com's terms restrict "comprehensive, regularly updated" stats sites, which makes this a gray area for a personal, non-commercial tool.
-  - Keep the download in one swappable module, so BALLDONTLIE All-Star ($9.99/mo, clear terms) can replace it.
-- **Injuries:** Sleeper's free public API (`https://api.sleeper.app/v1/players/nba`, no key, non-commercial use allowed). Fields: `injury_status`, `injury_body_part`, `news_updated`. Pull once a day. NBA isn't officially documented by Sleeper, so it could change.
-- **Ruled out:** NBA.com, ESPN, Basketball-Reference, StatMuse and theScore. Their terms forbid automated collection or comprehensive stats sites.
+**Decided (Dec 6, 2026):**
+- **Stats: Highlightly NBA API, free Basic plan** (`https://nba.highlightly.net`, header `x-rapidapi-key`). $0, 100 requests a day, no card.
+  - `GET /matches?league=NBA&date=YYYY-MM-DD` gives each game's id, date, state (use `Finished`), home team and away team. `GET /box-score/{matchId}` gives each player's stats as name/value pairs ("Total Minutes Played", "Total Points Scored", "Total Field Goals" = attempts, "Total Free Throws" = attempts, "Total Turnovers", and more).
+  - Terms 6.1 allow storing the data and displaying it on your own website. No attribution required. Don't resell it or run a mirror of their API.
+  - The API key goes in the repository secret `HIGHLIGHTLY_API_KEY`. Never put it in the repo or the page.
+  - To check in the first test: free-tier responses say "Some results might be hidden with FREE tier", so make sure every NBA game for a date comes back, and that the 2026-27 season is covered.
+  - A night is about 16 requests. Backfilling the season so far (about 330 games) takes about 4 nights at 100 a day; spread it out and stay under the quota.
+- **Backup stats source:** the Kaggle dataset `eoinamoore/historical-nba-data-and-player-box-scores` (CC0, nightly, built from NBA.com numbers). Reliability depends on one volunteer, and NBA.com's terms make it a gray area. Use it only if Highlightly fails or for a one-time backfill, and keep the download in one swappable module.
+- **Injuries: not decided yet.** Sleeper's terms (General Terms of Use, section 11) forbid automated access without Sleeper's written approval. Its API docs approve the documented read-only API, but they say only NFL is supported, so pulling NBA injuries (`/v1/players/nba`) is a gray area. Sleeper's stats endpoints on `api.sleeper.com` aren't documented at all, so don't use them. Options: Dijon sets injury factors himself, or he emails Sleeper for permission.
+- **Ruled out:** NBA.com, ESPN, Basketball-Reference, StatMuse, theScore, Google search results, Apify scrapers of those sites, and Yahoo Fantasy (needs an application and approval). Their terms forbid automated collection, or they don't fit.
 
 ## Step 2: Nightly data pipeline
 
