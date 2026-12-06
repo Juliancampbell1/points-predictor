@@ -69,3 +69,9 @@ Add both as sections on the page. Tapping a player in either one loads him into 
 ## Not in Claude Code
 
 Dijon is finishing a hand-worked walkthrough of the math (Deni Avdija) in chat. That's learning, not building, so it stays there.
+
+## After Step 5: three-step calls (Dec 6, 2026)
+
+Dijon's workflow, built into the predictor: (1) casual read from the matchup and last 5 games, model hidden, he types a number; (2) matchup dials only (`MATCHUP` in index.html), the tool suggests a number he keeps or changes; (3) every dial, the full true-shooting call. Saved calls carry `read`, `pick`, `match` (the tool's matchup number) and `pred`; the call log grades all three side by side.
+
+**Next, agreed with Dijon:** "Why it missed". After grading, split each miss into minutes, volume (tickets) and efficiency (points per ticket), and name the cause: blowout (fewer minutes, 20+ point margin), left early (far fewer minutes in a close game; say "check if he got hurt"), stopped shooting (fewer tickets per minute), cold shooting or tough defence (points per ticket down), turnovers, or a hot night. Needs `results.json` to also store FGA, FTA, turnovers and the final score. Then count which kind of miss happens most.

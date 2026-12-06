@@ -45,3 +45,8 @@
 ## Injury report link (Dec 6, 2026)
 
 - Under "Teammate out", a link opens the player's team injury report on ESPN in a new tab. You read it yourself and set the dials; the page never downloads ESPN's data. (CBS Sports and Basketball-Reference were checked too: both forbid automatic downloads, and the free injury APIs need permission or payment.)
+
+## Three-step calls (Dec 6, 2026)
+
+- A call is now made in three steps. **1 Your read:** pick the game and see his last 5 games, with the model hidden, then type your prediction. **2 The matchup:** set the matchup dials (starting point, defence, pace, rest, blowout, venue); the tool suggests a matchup number that you keep or change as your pick. **3 True shooting:** the roster dials join in and the full tickets × points-per-ticket call appears, with all three numbers side by side.
+- "Save all three" stores your read, your pick and the true-shooting call. "How my calls are doing" shows each step's average miss and marks whichever is closest so far.
