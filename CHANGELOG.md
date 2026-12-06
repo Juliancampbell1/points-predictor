@@ -32,3 +32,4 @@
 - **Consistent scorers:** over each player's last 10 games, how many landed within ±4 of his season average and how many met or beat it, plus his spread. At least 8 games and 20 minutes a game. The ±4 band can be changed on the page.
 - Tap a player in either list to load him into the predictor.
 - The game logs in `players.json` now include rebounds, assists, steals and blocks.
+- Consistent scorers now requires 10+ points a game, so low scorers don't look steady just because they barely score.

@@ -448,7 +448,7 @@ function renderSteady(){
   if(!ALL.length){$('#steady').innerHTML='';$('#steadyNote').textContent='';return}
   const rows=[];
   for(const j of ALL){
-    const g=j.last10;if(g.length<8||j.season.min<20)continue;
+    const g=j.last10;if(g.length<8||j.season.min<20||j.season.pts<10)continue; /* scorers only: 10+ points a game */
     const avgPts=j.season.pts,pts=g.map(x=>x.pts);
     const near=pts.filter(p=>Math.abs(p-avgPts)<=band).length,over=pts.filter(p=>p>=avgPts).length;
     const m=pts.reduce((a,b)=>a+b,0)/pts.length,spread=Math.sqrt(pts.reduce((a,b)=>a+(b-m)**2,0)/(pts.length-1));
@@ -459,7 +459,7 @@ function renderSteady(){
   $('#steady').innerHTML=top.length?`<thead><tr><th>Player</th><th>Avg</th><th>Within ±${band}</th><th>At or above</th><th>Spread</th></tr></thead><tbody>${top.map(r=>`<tr><td><button type="button" class="linkbtn" data-pick="p${r.j.id}">${esc(r.j.name)}</button><small>${esc(r.j.team)}</small></td><td>${f1(r.avgPts)}</td><td>${r.near} of ${r.n}</td><td>${r.over} of ${r.n}</td><td>±${f1(r.spread)}</td></tr>`).join('')}</tbody>`:'';
   const filling=INFO&&INFO.gamesStillToFetch>0;
   $('#steadyNote').textContent=(top.length?'Ranked by games within the band, then by the smaller spread. Spread is how far his points usually land from his recent average, give or take. ':'Nobody qualifies yet. ')
-    +`Players need at least 8 games and 20 minutes a game.${filling?' More players appear as earlier games load over the next few nights.':''}`;
+    +`Players need at least 8 games, 20 minutes and 10 points a game.${filling?' More players appear as earlier games load over the next few nights.':''}`;
 }
 $('#band').addEventListener('input',ev=>{const n=parseInt(ev.target.value,10);if(n>=1&&n<=15){band=n;store.set('pp.band',n);renderSteady()}});
 
