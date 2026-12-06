@@ -6,3 +6,7 @@
 - Brunson and Luka loaded with season and last-5 stats (ESPN, as of Dec 2, 2026), plus a custom player.
 - Ten factors push volume or efficiency. The bridge chart shows usual points, volume, efficiency and the call, with a likely range.
 - Every factor's percentages can be tuned on the page.
+
+## Version 2, Step 0 (Dec 5, 2026)
+
+- Installed Leonxlnx's Taste Skill (design-taste-frontend 2.5.1) for design work. Its files stay on this computer; `skills-lock.json` records the exact version so it can be reinstalled.
