@@ -90,3 +90,10 @@
 ## Notes on each call (Dec 6, 2026)
 
 - Step 3 has an optional "Your notes" box for why you called it that way (up to 500 characters). The note is saved with the call, shown under it in Your calls, shown next to the cause in Why it missed once the game is graded, and kept in exports and imports.
+
+## Team rankings extras (Dec 6, 2026)
+
+- Tap any team name for its breakdown: how many points per 100 its shooting (eFG%), turnovers, free throws and "other" (mostly offensive rebounds, which the box score doesn't have) add or cost against an average team. It opens on the team of the player you picked.
+- The breakdown also checks the schedule: how good the defences (or offences) it faced were, and its rating adjusted for that.
+- Trust labels: grades from fewer than 8 games have a dashed outline and say "early read". The one-week view says so once in the column heading.
+- Step 2's opponent defence suggestion now adds the defence's style when it's in the league's top or bottom 5: gives up a lot of threes or takes the three away, fouls a lot or rarely fouls, forces lots of turnovers.
