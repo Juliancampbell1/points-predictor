@@ -122,3 +122,10 @@ Dijon approved these model changes from the research report.
 
 - In step 3, Teammate out now shows how he scored in the last 30 days with and without each regular teammate (20+ minutes) who missed at least 2 of his games: points, tickets and points per ticket, and the % change without him. It's real evidence for the Teammate out dial. Small samples are flagged as a hint.
 - A reminder: a teammate who has been out the whole 30 days is already in his usual, so leave Teammate out at Nobody for him.
+
+## Tickets in shots and free throws (Dec 6, 2026)
+
+- Ticket numbers are now spelled out as shots (FGA) and free throws (FTA), and points per ticket as true shooting %, so a % means something concrete:
+  - Teammate with/without: each line shows "pts on X shots + Y free throws = Z tickets", and the change reads like "tickets +38%, which is +7.3 shots and −1.9 free throws a game. Per ticket +13%, which is true shooting 56.4% → 63.7%."
+  - Dial labels: "tickets +12% (+1.9 shots, +1.0 FT)" for the player you picked.
+  - The call: under the formula, "22.6 tickets ≈ 18.4 shots + 9.6 free throws · 1.13 per ticket = 56.7% true shooting".

@@ -143,6 +143,7 @@ select:focus-visible,.savebtn:focus-visible,.reset:focus-visible{outline:2px sol
 .big small{font-size:.32em;color:var(--ink);margin-left:6px}
 .range{font-size:18px;font-weight:600}
 .formula{font-family:"Barlow Condensed",Inter,sans-serif;font-size:22px;margin:8px 0 2px;white-space:normal}
+.formula small{display:block;font:14px Inter,sans-serif;color:var(--muted);margin-top:2px}
 .formula b.v{color:var(--vol)}.formula b.e{color:var(--eff)}
 .verdict{margin:4px 0 0;max-width:60ch}
 .fig{position:relative;height:290px;margin-top:14px}
@@ -575,7 +576,7 @@ function teammateSplit(p,pid){
   const mine=new Map(RESULTS.players[pid].filter(r=>r[2]>0&&r[6]===p.team).map(r=>[r[0],r]));
   if(mine.size<4)return'';
   const tix=r=>r[3]+0.44*r[4],sum=(rs,f)=>rs.reduce((a,r)=>a+f(r),0);
-  const line=rs=>({n:rs.length,pts:sum(rs,r=>r[1])/rs.length,tix:sum(rs,tix)/rs.length,ppt:sum(rs,tix)?sum(rs,r=>r[1])/sum(rs,tix):0});
+  const line=rs=>({n:rs.length,pts:sum(rs,r=>r[1])/rs.length,fga:sum(rs,r=>r[3])/rs.length,fta:sum(rs,r=>r[4])/rs.length,tix:sum(rs,tix)/rs.length,ppt:sum(rs,tix)?sum(rs,r=>r[1])/sum(rs,tix):0});
   const out=[];
   for(const[id,rows]of Object.entries(RESULTS.players)){
     if(id===pid)continue;
@@ -587,14 +588,14 @@ function teammateSplit(p,pid){
     const j=BY_ID.get('p'+id);
     out.push({name:j?j.name:'Player '+id,min:sum(played,r=>r[2])/played.length,w:line(w.map(d=>mine.get(d))),wo:line(wo.map(d=>mine.get(d)))});
   }
-  const pct=(a,b)=>b?Math.round((a/b-1)*100):0,sp=x=>(x>0?'+':x<0?'−':'')+Math.abs(x)+'%';
+  const dn=n=>(n>=0?'+':'−')+f1(Math.abs(n)),pct=(a,b)=>b?Math.round((a/b-1)*100):0,sp=x=>(x>0?'+':x<0?'−':'')+Math.abs(x)+'%';
   const head=`<p class="splithead">With and without, last 30 days</p>`;
-  const tip='<p class="splitnote">If a teammate has been out for the whole 30 days, his usual already counts that, so leave Teammate out at Nobody for him.</p>';
+  const tip='<p class="splitnote">Tickets = shots + 0.44 × free throws, since about 2 free throws use one trip. Points per ticket ÷ 2 = true shooting %.</p><p class="splitnote">If a teammate has been out for the whole 30 days, his usual already counts that, so leave Teammate out at Nobody for him.</p>';
   if(!out.length)return`<div class="split">${head}<p class="splitnote" style="margin-top:0">No regular teammate has missed 2 or more of his games lately, so there's no split to show.</p>${tip}</div>`;
   return`<div class="split">${head}${out.sort((a,b)=>b.min-a.min).slice(0,3).map(x=>`<div class="splitrow">
-    <p><b>Without ${esc(x.name)}</b> <small>(${x.wo.n} games)</small><span>${f1(x.wo.pts)} pts · <b class="v">${f1(x.wo.tix)} tickets</b> · <b class="e">${f2(x.wo.ppt)} per ticket</b></span></p>
-    <p><b>With him</b> <small>(${x.w.n} games)</small><span>${f1(x.w.pts)} pts · <b class="v">${f1(x.w.tix)} tickets</b> · <b class="e">${f2(x.w.ppt)} per ticket</b></span></p>
-    <p class="splitnote">Without him: tickets ${sp(pct(x.wo.tix,x.w.tix))}, per ticket ${sp(pct(x.wo.ppt,x.w.ppt))}.${Math.min(x.wo.n,x.w.n)<4?' Only a few games on one side, so treat it as a hint.':''}</p></div>`).join('')}${tip}</div>`;
+    <p><b>Without ${esc(x.name)}</b> <small>(${x.wo.n} games)</small><span>${f1(x.wo.pts)} pts on ${f1(x.wo.fga)} shots + ${f1(x.wo.fta)} free throws = <b class="v">${f1(x.wo.tix)} tickets</b> · <b class="e">${f2(x.wo.ppt)} per ticket</b></span></p>
+    <p><b>With him</b> <small>(${x.w.n} games)</small><span>${f1(x.w.pts)} pts on ${f1(x.w.fga)} shots + ${f1(x.w.fta)} free throws = <b class="v">${f1(x.w.tix)} tickets</b> · <b class="e">${f2(x.w.ppt)} per ticket</b></span></p>
+    <p class="splitnote">Without him: <b class="v">tickets ${sp(pct(x.wo.tix,x.w.tix))}</b>, which is ${dn(x.wo.fga-x.w.fga)} shot${Math.abs(x.wo.fga-x.w.fga)>=0.95&&Math.abs(x.wo.fga-x.w.fga)<1.05?'':'s'} and ${dn(x.wo.fta-x.w.fta)} free throws a game. <b class="e">Per ticket ${sp(pct(x.wo.ppt,x.w.ppt))}</b>, which is true shooting ${pct1(x.w.ppt/2)}% → ${pct1(x.wo.ppt/2)}%.${Math.min(x.wo.n,x.w.n)<4?' Only a few games on one side, so treat it as a hint.':''}</p></div>`).join('')}${tip}</div>`;
 }
 function renderGroups(){
   const p=PLAYERS[state.player];
@@ -602,7 +603,8 @@ function renderGroups(){
     if(f.base&&p.custom)return'';
     if(!p.custom&&state.step===2&&!MATCHUP.includes(f.id))return'';
     const cur=f.opts[state.sel[f.id]];
-    const eff=f.base?'':f.mult?`×${cur.m} on teammate volume`:(cur.v||cur.e?[cur.v?`tickets ${sgn(cur.v).replace('.0','')}%`:'',cur.e?`per ticket ${sgn(cur.e).replace('.0','')}%`:''].filter(Boolean).join(', '):'no change');
+    const b0=baseLine(p),shots=v=>` (${v>0?'+':'−'}${f1(Math.abs(b0.fga*v/100))} shots, ${v>0?'+':'−'}${f1(Math.abs(b0.fta*v/100))} FT)`;
+    const eff=f.base?'':f.mult?`×${cur.m} on teammate volume`:(cur.v||cur.e?[cur.v?`tickets ${sgn(cur.v).replace('.0','')}%${shots(cur.v)}`:'',cur.e?`per ticket ${sgn(cur.e).replace('.0','')}%`:''].filter(Boolean).join(', '):'no change');
     const sg=!p.custom&&state.step>=2&&sugg&&sugg[f.id];
     return`<div class="group"><div class="glabel">${f.label}<span>${eff}</span></div><p class="ghelp">${f.help}</p>${sg?`<p class="sugg"><b>Suggested: ${f.opts[sg.i].l}.</b> ${esc(sg.why)}${state.sel[f.id]!==sg.i?' <em>You changed it.</em>':''}</p>`:''}${f.id==='out'&&!p.custom&&p.team?injuryLink(p.team)+teammateSplit(p,state.player.slice(1)):''}<div class="seg">${f.opts.map((o,i)=>`<button type="button" data-f="${f.id}" data-i="${i}" aria-pressed="${state.sel[f.id]===i}">${o.l}${o.s?`<em>${o.s}</em>`:''}</button>`).join('')}</div></div>`;
   }).join('');
@@ -613,7 +615,7 @@ function renderCall(r){
   $('#range').textContent=`Likely ${Math.round(r.lo)}–${Math.round(r.hi)} (8 in 10 games)`;
   $('#who').textContent=`${name} · usual ${f1(r.base)} · about ${f1(r.to)} turnovers`;
   $('#miniName').textContent=name;$('#miniPred').textContent=f1(r.pred)+' pts';
-  $('#formula').innerHTML=`<b class="v">${f1(r.nt)} tickets</b> × <b class="e">${f2(r.nppt)} per ticket</b> = ${f1(r.pred)}`;
+  $('#formula').innerHTML=`<b class="v">${f1(r.nt)} tickets</b> × <b class="e">${f2(r.nppt)} per ticket</b> = ${f1(r.pred)}<small>${f1(r.nt)} tickets ≈ ${f1(r.b.fga*(1+r.v/100))} shots + ${f1(r.b.fta*(1+r.v/100))} free throws · ${f2(r.nppt)} per ticket = ${pct1(r.nppt/2)}% true shooting</small>`;
   let vd;
   if(Math.abs(r.volEff)<0.05&&Math.abs(r.effEff)<0.05)vd='Nothing set yet, so the call is his usual number. Pick what is different tonight.';
   else{
