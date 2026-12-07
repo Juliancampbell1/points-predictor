@@ -139,3 +139,10 @@ Dijon approved this model change.
 ## Beta testing begins (Dec 6, 2026)
 
 - Feature work is done. From here: daily calls, and fixes for anything that breaks or confuses.
+
+## Next games and side-by-side stats in step 1 (Dec 6, 2026)
+
+- Step 1 now shows his next two games as squares. Tap one to pick it: it fills in the opponent and date. "A different game" opens the old date and opponent boxes. The squares appear once the nightly update has loaded the schedule.
+- Under his last 5 games, two side-by-side tables for the game you picked (last 30 days, with the league average):
+  - His team's offence vs the opponent's defence: points per 100 with rank, grade, eFG%, turnovers, free-throw rate, 3-point share, pace.
+  - Him vs what the opponent allows: true shooting, free throws per shot, points, plus a plain-words note (for example, "LAL allows true shooting 2.9 points below the league average, so shots tend to be harder against them").

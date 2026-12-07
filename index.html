@@ -182,6 +182,23 @@ svg text.cat{font-weight:600}svg text.note{fill:var(--muted);font-size:12px}
 .numin span{color:var(--muted)}
 .stepnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px}
 .stepnav .reset{margin-top:0}
+.ng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.ng button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;min-height:64px}
+.ng button b{display:block;font:700 24px/1.1 "Barlow Condensed",Inter,sans-serif}
+.ng button span{display:block;color:var(--muted);font-size:13px}
+.ng button[aria-pressed=true]{border-color:var(--vol);box-shadow:inset 0 0 0 1px var(--vol)}
+.ng button:focus-visible{outline:2px solid var(--vol);outline-offset:2px}
+.ngother{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.saverow.hasnext:not(.showpick){display:none}
+.saverow.hasnext.showpick > .flabel,.saverow.hasnext.showpick > select{display:none}
+.vswrap{display:grid;gap:12px;margin:14px 0 4px;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.vs{width:100%;border-collapse:collapse;font-size:14px}
+.vs caption{text-align:left;font:700 18px "Barlow Condensed",Inter,sans-serif;margin-bottom:4px}
+.vs th,.vs td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}
+.vs th[scope=row],.vs thead th:first-child{text-align:left;font-weight:600}
+.vs thead th{font-weight:600}
+.vs small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.vsnote{font-size:14px;color:var(--muted);margin:2px 0 0;grid-column:1/-1}
 .l5{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0 6px;padding:0}
 .l5 li{background:var(--bg);border-radius:8px;padding:8px 4px;text-align:center}
 .l5 b{display:block;font:700 26px/1.1 "Barlow Condensed",Inter,sans-serif}
@@ -274,6 +291,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <div class="stepview" id="step1">
       <p class="kicker">Step 1 of 3 · Your read</p>
       <p class="sub stephelp">Your usual casual research: who he plays and what he has scored lately. The model stays hidden, so it can't sway you.</p>
+      <div id="nextGames"></div>
       <div class="saverow" id="saveRow">
         <label class="flabel" for="gamePick">Which game?</label>
         <select id="gamePick"></select>
@@ -892,8 +910,17 @@ function renderSave(){
   $('#otherGame').hidden=games.length>0;
   if(!$('#gameDate').value)$('#gameDate').value=todayLocal();
   if(!games.length)$('#gamePick').value='other';
+  const next=games.filter(g=>g.date>=todayLocal()).slice(0,2);
+  $('#nextGames').innerHTML=next.length?`<p class="flabel">His next games: tap one</p><div class="ng">${next.map(g=>{const home=g.home===p.team,opp=home?g.away:g.home;
+    return`<button type="button" data-ng="${g.date}|${esc(opp)}|${home?1:0}"><b>${home?'vs':'@'} ${esc(opp)}</b><span>${longDay(g.date)}</span></button>`}).join('')}</div>
+    <button type="button" class="linkbtn ngother" data-ng="other">A different game</button>`
+    :'<p class="sub" style="margin:0 0 8px">His next games show up here as soon as the nightly update loads the schedule. Until then, type the game below.</p>';
+  $('#saveRow').classList.toggle('hasnext',next.length>0);
   renderRead();
 }
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ng]');if(!b)return;
+  $('#gamePick').value=b.dataset.ng;$('#otherGame').hidden=b.dataset.ng!=='other';renderRead();
+  if(b.dataset.ng==='other')$('#gameOpp').focus()});
 $('#gamePick').addEventListener('change',()=>{$('#otherGame').hidden=$('#gamePick').value!=='other';renderRead()});
 $('#saveCall').addEventListener('click',()=>{
   const p=PLAYERS[state.player];if(!p||p.custom||!last)return;
@@ -917,14 +944,48 @@ function chosenGame(){
   if(v==='other')return{date:$('#gameDate').value,opp:$('#gameOpp').value.trim().toUpperCase(),home:null};
   const[date,opp,h]=v.split('|');return{date,opp,home:h==='1'};
 }
+/* Side by side for the game you picked: his team's offence against the opponent's defence,
+   and his own line against what that defence allows. Last 30 days, with the league average for scale. */
+function matchupStats(p,gm){
+  if(!gm.opp)return'';
+  const all=teamStats('30');if(all.length<20)return'';
+  const me=all.find(x=>x.team===p.team),op=all.find(x=>x.team===gm.opp);
+  if(!me||!op)return`<p class="sub">No team numbers for ${esc(gm.opp)} yet. Check the team code, like LAL or NY.</p>`;
+  const L=all.L,mean=k=>all.reduce((a,t)=>a+t[k],0)/all.length;
+  const rk=(k,low)=>t=>[...all].sort((a,b)=>low?a[k]-b[k]:b[k]-a[k]).indexOf(t)+1;
+  const lg={efg:(L.fgm+0.5*L.fg3m)/L.fga,tov:L.tov/(L.fga+0.44*L.fta+L.tov),ftr:L.fta/L.fga,r3:L.fg3a/L.fga,ts:L.pts/(2*(L.fga+0.44*L.fta))};
+  const n=all.length,row=(l,sub,a,b,c)=>`<tr><th scope="row">${l}${sub?`<small>${sub}</small>`:''}</th><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+  const team=`<table class="vs"><caption>${esc(me.team)} offence vs ${esc(op.team)} defence</caption>
+    <thead><tr><th></th><th>${esc(me.team)}<small>scores</small></th><th>${esc(op.team)}<small>allows</small></th><th>League</th></tr></thead><tbody>
+    ${row('Points','per 100',`${f1(me.off)}<small>#${rk('off')(me)} of ${n}</small>`,`${f1(op.def)}<small>#${rk('def',true)(op)} of ${n}</small>`,f1(all.lgPer))}
+    ${row('Grade','',`<span class="grade g-${me.offG.toLowerCase()}">${me.offG}</span>`,`<span class="grade g-${op.defG.toLowerCase()}">${op.defG}</span>`,'')}
+    ${row('eFG%','shot value',pct1(me.efg),pct1(op.oefg),pct1(lg.efg))}
+    ${row('Turnovers','% of possessions',pct1(me.tov),pct1(op.otov),pct1(lg.tov))}
+    ${row('FT rate','free throws per shot',rate2(me.ftr),rate2(op.oftr),rate2(lg.ftr))}
+    ${row('3PA share','threes per shot',pct0(me.r3),pct0(op.or3),pct0(lg.r3))}
+    ${row('Pace','poss. per 48',f1(me.pace),f1(op.pace),f1(mean('pace')))}
+    </tbody></table>`;
+  const s=p.season,hts=s.pts/(2*(s.fga+0.44*s.fta)),hftr=s.fga?s.fta/s.fga:0;
+  const tsGap=Math.round((op.ots-lg.ts)*1000)/10; /* in percentage points */
+  const him=`<table class="vs"><caption>${esc(p.short||p.name)} vs what ${esc(op.team)} allows</caption>
+    <thead><tr><th></th><th>${esc(p.short||p.name)}<small>last 30 days</small></th><th>${esc(op.team)}<small>allows</small></th><th>League</th></tr></thead><tbody>
+    ${row('True shooting','points per ticket ÷ 2',pct1(hts)+'%',pct1(op.ots)+'%',pct1(lg.ts)+'%')}
+    ${row('Free throws','per shot',rate2(hftr),rate2(op.oftr),rate2(lg.ftr))}
+    ${row('Points','a game',f1(s.pts),`${f1(op.oppg)}<small>to a team</small>`,'')}
+    </tbody></table>
+    <p class="vsnote">${esc(op.team)} allows true shooting ${Math.abs(tsGap)<0.5?'about the league average':`${Math.abs(tsGap).toFixed(1)} points ${tsGap>0?'above':'below'} the league average (${pct1(op.ots)}% vs ${pct1(lg.ts)}%), so shots tend to be ${tsGap>0?'easier':'harder'} against them`}. ${hftr>lg.ftr*1.2&&op.oftr>lg.ftr?'He gets to the line a lot and they foul a lot: a good sign for his free throws.':hftr>lg.ftr*1.2&&op.oftr<lg.ftr*0.9?'He gets to the line a lot, but they rarely foul.':''}</p>`;
+  return`<div class="vswrap">${team}${him}</div>`;
+}
 function renderRead(){
   const p=PLAYERS[state.player];if(!p||p.custom)return;
-  const gm=chosenGame(),l5=p.last5||[];
+  const gm=chosenGame(),l5=p.last5||[],gv=$('#gamePick').value;
+  document.querySelectorAll('[data-ng]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ng===gv));
+  $('#saveRow').classList.toggle('showpick',gv==='other'||!document.querySelector('.ng [aria-pressed=true]'));
   const vs=gm.opp?`${gm.home===false?'@':'vs'} ${esc(gm.opp)}`:'vs ?';
   const a=l5.length?avg(l5,'pts'):0;
   $('#readInfo').innerHTML=`<p class="matchup">${esc(p.name)} ${vs}<small>${gm.date?longDay(gm.date):'Pick the game'} · ${esc(p.team)}</small></p>`+
     (l5.length?`<ol class="l5" aria-label="Points in his last ${l5.length} games">${l5.map(g=>`<li><b>${g.pts}</b><span>${esc(g.d)}<br>${esc(g.o)}</span></li>`).join('')}</ol>
-    <p class="l5avg"><b>${f1(a)} a game</b> over his last ${l5.length}${p.season&&p.season.g>l5.length?` · ${f1(p.season.pts)} over the last 30 days (${p.season.g} games)`:''}</p>`:'<p class="sub">No recent games stored for him yet.</p>');
+    <p class="l5avg"><b>${f1(a)} a game</b> over his last ${l5.length}${p.season&&p.season.g>l5.length?` · ${f1(p.season.pts)} over the last 30 days (${p.season.g} games)`:''}</p>`:'<p class="sub">No recent games stored for him yet.</p>')+matchupStats(p,gm);
 }
 function renderFlow(){
   const p=PLAYERS[state.player];if(!p)return;
