@@ -93,3 +93,16 @@ Dijon only needs recent games. `WINDOW_DAYS` (30) in `scripts/fetch-data.mjs` li
 **Format idea (Dijon, Dec 6, 2026):** like the Avatar Extras episodes, where pop-ups appeared during a scene explaining what went into it. Here: pop-up notes on a real game or player line (minutes, who was out, the defence, the score) explaining what created his opportunities and what he did with them.
 
 **Plan when it starts:** use the learn skill to shape it as teaching material, and /deep-research for the content. The research report saved locally at `reports/NBA player points projection inputs.md` (and the offence follow-up) is the starting material.
+
+## Tabled: a scheduled morning check (Dijon, Dec 6, 2026)
+
+**When:** not yet. Dijon will say when to set it up as a scheduled task.
+
+**What it would check each morning, after the nightly run (about 5 AM Eastern):**
+- The nightly update ran: `data/updated.json` is from today, and the GitHub Actions "Nightly data" run passed.
+- Last night's saved calls got graded, with a "Why it missed" cause.
+- The schedule loaded, so the game picker lists his upcoming games and Venue gets suggested.
+- How the 30-day backfill is going (`gamesStillToFetch`; it should reach 0 around Dec 8).
+- A reminder to make the day's calls with the three steps, and to export when the backup reminder asks.
+
+Calls live in Dijon's browser, so a scheduled task can't see his grades directly. It can check the data files and the Actions run, and remind him to look.
