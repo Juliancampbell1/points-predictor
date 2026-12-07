@@ -135,3 +135,7 @@ Dijon approved these model changes from the research report.
 Dijon approved this model change.
 
 - The Blend starting point used to average every number half and half. Now it takes tickets (shots, free throws, minutes, turnovers) from his last 5 games, because volume reflects his current role, and points per ticket from his last 30 days, because 5 games of shooting is mostly luck. Example: Dosunmu's Blend is 17.1 tickets (last 5) × 1.21 per ticket (30 days) = 20.7.
+
+## Beta testing begins (Dec 6, 2026)
+
+- Feature work is done. From here: daily calls, and fixes for anything that breaks or confuses.
