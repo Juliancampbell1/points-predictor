@@ -113,3 +113,12 @@ Dijon approved these model changes from the research report.
 ## Small fix (Dec 6, 2026)
 
 - When volume and efficiency cancel out (for example +0.5 and −0.5), the call text now says so instead of "the efficiency drop beats the volume boost".
+
+## Suggested blowout risk (Dec 6, 2026)
+
+- Step 2 now suggests Blowout risk too, so every matchup dial is set for you. Expected margin = the gap in the two teams' luck-adjusted net ratings (halved, since 30 days is only about half signal) over the game's possessions, plus about 2 points for home court. How widely real margins scatter comes from the final scores of the last 30 days (about ±13 points). That gives the chance of a 20+ point game: Medium from 20%, High from 35%. No betting lines are used.
+
+## Teammate with and without (Dec 6, 2026)
+
+- In step 3, Teammate out now shows how he scored in the last 30 days with and without each regular teammate (20+ minutes) who missed at least 2 of his games: points, tickets and points per ticket, and the % change without him. It's real evidence for the Teammate out dial. Small samples are flagged as a hint.
+- A reminder: a teammate who has been out the whole 30 days is already in his usual, so leave Teammate out at Nobody for him.

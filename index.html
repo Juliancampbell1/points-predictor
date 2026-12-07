@@ -208,6 +208,13 @@ svg text.cat{font-weight:600}svg text.note{fill:var(--muted);font-size:12px}
 .sugg{font-size:14px;margin:-2px 0 8px;padding:6px 10px;border-left:3px solid var(--eff);background:var(--surface);border-radius:0 6px 6px 0}
 .sugg b{font-weight:600}
 .sugg em{font-style:normal;color:var(--vol);font-weight:600}
+.split{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:2px 0 10px;font-size:14px}
+.splithead{font-weight:600;margin:0 0 6px}
+.splitrow+.splitrow{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.splitrow p{margin:0 0 2px}.splitrow p span{display:block;color:var(--muted)}
+.splitrow small{color:var(--muted)}
+.split b.v{color:var(--vol);font-weight:600}.split b.e{color:var(--eff);font-weight:600}
+.splitnote{color:var(--muted);font-size:13px;margin:4px 0 0}
 .injlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-6px 0 4px;color:var(--eff);font-size:14px;font-weight:600;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .15s}
 .injlink:hover{text-decoration-color:currentColor}
 .injlink:active{opacity:.7}
@@ -561,6 +568,34 @@ function injuryLink(team){
   const url='https://www.espn.com/nba/team/injuries/_/name/'+encodeURIComponent(team.toLowerCase());
   return`<a class="injlink" href="${url}" target="_blank" rel="noopener">Who's hurt on ${esc(team)}? Open the ESPN injury report <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>`;
 }
+/* With and without: how he scored in the last 30 days when a regular teammate (20+ minutes) sat.
+   Real evidence for the Teammate out dial, from his own games. */
+function teammateSplit(p,pid){
+  if(!RESULTS||!RESULTS.players[pid])return'';
+  const mine=new Map(RESULTS.players[pid].filter(r=>r[2]>0&&r[6]===p.team).map(r=>[r[0],r]));
+  if(mine.size<4)return'';
+  const tix=r=>r[3]+0.44*r[4],sum=(rs,f)=>rs.reduce((a,r)=>a+f(r),0);
+  const line=rs=>({n:rs.length,pts:sum(rs,r=>r[1])/rs.length,tix:sum(rs,tix)/rs.length,ppt:sum(rs,tix)?sum(rs,r=>r[1])/sum(rs,tix):0});
+  const out=[];
+  for(const[id,rows]of Object.entries(RESULTS.players)){
+    if(id===pid)continue;
+    const on=rows.filter(r=>r[6]===p.team);if(!on.length)continue;
+    const played=on.filter(r=>r[2]>0);if(played.length<2||sum(played,r=>r[2])/played.length<20)continue;
+    const first=on.reduce((m,r)=>r[0]<m?r[0]:m,on[0][0]),inG=new Set(played.map(r=>r[0]));
+    const dates=[...mine.keys()].filter(d=>d>=first),w=dates.filter(d=>inG.has(d)),wo=dates.filter(d=>!inG.has(d));
+    if(w.length<2||wo.length<2)continue;
+    const j=BY_ID.get('p'+id);
+    out.push({name:j?j.name:'Player '+id,min:sum(played,r=>r[2])/played.length,w:line(w.map(d=>mine.get(d))),wo:line(wo.map(d=>mine.get(d)))});
+  }
+  const pct=(a,b)=>b?Math.round((a/b-1)*100):0,sp=x=>(x>0?'+':x<0?'−':'')+Math.abs(x)+'%';
+  const head=`<p class="splithead">With and without, last 30 days</p>`;
+  const tip='<p class="splitnote">If a teammate has been out for the whole 30 days, his usual already counts that, so leave Teammate out at Nobody for him.</p>';
+  if(!out.length)return`<div class="split">${head}<p class="splitnote" style="margin-top:0">No regular teammate has missed 2 or more of his games lately, so there's no split to show.</p>${tip}</div>`;
+  return`<div class="split">${head}${out.sort((a,b)=>b.min-a.min).slice(0,3).map(x=>`<div class="splitrow">
+    <p><b>Without ${esc(x.name)}</b> <small>(${x.wo.n} games)</small><span>${f1(x.wo.pts)} pts · <b class="v">${f1(x.wo.tix)} tickets</b> · <b class="e">${f2(x.wo.ppt)} per ticket</b></span></p>
+    <p><b>With him</b> <small>(${x.w.n} games)</small><span>${f1(x.w.pts)} pts · <b class="v">${f1(x.w.tix)} tickets</b> · <b class="e">${f2(x.w.ppt)} per ticket</b></span></p>
+    <p class="splitnote">Without him: tickets ${sp(pct(x.wo.tix,x.w.tix))}, per ticket ${sp(pct(x.wo.ppt,x.w.ppt))}.${Math.min(x.wo.n,x.w.n)<4?' Only a few games on one side, so treat it as a hint.':''}</p></div>`).join('')}${tip}</div>`;
+}
 function renderGroups(){
   const p=PLAYERS[state.player];
   $('#groups').innerHTML=FACTORS.map(f=>{
@@ -569,7 +604,7 @@ function renderGroups(){
     const cur=f.opts[state.sel[f.id]];
     const eff=f.base?'':f.mult?`×${cur.m} on teammate volume`:(cur.v||cur.e?[cur.v?`tickets ${sgn(cur.v).replace('.0','')}%`:'',cur.e?`per ticket ${sgn(cur.e).replace('.0','')}%`:''].filter(Boolean).join(', '):'no change');
     const sg=!p.custom&&state.step>=2&&sugg&&sugg[f.id];
-    return`<div class="group"><div class="glabel">${f.label}<span>${eff}</span></div><p class="ghelp">${f.help}</p>${sg?`<p class="sugg"><b>Suggested: ${f.opts[sg.i].l}.</b> ${esc(sg.why)}${state.sel[f.id]!==sg.i?' <em>You changed it.</em>':''}</p>`:''}${f.id==='out'&&!p.custom&&p.team?injuryLink(p.team):''}<div class="seg">${f.opts.map((o,i)=>`<button type="button" data-f="${f.id}" data-i="${i}" aria-pressed="${state.sel[f.id]===i}">${o.l}${o.s?`<em>${o.s}</em>`:''}</button>`).join('')}</div></div>`;
+    return`<div class="group"><div class="glabel">${f.label}<span>${eff}</span></div><p class="ghelp">${f.help}</p>${sg?`<p class="sugg"><b>Suggested: ${f.opts[sg.i].l}.</b> ${esc(sg.why)}${state.sel[f.id]!==sg.i?' <em>You changed it.</em>':''}</p>`:''}${f.id==='out'&&!p.custom&&p.team?injuryLink(p.team)+teammateSplit(p,state.player.slice(1)):''}<div class="seg">${f.opts.map((o,i)=>`<button type="button" data-f="${f.id}" data-i="${i}" aria-pressed="${state.sel[f.id]===i}">${o.l}${o.s?`<em>${o.s}</em>`:''}</button>`).join('')}</div></div>`;
   }).join('');
 }
 function renderCall(r){
@@ -967,6 +1002,21 @@ function suggestDials(){
     /* a game's pace is roughly both teams' paces multiplied, over the league's */
     const lg=mean(all.map(x=>x.pace)),g=me.pace*t.pace/lg;
     out.pace={i:g>=lg+2.5?2:g<=lg-2.5?0:1,why:`${me.team} plays at ${f1(me.pace)} possessions per 48 and ${t.team} at ${f1(t.pace)}, so expect about ${f1(g)} (league ${f1(lg)}).`};
+    /* blowout: expected margin from the gap in luck-adjusted net ratings (halved, since 30 days is about half signal)
+       over the game's possessions, plus about 2 points for home court. How widely real margins scatter comes
+       from the final scores stored in the last 30 days. */
+    const games=RESULTS?RESULTS.games.filter(x=>Number.isFinite(x.hs)&&x.hs+x.as>0):[];
+    if(games.length>=30){
+      const margins=games.map(x=>x.hs-x.as),spread=Math.sqrt(margins.reduce((a,x)=>a+x*x,0)/margins.length);
+      const base=margins.filter(x=>Math.abs(x)>=20).length/margins.length;
+      const net=x=>x.offAdj-x.defAdj,home=gm.home===true?2:gm.home===false?-2:0;
+      const mu=0.5*(net(me)-net(t))*g/100+home;
+      const P=x=>{const z=x/Math.SQRT2,s=Math.sign(z),a=Math.abs(z),k=1/(1+0.3275911*a); /* normal curve, Abramowitz-Stegun */
+        const e=1-(((((1.061405429*k-1.453152027)*k)+1.421413741)*k-0.284496736)*k+0.254829592)*k*Math.exp(-a*a);return 0.5*(1+s*e)};
+      const p20=P((mu-20)/spread)+P((-mu-20)/spread);
+      const fav=Math.abs(mu)<0.5?'a toss-up':`${mu>0?me.team:t.team} by about ${Math.round(Math.abs(mu))}`;
+      out.blow={i:p20>=0.35?2:p20>=0.2?1:0,why:`Expected margin: ${fav}, from the two teams' luck-adjusted net ratings${home?' and home court':''}. Games like that end 20+ points either way about ${Math.round(p20*100)}% of the time (all games in the last 30 days: ${Math.round(base*100)}%). Medium from 20%, High from 35%.`};
+    }
   }
   return out;
 }
