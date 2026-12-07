@@ -584,7 +584,8 @@ function renderCall(r){
   else{
     const gain=r.volEff+r.effEff;
     vd=`Volume ${r.volEff>=0?'adds':'takes away'} ${f1(Math.abs(r.volEff))}, efficiency ${r.effEff>=0?'adds':'costs'} ${f1(Math.abs(r.effEff))}. `;
-    if(r.volEff>0&&r.effEff<0)vd+=gain>=0?'The volume boost beats the efficiency drop.':'The efficiency drop beats the volume boost, so more shots still means fewer points.';
+    if(Math.abs(gain)<0.05)vd+='They cancel out, so the call lands on his usual.';
+    else if(r.volEff>0&&r.effEff<0)vd+=gain>=0?'The volume boost beats the efficiency drop.':'The efficiency drop beats the volume boost, so more shots still means fewer points.';
     else vd+=gain>=0?`Net ${sgn(gain)} on his usual.`:`Net ${sgn(gain)} on his usual.`;
   }
   $('#verdict').textContent=vd;
