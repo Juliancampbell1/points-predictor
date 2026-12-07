@@ -129,3 +129,9 @@ Dijon approved these model changes from the research report.
   - Teammate with/without: each line shows "pts on X shots + Y free throws = Z tickets", and the change reads like "tickets +38%, which is +7.3 shots and −1.9 free throws a game. Per ticket +13%, which is true shooting 56.4% → 63.7%."
   - Dial labels: "tickets +12% (+1.9 shots, +1.0 FT)" for the player you picked.
   - The call: under the formula, "22.6 tickets ≈ 18.4 shots + 9.6 free throws · 1.13 per ticket = 56.7% true shooting".
+
+## Blend: recent volume, 30-day shooting (Dec 6, 2026)
+
+Dijon approved this model change.
+
+- The Blend starting point used to average every number half and half. Now it takes tickets (shots, free throws, minutes, turnovers) from his last 5 games, because volume reflects his current role, and points per ticket from his last 30 days, because 5 games of shooting is mostly luck. Example: Dosunmu's Blend is 17.1 tickets (last 5) × 1.21 per ticket (30 days) = 20.7.

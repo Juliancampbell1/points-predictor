@@ -447,7 +447,7 @@ function toPlayer(j){
 }
 function usePlayer(j){const k='p'+j.id;if(!PLAYERS[k])PLAYERS[k]=toPlayer(j);return k}
 const FACTORS=[
-  {id:'mode',label:'Starting point',help:'Which numbers count as "usual" for him.',base:true,opts:[{l:'Last 30 days'},{l:'Last 5'},{l:'Blend',s:'half and half'}],def:0},
+  {id:'mode',label:'Starting point',help:'Which numbers count as "usual" for him. Blend trusts his last 5 games for how many shots he gets (his current role) and his last 30 days for how well he shoots (5 games of shooting is mostly luck).',base:true,opts:[{l:'Last 30 days'},{l:'Last 5'},{l:'Blend',s:'5-game shots, 30-day shooting'}],def:0},
   {id:'out',label:'Teammate out',help:'His tickets get handed out. The star takes the biggest share, not all of it.',opts:[{l:'Nobody',v:0,e:0},{l:'Role player',v:3,e:0},{l:'Starting big',v:5,e:-3},{l:'Second scorer',v:12,e:-4},{l:'Scoring big',s:'2nd scorer + starting centre',v:15,e:-6}],def:0},
   {id:'cast',label:'Supporting cast',help:'How much of the missing tickets the others can take. Scales the teammate-out volume.',mult:true,opts:[{l:'Strong',s:'second good guard',m:.6},{l:'Average',m:1},{l:'Thin',m:1.4}],def:1},
   {id:'health',label:'His own health',help:'Coming back means a minutes limit and rust.',opts:[{l:'Healthy',v:0,e:0},{l:'Just back',s:'minutes limit',v:-15,e:-5},{l:'Playing hurt',v:-5,e:-4}],def:0},
@@ -480,7 +480,8 @@ const ppt=s=>tix(s)>0?s.pts/tix(s):0;
 function baseLine(p){
   const L=lines(p);const m=p.custom?0:state.sel.mode;
   if(m===1)return L.last5;
-  if(m===2){const o={};for(const k of['min','pts','fga','fta','to'])o[k]=(L.season[k]+L.last5[k])/2;return o}
+  /* Blend: volume from the last 5 games (his current role), shooting from the last 30 days (steadier) */
+  if(m===2){const o={min:L.last5.min,fga:L.last5.fga,fta:L.last5.fta,to:L.last5.to};o.pts=tix(o)*ppt(L.season);return o}
   return L.season;
 }
 /* Step 2's matchup number uses only these dials; step 3 adds the roster ones (teammates, cast, his health). */
