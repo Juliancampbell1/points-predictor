@@ -1,45 +1,5 @@
 [
  {
-  "date": "2026-12-10",
-  "home": "LAC",
-  "away": "HOU"
- },
- {
-  "date": "2026-12-10",
-  "home": "SAC",
-  "away": "MIN"
- },
- {
-  "date": "2026-12-10",
-  "home": "LAL",
-  "away": "UTAH"
- },
- {
-  "date": "2026-12-10",
-  "home": "GS",
-  "away": "DEN"
- },
- {
-  "date": "2026-12-10",
-  "home": "PHX",
-  "away": "OKC"
- },
- {
-  "date": "2026-12-10",
-  "home": "DAL",
-  "away": "POR"
- },
- {
-  "date": "2026-12-10",
-  "home": "MIL",
-  "away": "TOR"
- },
- {
-  "date": "2026-12-10",
-  "home": "BKN",
-  "away": "NO"
- },
- {
   "date": "2026-12-11",
   "home": "BOS",
   "away": "SA"
@@ -528,5 +488,30 @@
   "date": "2026-12-23",
   "home": "ATL",
   "away": "DET"
+ },
+ {
+  "date": "2026-12-25",
+  "home": "GS",
+  "away": "DEN"
+ },
+ {
+  "date": "2026-12-25",
+  "home": "MIN",
+  "away": "OKC"
+ },
+ {
+  "date": "2026-12-25",
+  "home": "LAL",
+  "away": "PHI"
+ },
+ {
+  "date": "2026-12-25",
+  "home": "BOS",
+  "away": "MIA"
+ },
+ {
+  "date": "2026-12-25",
+  "home": "NY",
+  "away": "SA"
  }
 ]
