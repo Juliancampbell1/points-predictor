@@ -1,70 +1,5 @@
 [
  {
-  "date": "2026-12-13",
-  "home": "SAC",
-  "away": "NO"
- },
- {
-  "date": "2026-12-13",
-  "home": "SA",
-  "away": "LAC"
- },
- {
-  "date": "2026-12-14",
-  "home": "LAL",
-  "away": "NO"
- },
- {
-  "date": "2026-12-14",
-  "home": "UTAH",
-  "away": "MIN"
- },
- {
-  "date": "2026-12-14",
-  "home": "PHX",
-  "away": "ATL"
- },
- {
-  "date": "2026-12-14",
-  "home": "HOU",
-  "away": "NY"
- },
- {
-  "date": "2026-12-14",
-  "home": "MEM",
-  "away": "GS"
- },
- {
-  "date": "2026-12-14",
-  "home": "DAL",
-  "away": "MIL"
- },
- {
-  "date": "2026-12-14",
-  "home": "CHI",
-  "away": "MIA"
- },
- {
-  "date": "2026-12-14",
-  "home": "BOS",
-  "away": "WSH"
- },
- {
-  "date": "2026-12-14",
-  "home": "ORL",
-  "away": "PHI"
- },
- {
-  "date": "2026-12-14",
-  "home": "DET",
-  "away": "BKN"
- },
- {
-  "date": "2026-12-14",
-  "home": "CHA",
-  "away": "TOR"
- },
- {
   "date": "2026-12-15",
   "home": "POR",
   "away": "DEN"
@@ -548,5 +483,70 @@
   "date": "2026-12-27",
   "home": "HOU",
   "away": "OKC"
+ },
+ {
+  "date": "2026-12-28",
+  "home": "DEN",
+  "away": "MIN"
+ },
+ {
+  "date": "2026-12-28",
+  "home": "PHX",
+  "away": "GS"
+ },
+ {
+  "date": "2026-12-28",
+  "home": "BOS",
+  "away": "CLE"
+ },
+ {
+  "date": "2026-12-28",
+  "home": "TOR",
+  "away": "NO"
+ },
+ {
+  "date": "2026-12-29",
+  "home": "LAL",
+  "away": "HOU"
+ },
+ {
+  "date": "2026-12-29",
+  "home": "SAC",
+  "away": "PHI"
+ },
+ {
+  "date": "2026-12-29",
+  "home": "POR",
+  "away": "BKN"
+ },
+ {
+  "date": "2026-12-29",
+  "home": "OKC",
+  "away": "MIL"
+ },
+ {
+  "date": "2026-12-29",
+  "home": "MEM",
+  "away": "SA"
+ },
+ {
+  "date": "2026-12-29",
+  "home": "DAL",
+  "away": "MIA"
+ },
+ {
+  "date": "2026-12-29",
+  "home": "IND",
+  "away": "LAC"
+ },
+ {
+  "date": "2026-12-29",
+  "home": "CHA",
+  "away": "ORL"
+ },
+ {
+  "date": "2026-12-29",
+  "home": "ATL",
+  "away": "CHI"
  }
 ]
