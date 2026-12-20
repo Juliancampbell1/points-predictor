@@ -1,25 +1,5 @@
 [
  {
-  "date": "2026-12-19",
-  "home": "DEN",
-  "away": "LAL"
- },
- {
-  "date": "2026-12-19",
-  "home": "DAL",
-  "away": "CHI"
- },
- {
-  "date": "2026-12-19",
-  "home": "ATL",
-  "away": "ORL"
- },
- {
-  "date": "2026-12-19",
-  "home": "CHA",
-  "away": "POR"
- },
- {
   "date": "2026-12-20",
   "home": "LAC",
   "away": "IND"
@@ -553,5 +533,45 @@
   "date": "2027-01-02",
   "home": "CHA",
   "away": "CLE"
+ },
+ {
+  "date": "2027-01-03",
+  "home": "OKC",
+  "away": "SAC"
+ },
+ {
+  "date": "2027-01-03",
+  "home": "MIN",
+  "away": "SA"
+ },
+ {
+  "date": "2027-01-03",
+  "home": "HOU",
+  "away": "CLE"
+ },
+ {
+  "date": "2027-01-03",
+  "home": "WSH",
+  "away": "LAC"
+ },
+ {
+  "date": "2027-01-03",
+  "home": "TOR",
+  "away": "LAL"
+ },
+ {
+  "date": "2027-01-03",
+  "home": "ORL",
+  "away": "MEM"
+ },
+ {
+  "date": "2027-01-03",
+  "home": "MIL",
+  "away": "CHA"
+ },
+ {
+  "date": "2027-01-03",
+  "home": "DEN",
+  "away": "DET"
  }
 ]
