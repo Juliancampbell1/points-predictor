@@ -543,5 +543,45 @@
   "date": "2027-01-07",
   "home": "ATL",
   "away": "IND"
+ },
+ {
+  "date": "2027-01-08",
+  "home": "SAC",
+  "away": "NY"
+ },
+ {
+  "date": "2027-01-08",
+  "home": "LAL",
+  "away": "DET"
+ },
+ {
+  "date": "2027-01-08",
+  "home": "DAL",
+  "away": "PHX"
+ },
+ {
+  "date": "2027-01-08",
+  "home": "SA",
+  "away": "MEM"
+ },
+ {
+  "date": "2027-01-08",
+  "home": "NO",
+  "away": "ORL"
+ },
+ {
+  "date": "2027-01-08",
+  "home": "TOR",
+  "away": "UTAH"
+ },
+ {
+  "date": "2027-01-08",
+  "home": "WSH",
+  "away": "MIN"
+ },
+ {
+  "date": "2027-01-08",
+  "home": "PHI",
+  "away": "MIA"
  }
 ]
