@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-26T15:57:42.869Z",
+ "updated": "2026-12-27T16:43:40.342Z",
  "source": "Highlightly",
  "season": "2026-27",
- "gamesStored": 319,
+ "gamesStored": 327,
  "windowDays": 30,
- "windowFrom": "2026-11-26",
- "gamesFinished": 188,
+ "windowFrom": "2026-11-27",
+ "gamesFinished": 196,
  "gamesStillToFetch": 0,
- "players": 468,
- "requestsUsed": 13
+ "players": 469,
+ "requestsUsed": 16
 }
