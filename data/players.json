@@ -5,17 +5,31 @@
   "team": "LAC",
   "season": {
    "games": 11,
-   "min": 25.5,
-   "pts": 10,
+   "min": 25.4,
+   "pts": 10.5,
    "fga": 8.8,
-   "fta": 2.5,
-   "tov": 1.5,
-   "reb": 5.8,
+   "fta": 3.1,
+   "tov": 1.6,
+   "reb": 6.5,
    "ast": 3.2,
    "stl": 0.4,
    "blk": 0.5
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 20,
+    "pts": 9,
+    "fga": 4,
+    "fta": 6,
+    "tov": 2,
+    "reb": 9,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -141,20 +155,6 @@
     "ast": 5,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-06",
-    "opp": "SAC",
-    "home": true,
-    "min": 31,
-    "pts": 9,
-    "fga": 8,
-    "fta": 0,
-    "tov": 1,
-    "reb": 7,
-    "ast": 4,
-    "stl": 0,
-    "blk": 3
    }
   ]
  },
@@ -163,15 +163,15 @@
   "name": "Aaron Nesmith",
   "team": "IND",
   "season": {
-   "games": 12,
-   "min": 30.8,
-   "pts": 18.8,
-   "fga": 11,
+   "games": 11,
+   "min": 30.6,
+   "pts": 19,
+   "fga": 11.1,
    "fta": 4.3,
-   "tov": 1.6,
-   "reb": 3.3,
+   "tov": 1.3,
+   "reb": 3.2,
    "ast": 3.1,
-   "stl": 0.8,
+   "stl": 0.7,
    "blk": 0.1
   },
   "last10": [
@@ -322,16 +322,16 @@
   "name": "Aaron Wiggins",
   "team": "ATL",
   "season": {
-   "games": 6,
-   "min": 27.5,
-   "pts": 13.7,
-   "fga": 13.3,
-   "fta": 1.5,
-   "tov": 1.8,
-   "reb": 3.2,
-   "ast": 1.7,
-   "stl": 1,
-   "blk": 0.3
+   "games": 5,
+   "min": 27.8,
+   "pts": 13.2,
+   "fga": 13.4,
+   "fta": 1.6,
+   "tov": 2,
+   "reb": 3,
+   "ast": 1.8,
+   "stl": 1.2,
+   "blk": 0.4
   },
   "last10": [
    {
@@ -403,20 +403,6 @@
     "ast": 3,
     "stl": 1,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "IND",
-    "home": true,
-    "min": 26,
-    "pts": 16,
-    "fga": 13,
-    "fta": 1,
-    "tov": 1,
-    "reb": 4,
-    "ast": 1,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -584,14 +570,14 @@
   "name": "Aday Mara",
   "team": "OKC",
   "season": {
-   "games": 13,
-   "min": 27.5,
-   "pts": 13.7,
-   "fga": 9.5,
-   "fta": 4.3,
-   "tov": 1.6,
-   "reb": 8.7,
-   "ast": 2.5,
+   "games": 12,
+   "min": 28.1,
+   "pts": 13.8,
+   "fga": 9.8,
+   "fta": 3.9,
+   "tov": 1.7,
+   "reb": 8.8,
+   "ast": 2.6,
    "stl": 0.8,
    "blk": 1.8
   },
@@ -744,17 +730,31 @@
   "team": "PHI",
   "season": {
    "games": 12,
-   "min": 15.9,
-   "pts": 4.1,
-   "fga": 3.3,
+   "min": 14.7,
+   "pts": 2.9,
+   "fga": 2.3,
    "fta": 0.7,
    "tov": 0.3,
-   "reb": 5.3,
-   "ast": 0.5,
-   "stl": 0.7,
-   "blk": 1.1
+   "reb": 4.3,
+   "ast": 0.3,
+   "stl": 0.6,
+   "blk": 1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "MIL",
+    "home": false,
+    "min": 12,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 1,
+    "reb": 4,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "PHX",
@@ -880,20 +880,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "DET",
-    "home": true,
-    "min": 13,
-    "pts": 6,
-    "fga": 3,
-    "fta": 0,
-    "tov": 0,
-    "reb": 3,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -902,16 +888,16 @@
   "name": "Adou Thiero",
   "team": "LAL",
   "season": {
-   "games": 11,
-   "min": 9.5,
-   "pts": 2.7,
-   "fga": 1.8,
-   "fta": 1.5,
+   "games": 10,
+   "min": 9.9,
+   "pts": 3,
+   "fga": 2,
+   "fta": 1.6,
    "tov": 0.4,
-   "reb": 1.6,
+   "reb": 1.8,
    "ast": 0.3,
    "stl": 0.5,
-   "blk": 0.8
+   "blk": 0.7
   },
   "last10": [
    {
@@ -1061,18 +1047,32 @@
   "name": "AJ Dybantsa",
   "team": "WSH",
   "season": {
-   "games": 13,
-   "min": 34.2,
-   "pts": 18,
-   "fga": 13.8,
-   "fta": 6.2,
-   "tov": 3,
-   "reb": 7,
-   "ast": 3.3,
+   "games": 14,
+   "min": 34.4,
+   "pts": 18.4,
+   "fga": 13.7,
+   "fta": 6.6,
+   "tov": 3.1,
+   "reb": 7.1,
+   "ast": 3.4,
    "stl": 0.8,
    "blk": 0.6
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "SA",
+    "home": true,
+    "min": 36,
+    "pts": 23,
+    "fga": 12,
+    "fta": 12,
+    "tov": 4,
+    "reb": 8,
+    "ast": 4,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "TOR",
@@ -1198,20 +1198,6 @@
     "ast": 4,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-12",
-    "opp": "CHA",
-    "home": true,
-    "min": 35,
-    "pts": 12,
-    "fga": 13,
-    "fta": 4,
-    "tov": 4,
-    "reb": 10,
-    "ast": 1,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -1221,17 +1207,31 @@
   "team": "MIL",
   "season": {
    "games": 13,
-   "min": 23,
+   "min": 24.2,
    "pts": 8.4,
-   "fga": 7,
-   "fta": 0.7,
-   "tov": 0.6,
-   "reb": 2.6,
-   "ast": 1.5,
-   "stl": 0.4,
+   "fga": 7.4,
+   "fta": 0.8,
+   "tov": 0.7,
+   "reb": 2.5,
+   "ast": 1.7,
+   "stl": 0.5,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "PHI",
+    "home": true,
+    "min": 36,
+    "pts": 12,
+    "fga": 12,
+    "fta": 1,
+    "tov": 1,
+    "reb": 2,
+    "ast": 4,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "ATL",
@@ -1357,20 +1357,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-12",
-    "opp": "MEM",
-    "home": false,
-    "min": 15,
-    "pts": 6,
-    "fga": 5,
-    "fta": 0,
-    "tov": 1,
-    "reb": 1,
-    "ast": 2,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -1379,15 +1365,15 @@
   "name": "Ajay Mitchell",
   "team": "OKC",
   "season": {
-   "games": 6,
-   "min": 29.2,
-   "pts": 16.2,
-   "fga": 12.5,
-   "fta": 3.3,
-   "tov": 1.7,
-   "reb": 2.8,
-   "ast": 4.3,
-   "stl": 1,
+   "games": 5,
+   "min": 28.8,
+   "pts": 16.8,
+   "fga": 12.8,
+   "fta": 3.6,
+   "tov": 1.6,
+   "reb": 3,
+   "ast": 4.4,
+   "stl": 1.2,
    "blk": 0.2
   },
   "last10": [
@@ -1459,20 +1445,6 @@
     "reb": 2,
     "ast": 6,
     "stl": 3,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "BKN",
-    "home": true,
-    "min": 31,
-    "pts": 13,
-    "fga": 11,
-    "fta": 2,
-    "tov": 2,
-    "reb": 2,
-    "ast": 4,
-    "stl": 0,
     "blk": 0
    }
   ]
@@ -1641,15 +1613,15 @@
   "name": "Alex Caruso",
   "team": "OKC",
   "season": {
-   "games": 8,
-   "min": 26.3,
-   "pts": 9.6,
-   "fga": 7.1,
-   "fta": 3.1,
-   "tov": 1.9,
+   "games": 7,
+   "min": 26.1,
+   "pts": 8.3,
+   "fga": 6.9,
+   "fta": 3,
+   "tov": 1.7,
    "reb": 3.6,
-   "ast": 3.5,
-   "stl": 1,
+   "ast": 3.4,
+   "stl": 1.1,
    "blk": 0.3
   },
   "last10": [
@@ -1750,20 +1722,6 @@
     "ast": 5,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "BKN",
-    "home": true,
-    "min": 27,
-    "pts": 19,
-    "fga": 9,
-    "fta": 4,
-    "tov": 3,
-    "reb": 4,
-    "ast": 4,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -1833,10 +1791,10 @@
   "name": "Alex Morales",
   "team": "ORL",
   "season": {
-   "games": 7,
-   "min": 4.3,
-   "pts": 1.1,
-   "fga": 0.6,
+   "games": 8,
+   "min": 4,
+   "pts": 1,
+   "fga": 0.5,
    "fta": 0.3,
    "tov": 0.1,
    "reb": 0.3,
@@ -1845,6 +1803,20 @@
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 2,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -1950,18 +1922,32 @@
   "name": "Alex Sarr",
   "team": "WSH",
   "season": {
-   "games": 13,
-   "min": 27.9,
-   "pts": 11.6,
-   "fga": 9.6,
-   "fta": 1.5,
-   "tov": 0.8,
-   "reb": 5.6,
-   "ast": 1.7,
-   "stl": 0.6,
-   "blk": 2.2
+   "games": 14,
+   "min": 27.8,
+   "pts": 10.9,
+   "fga": 9.2,
+   "fta": 1.4,
+   "tov": 0.9,
+   "reb": 5.5,
+   "ast": 1.6,
+   "stl": 0.7,
+   "blk": 2.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "SA",
+    "home": true,
+    "min": 26,
+    "pts": 2,
+    "fga": 4,
+    "fta": 0,
+    "tov": 2,
+    "reb": 4,
+    "ast": 1,
+    "stl": 2,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "TOR",
@@ -2087,20 +2073,6 @@
     "ast": 2,
     "stl": 0,
     "blk": 2
-   },
-   {
-    "date": "2026-12-12",
-    "opp": "CHA",
-    "home": true,
-    "min": 27,
-    "pts": 13,
-    "fga": 10,
-    "fta": 1,
-    "tov": 1,
-    "reb": 4,
-    "ast": 4,
-    "stl": 0,
-    "blk": 3
    }
   ]
  },
@@ -2110,17 +2082,31 @@
   "team": "TOR",
   "season": {
    "games": 13,
-   "min": 16.7,
-   "pts": 5.5,
-   "fga": 4.5,
-   "fta": 1.3,
+   "min": 15.8,
+   "pts": 5.3,
+   "fga": 3.9,
+   "fta": 1,
    "tov": 0.6,
    "reb": 2.7,
    "ast": 0.8,
-   "stl": 0.6,
-   "blk": 0
+   "stl": 0.5,
+   "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 20,
+    "pts": 9,
+    "fga": 3,
+    "fta": 1,
+    "tov": 0,
+    "reb": 3,
+    "ast": 3,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "WSH",
@@ -2246,20 +2232,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "OKC",
-    "home": false,
-    "min": 17,
-    "pts": 5,
-    "fga": 3,
-    "fta": 0,
-    "tov": 0,
-    "reb": 4,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -2269,17 +2241,31 @@
   "team": "TOR",
   "season": {
    "games": 13,
-   "min": 24.2,
-   "pts": 5.8,
-   "fga": 6.1,
-   "fta": 1.4,
+   "min": 23.8,
+   "pts": 4.5,
+   "fga": 5.9,
+   "fta": 1.2,
    "tov": 0.5,
-   "reb": 5.2,
-   "ast": 0.6,
-   "stl": 0.8,
+   "reb": 5.7,
+   "ast": 0.7,
+   "stl": 0.6,
    "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 31,
+    "pts": 8,
+    "fga": 15,
+    "fta": 1,
+    "tov": 0,
+    "reb": 14,
+    "ast": 4,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "WSH",
@@ -2405,20 +2391,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "OKC",
-    "home": false,
-    "min": 13,
-    "pts": 0,
-    "fga": 4,
-    "fta": 0,
-    "tov": 0,
-    "reb": 3,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -2427,18 +2399,32 @@
   "name": "Alperen Sengun",
   "team": "HOU",
   "season": {
-   "games": 10,
+   "games": 11,
    "min": 34.3,
-   "pts": 24.8,
-   "fga": 17.3,
-   "fta": 6.3,
+   "pts": 24.5,
+   "fga": 17.4,
+   "fta": 6.1,
    "tov": 3.8,
-   "reb": 9.8,
-   "ast": 7.5,
-   "stl": 1,
+   "reb": 9.5,
+   "ast": 7.1,
+   "stl": 0.9,
    "blk": 0.5
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DAL",
+    "home": true,
+    "min": 34,
+    "pts": 21,
+    "fga": 18,
+    "fta": 4,
+    "tov": 4,
+    "reb": 7,
+    "ast": 3,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "GS",
@@ -2564,20 +2550,6 @@
     "ast": 11,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-06",
-    "opp": "PHX",
-    "home": true,
-    "min": 37,
-    "pts": 35,
-    "fga": 25,
-    "fta": 4,
-    "tov": 3,
-    "reb": 12,
-    "ast": 8,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -2586,16 +2558,16 @@
   "name": "Alpha Diallo",
   "team": "DEN",
   "season": {
-   "games": 7,
-   "min": 5.1,
-   "pts": 1.9,
-   "fga": 1.9,
-   "fta": 0.4,
+   "games": 6,
+   "min": 4.5,
+   "pts": 1.8,
+   "fga": 1.7,
+   "fta": 0.5,
    "tov": 0,
-   "reb": 1,
-   "ast": 0.3,
+   "reb": 0.8,
+   "ast": 0.2,
    "stl": 0,
-   "blk": 0.4
+   "blk": 0.3
   },
   "last10": [
    {
@@ -2681,20 +2653,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "PHI",
-    "home": false,
-    "min": 9,
-    "pts": 2,
-    "fga": 3,
-    "fta": 0,
-    "tov": 0,
-    "reb": 2,
-    "ast": 1,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -2736,18 +2694,32 @@
   "name": "Amen Thompson",
   "team": "HOU",
   "season": {
-   "games": 11,
-   "min": 32.6,
-   "pts": 15.5,
-   "fga": 10.5,
-   "fta": 4.4,
-   "tov": 1.3,
-   "reb": 7.7,
-   "ast": 3.6,
-   "stl": 0.6,
+   "games": 12,
+   "min": 33.2,
+   "pts": 15.6,
+   "fga": 10.4,
+   "fta": 4.1,
+   "tov": 1.4,
+   "reb": 7.8,
+   "ast": 3.9,
+   "stl": 0.7,
    "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DAL",
+    "home": true,
+    "min": 39,
+    "pts": 16,
+    "fga": 10,
+    "fta": 1,
+    "tov": 3,
+    "reb": 8,
+    "ast": 7,
+    "stl": 1,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "GS",
@@ -2873,20 +2845,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "LAC",
-    "home": false,
-    "min": 27,
-    "pts": 12,
-    "fga": 9,
-    "fta": 6,
-    "tov": 1,
-    "reb": 8,
-    "ast": 1,
-    "stl": 2,
-    "blk": 0
    }
   ]
  },
@@ -2984,16 +2942,16 @@
   "name": "Andrew Nembhard",
   "team": "IND",
   "season": {
-   "games": 13,
-   "min": 31.2,
-   "pts": 8.7,
-   "fga": 10.1,
-   "fta": 1.5,
+   "games": 12,
+   "min": 30.8,
+   "pts": 8.6,
+   "fga": 9.8,
+   "fta": 1.3,
    "tov": 2.3,
-   "reb": 3,
-   "ast": 7.8,
+   "reb": 3.1,
+   "ast": 7.5,
    "stl": 1.2,
-   "blk": 0.2
+   "blk": 0
   },
   "last10": [
    {
@@ -3304,16 +3262,30 @@
   "season": {
    "games": 12,
    "min": 21.3,
-   "pts": 8.4,
-   "fga": 8.1,
-   "fta": 0.7,
-   "tov": 0.5,
+   "pts": 7.3,
+   "fga": 7.4,
+   "fta": 0.3,
+   "tov": 0.3,
    "reb": 1.6,
    "ast": 1.3,
    "stl": 0.6,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "MIL",
+    "home": false,
+    "min": 23,
+    "pts": 0,
+    "fga": 2,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 2,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "PHX",
@@ -3439,20 +3411,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "DET",
-    "home": true,
-    "min": 28,
-    "pts": 6,
-    "fga": 11,
-    "fta": 0,
-    "tov": 0,
-    "reb": 3,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -3462,17 +3420,31 @@
   "team": "ORL",
   "season": {
    "games": 14,
-   "min": 30.6,
-   "pts": 12.1,
-   "fga": 9.9,
-   "fta": 3.8,
-   "tov": 2,
-   "reb": 5.6,
-   "ast": 4.7,
+   "min": 30.8,
+   "pts": 11.8,
+   "fga": 9.7,
+   "fta": 3.4,
+   "tov": 1.8,
+   "reb": 5.4,
+   "ast": 4.4,
    "stl": 1.5,
    "blk": 0.8
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 34,
+    "pts": 6,
+    "fga": 9,
+    "fta": 1,
+    "tov": 0,
+    "reb": 6,
+    "ast": 4,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -3598,20 +3570,6 @@
     "ast": 1,
     "stl": 2,
     "blk": 1
-   },
-   {
-    "date": "2026-12-14",
-    "opp": "PHI",
-    "home": true,
-    "min": 31,
-    "pts": 26,
-    "fga": 13,
-    "fta": 2,
-    "tov": 2,
-    "reb": 3,
-    "ast": 8,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -3799,17 +3757,31 @@
   "team": "DET",
   "season": {
    "games": 13,
-   "min": 29.7,
-   "pts": 11.9,
-   "fga": 9.1,
-   "fta": 3.6,
+   "min": 29.5,
+   "pts": 12.2,
+   "fga": 9.3,
+   "fta": 3.5,
    "tov": 1.8,
-   "reb": 8.8,
+   "reb": 9.2,
    "ast": 6.2,
    "stl": 1.5,
-   "blk": 1.4
+   "blk": 1.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 31,
+    "pts": 14,
+    "fga": 8,
+    "fta": 4,
+    "tov": 1,
+    "reb": 10,
+    "ast": 6,
+    "stl": 1,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -3935,20 +3907,6 @@
     "ast": 6,
     "stl": 2,
     "blk": 1
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "IND",
-    "home": false,
-    "min": 30,
-    "pts": 9,
-    "fga": 10,
-    "fta": 2,
-    "tov": 4,
-    "reb": 8,
-    "ast": 2,
-    "stl": 0,
-    "blk": 5
    }
   ]
  },
@@ -3957,15 +3915,15 @@
   "name": "Austin Reaves",
   "team": "LAL",
   "season": {
-   "games": 13,
-   "min": 35.9,
-   "pts": 27.5,
-   "fga": 19.5,
-   "fta": 7.8,
-   "tov": 3.2,
+   "games": 12,
+   "min": 35.8,
+   "pts": 28.3,
+   "fga": 19.6,
+   "fta": 8.1,
+   "tov": 3.4,
    "reb": 4.3,
-   "ast": 6.7,
-   "stl": 0.9,
+   "ast": 6.9,
+   "stl": 1,
    "blk": 0.2
   },
   "last10": [
@@ -4116,16 +4074,16 @@
   "name": "Ayo Dosunmu",
   "team": "MIN",
   "season": {
-   "games": 13,
-   "min": 34.2,
-   "pts": 15.8,
-   "fga": 14.1,
-   "fta": 2.1,
-   "tov": 2.2,
-   "reb": 4.5,
-   "ast": 3.7,
-   "stl": 1.2,
-   "blk": 0.9
+   "games": 12,
+   "min": 34.6,
+   "pts": 16.3,
+   "fga": 14.2,
+   "fta": 2,
+   "tov": 2.3,
+   "reb": 4.7,
+   "ast": 3.8,
+   "stl": 1.1,
+   "blk": 1
   },
   "last10": [
    {
@@ -4275,15 +4233,15 @@
   "name": "Baba Miller",
   "team": "LAC",
   "season": {
-   "games": 9,
-   "min": 22.7,
-   "pts": 10.3,
-   "fga": 6.9,
-   "fta": 3,
-   "tov": 1.8,
-   "reb": 5.6,
+   "games": 8,
+   "min": 23.3,
+   "pts": 11.1,
+   "fga": 7.5,
+   "fta": 3.1,
+   "tov": 1.6,
+   "reb": 5.5,
    "ast": 2,
-   "stl": 0.6,
+   "stl": 0.5,
    "blk": 1
   },
   "last10": [
@@ -4398,20 +4356,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MIN",
-    "home": true,
-    "min": 18,
-    "pts": 4,
-    "fga": 2,
-    "fta": 2,
-    "tov": 3,
-    "reb": 6,
-    "ast": 2,
-    "stl": 1,
-    "blk": 1
    }
   ]
  },
@@ -4580,17 +4524,31 @@
   "team": "BOS",
   "season": {
    "games": 12,
-   "min": 22.4,
-   "pts": 8.8,
-   "fga": 6.3,
-   "fta": 1,
+   "min": 23.7,
+   "pts": 9,
+   "fga": 6.4,
+   "fta": 1.2,
    "tov": 1.2,
-   "reb": 6.3,
-   "ast": 2,
+   "reb": 6.4,
+   "ast": 2.3,
    "stl": 0.7,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 31,
+    "pts": 4,
+    "fga": 4,
+    "fta": 2,
+    "tov": 2,
+    "reb": 5,
+    "ast": 3,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -4716,20 +4674,6 @@
     "ast": 2,
     "stl": 1,
     "blk": 1
-   },
-   {
-    "date": "2026-12-08",
-    "opp": "ATL",
-    "home": false,
-    "min": 19,
-    "pts": 2,
-    "fga": 2,
-    "fta": 0,
-    "tov": 1,
-    "reb": 2,
-    "ast": 2,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -4799,14 +4743,14 @@
   "name": "Bennett Stirtz",
   "team": "OKC",
   "season": {
-   "games": 13,
-   "min": 23.7,
-   "pts": 10.5,
-   "fga": 8.6,
-   "fta": 1.1,
+   "games": 12,
+   "min": 24,
+   "pts": 10.8,
+   "fga": 8.5,
+   "fta": 1,
    "tov": 0.8,
-   "reb": 2.7,
-   "ast": 2.4,
+   "reb": 2.8,
+   "ast": 2.5,
    "stl": 0.5,
    "blk": 0.1
   },
@@ -4958,18 +4902,32 @@
   "name": "Bilal Coulibaly",
   "team": "WSH",
   "season": {
-   "games": 13,
-   "min": 21.6,
-   "pts": 5.2,
-   "fga": 4.5,
-   "fta": 0.5,
+   "games": 14,
+   "min": 22.1,
+   "pts": 5.9,
+   "fga": 5.2,
+   "fta": 0.6,
    "tov": 0.6,
-   "reb": 2.3,
-   "ast": 1.2,
-   "stl": 0.9,
-   "blk": 0.7
+   "reb": 2.5,
+   "ast": 1.3,
+   "stl": 1,
+   "blk": 0.8
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "SA",
+    "home": true,
+    "min": 29,
+    "pts": 16,
+    "fga": 15,
+    "fta": 2,
+    "tov": 1,
+    "reb": 5,
+    "ast": 3,
+    "stl": 2,
+    "blk": 2
+   },
    {
     "date": "2026-12-30",
     "opp": "TOR",
@@ -5093,20 +5051,6 @@
     "tov": 2,
     "reb": 1,
     "ast": 1,
-    "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-12",
-    "opp": "CHA",
-    "home": true,
-    "min": 22,
-    "pts": 7,
-    "fga": 7,
-    "fta": 2,
-    "tov": 1,
-    "reb": 2,
-    "ast": 0,
     "stl": 0,
     "blk": 0
    }
@@ -5393,9 +5337,9 @@
   "name": "Bogdan Bogdanovic",
   "team": "HOU",
   "season": {
-   "games": 7,
-   "min": 10.7,
-   "pts": 3.1,
+   "games": 8,
+   "min": 10.8,
+   "pts": 3.4,
    "fga": 2.9,
    "fta": 1,
    "tov": 0.3,
@@ -5405,6 +5349,20 @@
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DAL",
+    "home": true,
+    "min": 11,
+    "pts": 5,
+    "fga": 3,
+    "fta": 1,
+    "tov": 0,
+    "reb": 1,
+    "ast": 1,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "GS",
@@ -5585,16 +5543,16 @@
   "name": "Bones Hyland",
   "team": "MIN",
   "season": {
-   "games": 7,
+   "games": 6,
    "min": 25,
-   "pts": 20.3,
-   "fga": 14.7,
+   "pts": 18.3,
+   "fga": 14.3,
    "fta": 2.3,
-   "tov": 2,
-   "reb": 3.7,
-   "ast": 3.9,
-   "stl": 1.1,
-   "blk": 0.1
+   "tov": 2.2,
+   "reb": 4,
+   "ast": 4,
+   "stl": 1.2,
+   "blk": 0.2
   },
   "last10": [
    {
@@ -5680,20 +5638,6 @@
     "ast": 4,
     "stl": 2,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "LAC",
-    "home": false,
-    "min": 25,
-    "pts": 32,
-    "fga": 17,
-    "fta": 2,
-    "tov": 1,
-    "reb": 2,
-    "ast": 3,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -5702,15 +5646,15 @@
   "name": "Braden Smith",
   "team": "IND",
   "season": {
-   "games": 6,
-   "min": 12,
-   "pts": 2.3,
-   "fga": 1.8,
-   "fta": 0.8,
-   "tov": 1.5,
-   "reb": 1.7,
-   "ast": 3.3,
-   "stl": 0.5,
+   "games": 5,
+   "min": 9.2,
+   "pts": 1.2,
+   "fga": 0.6,
+   "fta": 1,
+   "tov": 1.6,
+   "reb": 1.2,
+   "ast": 1.8,
+   "stl": 0.4,
    "blk": 0.2
   },
   "last10": [
@@ -5782,20 +5726,6 @@
     "reb": 0,
     "ast": 0,
     "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "ATL",
-    "home": false,
-    "min": 26,
-    "pts": 8,
-    "fga": 8,
-    "fta": 0,
-    "tov": 1,
-    "reb": 4,
-    "ast": 11,
-    "stl": 1,
     "blk": 0
    }
   ]
@@ -6039,18 +5969,32 @@
   "name": "Brandon Ingram",
   "team": "LAC",
   "season": {
-   "games": 11,
-   "min": 29.6,
-   "pts": 16.2,
-   "fga": 12.5,
-   "fta": 4.7,
+   "games": 12,
+   "min": 28.9,
+   "pts": 15.5,
+   "fga": 12.2,
+   "fta": 4.4,
    "tov": 2.9,
-   "reb": 3.7,
-   "ast": 3.5,
+   "reb": 3.6,
+   "ast": 3.2,
    "stl": 0.3,
-   "blk": 0.5
+   "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 21,
+    "pts": 8,
+    "fga": 8,
+    "fta": 1,
+    "tov": 3,
+    "reb": 2,
+    "ast": 0,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -6176,20 +6120,6 @@
     "ast": 6,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "HOU",
-    "home": true,
-    "min": 35,
-    "pts": 18,
-    "fga": 10,
-    "fta": 6,
-    "tov": 5,
-    "reb": 4,
-    "ast": 8,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -6198,16 +6128,16 @@
   "name": "Brandon Miller",
   "team": "CHA",
   "season": {
-   "games": 14,
-   "min": 32.6,
-   "pts": 19.3,
-   "fga": 16.1,
-   "fta": 3.9,
-   "tov": 2.1,
-   "reb": 5.5,
+   "games": 13,
+   "min": 32.5,
+   "pts": 19.8,
+   "fga": 15.9,
+   "fta": 4.2,
+   "tov": 1.9,
+   "reb": 5.7,
    "ast": 3.6,
    "stl": 0.6,
-   "blk": 0.4
+   "blk": 0.5
   },
   "last10": [
    {
@@ -6517,17 +6447,31 @@
   "team": "MIL",
   "season": {
    "games": 13,
-   "min": 29.4,
-   "pts": 15.5,
-   "fga": 12.5,
-   "fta": 3.4,
-   "tov": 1.4,
+   "min": 30.7,
+   "pts": 15.4,
+   "fga": 12.8,
+   "fta": 3.8,
+   "tov": 1.5,
    "reb": 5.1,
-   "ast": 3.3,
-   "stl": 1.7,
+   "ast": 3.4,
+   "stl": 1.8,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "PHI",
+    "home": true,
+    "min": 36,
+    "pts": 8,
+    "fga": 10,
+    "fta": 7,
+    "tov": 1,
+    "reb": 9,
+    "ast": 2,
+    "stl": 2,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "ATL",
@@ -6653,20 +6597,6 @@
     "ast": 4,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-12",
-    "opp": "MEM",
-    "home": false,
-    "min": 25,
-    "pts": 14,
-    "fga": 13,
-    "fta": 3,
-    "tov": 1,
-    "reb": 1,
-    "ast": 4,
-    "stl": 5,
-    "blk": 0
    }
   ]
  },
@@ -6675,18 +6605,32 @@
   "name": "Brice Sensabaugh",
   "team": "UTAH",
   "season": {
-   "games": 12,
-   "min": 23.3,
-   "pts": 13,
-   "fga": 10,
-   "fta": 1.7,
+   "games": 13,
+   "min": 23.6,
+   "pts": 12.7,
+   "fga": 9.9,
+   "fta": 1.5,
    "tov": 1.2,
-   "reb": 3.9,
-   "ast": 1.1,
+   "reb": 4.1,
+   "ast": 1.2,
    "stl": 0.8,
-   "blk": 0.3
+   "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 27,
+    "pts": 9,
+    "fga": 9,
+    "fta": 0,
+    "tov": 1,
+    "reb": 6,
+    "ast": 3,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NY",
@@ -6812,20 +6756,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "LAL",
-    "home": false,
-    "min": 24,
-    "pts": 13,
-    "fga": 14,
-    "fta": 0,
-    "tov": 1,
-    "reb": 3,
-    "ast": 3,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -6896,17 +6826,31 @@
   "team": "LAC",
   "season": {
    "games": 13,
-   "min": 24.1,
-   "pts": 11.4,
-   "fga": 8.2,
-   "fta": 2.5,
+   "min": 23.4,
+   "pts": 9.4,
+   "fga": 7.2,
+   "fta": 2,
    "tov": 1,
-   "reb": 4.9,
-   "ast": 1.3,
-   "stl": 0.9,
-   "blk": 1.3
+   "reb": 4.2,
+   "ast": 1.5,
+   "stl": 0.8,
+   "blk": 1.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 20,
+    "pts": 0,
+    "fga": 3,
+    "fta": 0,
+    "tov": 2,
+    "reb": 1,
+    "ast": 5,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -7032,20 +6976,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 2
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "SA",
-    "home": false,
-    "min": 27,
-    "pts": 0,
-    "fga": 2,
-    "fta": 0,
-    "tov": 0,
-    "reb": 2,
-    "ast": 2,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -7054,15 +6984,15 @@
   "name": "Brooks Barnhizer",
   "team": "OKC",
   "season": {
-   "games": 8,
-   "min": 5,
-   "pts": 1.5,
-   "fga": 1.3,
-   "fta": 0.8,
+   "games": 7,
+   "min": 5.6,
+   "pts": 1.4,
+   "fga": 1.1,
+   "fta": 0.9,
    "tov": 0.3,
-   "reb": 0.9,
+   "reb": 1,
    "ast": 0.3,
-   "stl": 0.3,
+   "stl": 0.1,
    "blk": 0
   },
   "last10": [
@@ -7162,20 +7092,6 @@
     "reb": 1,
     "ast": 0,
     "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "BKN",
-    "home": true,
-    "min": 1,
-    "pts": 2,
-    "fga": 2,
-    "fta": 0,
-    "tov": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 1,
     "blk": 0
    }
   ]
@@ -7335,15 +7251,15 @@
   "name": "Bryce McGowens",
   "team": "NO",
   "season": {
-   "games": 12,
-   "min": 19.4,
-   "pts": 6.2,
-   "fga": 4.9,
+   "games": 11,
+   "min": 18.4,
+   "pts": 4.7,
+   "fga": 4.1,
    "fta": 1.6,
    "tov": 1.3,
-   "reb": 2.4,
-   "ast": 1.6,
-   "stl": 1,
+   "reb": 2.1,
+   "ast": 1.5,
+   "stl": 0.9,
    "blk": 0.2
   },
   "last10": [
@@ -7494,18 +7410,32 @@
   "name": "Bub Carrington",
   "team": "WSH",
   "season": {
-   "games": 9,
-   "min": 15,
-   "pts": 5.8,
-   "fga": 3.6,
-   "fta": 0.8,
-   "tov": 1.1,
-   "reb": 1.8,
-   "ast": 1.3,
-   "stl": 0.6,
+   "games": 10,
+   "min": 15.8,
+   "pts": 6,
+   "fga": 3.9,
+   "fta": 0.7,
+   "tov": 1,
+   "reb": 1.9,
+   "ast": 1.4,
+   "stl": 0.5,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "SA",
+    "home": true,
+    "min": 23,
+    "pts": 8,
+    "fga": 7,
+    "fta": 0,
+    "tov": 0,
+    "reb": 3,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "TOR",
@@ -7798,14 +7728,14 @@
   "name": "Caleb Love",
   "team": "PHI",
   "season": {
-   "games": 2,
-   "min": 6,
-   "pts": 1.5,
+   "games": 1,
+   "min": 9,
+   "pts": 3,
    "fga": 2,
-   "fta": 0.5,
+   "fta": 1,
    "tov": 0,
-   "reb": 0.5,
-   "ast": 0.5,
+   "reb": 0,
+   "ast": 1,
    "stl": 0,
    "blk": 0
   },
@@ -7821,20 +7751,6 @@
     "tov": 0,
     "reb": 0,
     "ast": 1,
-    "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DEN",
-    "home": true,
-    "min": 3,
-    "pts": 0,
-    "fga": 2,
-    "fta": 0,
-    "tov": 0,
-    "reb": 1,
-    "ast": 0,
     "stl": 0,
     "blk": 0
    }
@@ -8051,18 +7967,32 @@
   "name": "Cam Christie",
   "team": "LAC",
   "season": {
-   "games": 6,
-   "min": 13.2,
-   "pts": 5,
-   "fga": 4.3,
-   "fta": 0.5,
-   "tov": 0.5,
-   "reb": 1.2,
-   "ast": 1.5,
-   "stl": 0.5,
-   "blk": 0.2
+   "games": 7,
+   "min": 13.4,
+   "pts": 4.7,
+   "fga": 4.4,
+   "fta": 0.6,
+   "tov": 0.6,
+   "reb": 1.1,
+   "ast": 1.6,
+   "stl": 0.4,
+   "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 15,
+    "pts": 3,
+    "fga": 5,
+    "fta": 1,
+    "tov": 1,
+    "reb": 1,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -8154,14 +8084,14 @@
   "name": "Cam Spencer",
   "team": "MEM",
   "season": {
-   "games": 13,
-   "min": 32.5,
-   "pts": 17.2,
-   "fga": 12.6,
-   "fta": 3.7,
+   "games": 12,
+   "min": 32.8,
+   "pts": 17.8,
+   "fga": 12.9,
+   "fta": 3.8,
    "tov": 2.6,
-   "reb": 4.2,
-   "ast": 7.2,
+   "reb": 3.9,
+   "ast": 7.4,
    "stl": 1.8,
    "blk": 0.2
   },
@@ -8313,18 +8243,32 @@
   "name": "Cam Thomas",
   "team": "UTAH",
   "season": {
-   "games": 12,
-   "min": 16.3,
-   "pts": 11.2,
-   "fga": 8,
-   "fta": 3,
+   "games": 13,
+   "min": 16.8,
+   "pts": 11.6,
+   "fga": 8.4,
+   "fta": 2.9,
    "tov": 0.8,
-   "reb": 2,
+   "reb": 2.2,
    "ast": 2.8,
    "stl": 0.2,
-   "blk": 0.1
+   "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 23,
+    "pts": 17,
+    "fga": 13,
+    "fta": 2,
+    "tov": 1,
+    "reb": 5,
+    "ast": 3,
+    "stl": 1,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "NY",
@@ -8448,20 +8392,6 @@
     "tov": 0,
     "reb": 1,
     "ast": 1,
-    "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "LAL",
-    "home": false,
-    "min": 18,
-    "pts": 8,
-    "fga": 6,
-    "fta": 0,
-    "tov": 0,
-    "reb": 4,
-    "ast": 3,
     "stl": 0,
     "blk": 0
    }
@@ -8669,16 +8599,16 @@
   "name": "Cameron Johnson",
   "team": "DEN",
   "season": {
-   "games": 13,
-   "min": 25.8,
+   "games": 12,
+   "min": 25.3,
    "pts": 10.9,
-   "fga": 8.5,
-   "fta": 1.8,
+   "fga": 8.3,
+   "fta": 1.9,
    "tov": 0.8,
    "reb": 3.5,
-   "ast": 2.5,
-   "stl": 1.2,
-   "blk": 0.4
+   "ast": 2.4,
+   "stl": 1.3,
+   "blk": 0.3
   },
   "last10": [
    {
@@ -8828,18 +8758,32 @@
   "name": "Caris LeVert",
   "team": "MIL",
   "season": {
-   "games": 4,
-   "min": 13.8,
-   "pts": 2,
-   "fga": 2.5,
-   "fta": 1.5,
-   "tov": 0.5,
-   "reb": 1.5,
+   "games": 5,
+   "min": 12.4,
+   "pts": 1.6,
+   "fga": 2.8,
+   "fta": 1.2,
+   "tov": 0.6,
+   "reb": 1.6,
    "ast": 1,
-   "stl": 0.8,
-   "blk": 0.3
+   "stl": 0.6,
+   "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "PHI",
+    "home": true,
+    "min": 7,
+    "pts": 0,
+    "fga": 4,
+    "fta": 0,
+    "tov": 1,
+    "reb": 2,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-16",
     "opp": "HOU",
@@ -8979,17 +8923,31 @@
   "team": "SA",
   "season": {
    "games": 15,
-   "min": 23.1,
-   "pts": 7.5,
-   "fga": 5.5,
-   "fta": 1,
-   "tov": 0.6,
-   "reb": 3.6,
-   "ast": 1.1,
-   "stl": 1.2,
+   "min": 22.9,
+   "pts": 7.8,
+   "fga": 5.6,
+   "fta": 0.9,
+   "tov": 0.7,
+   "reb": 3.5,
+   "ast": 1.3,
+   "stl": 1.3,
    "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 23,
+    "pts": 10,
+    "fga": 5,
+    "fta": 1,
+    "tov": 1,
+    "reb": 5,
+    "ast": 4,
+    "stl": 1,
+    "blk": 1
+   },
    {
     "date": "2026-12-31",
     "opp": "CHA",
@@ -9115,20 +9073,6 @@
     "ast": 0,
     "stl": 2,
     "blk": 0
-   },
-   {
-    "date": "2026-12-15",
-    "opp": "CLE",
-    "home": false,
-    "min": 26,
-    "pts": 5,
-    "fga": 6,
-    "fta": 0,
-    "tov": 0,
-    "reb": 3,
-    "ast": 3,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -9137,16 +9081,16 @@
   "name": "Cedric Coward",
   "team": "MEM",
   "season": {
-   "games": 13,
-   "min": 31.1,
-   "pts": 20.6,
-   "fga": 16,
-   "fta": 3.4,
-   "tov": 3.3,
-   "reb": 7.2,
-   "ast": 3.7,
-   "stl": 0.9,
-   "blk": 0.2
+   "games": 12,
+   "min": 31,
+   "pts": 21.3,
+   "fga": 16.3,
+   "fta": 3.5,
+   "tov": 3.2,
+   "reb": 6.9,
+   "ast": 3.8,
+   "stl": 1,
+   "blk": 0.3
   },
   "last10": [
    {
@@ -9502,18 +9446,32 @@
   "name": "Chaz Lanier",
   "team": "DET",
   "season": {
-   "games": 8,
-   "min": 7.6,
-   "pts": 3.1,
-   "fga": 2.5,
+   "games": 9,
+   "min": 7,
+   "pts": 2.8,
+   "fga": 2.2,
    "fta": 0,
    "tov": 0.1,
-   "reb": 0.5,
-   "ast": 0.4,
+   "reb": 0.4,
+   "ast": 0.3,
    "stl": 0.1,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 2,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -9633,18 +9591,32 @@
   "name": "Chris Cenac Jr.",
   "team": "BOS",
   "season": {
-   "games": 2,
-   "min": 4.5,
-   "pts": 1,
-   "fga": 2,
-   "fta": 1,
+   "games": 3,
+   "min": 8,
+   "pts": 3,
+   "fga": 2.3,
+   "fta": 0.7,
    "tov": 0,
-   "reb": 1.5,
-   "ast": 0,
-   "stl": 0.5,
-   "blk": 0
+   "reb": 2.3,
+   "ast": 0.7,
+   "stl": 1,
+   "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 15,
+    "pts": 7,
+    "fga": 3,
+    "fta": 0,
+    "tov": 0,
+    "reb": 4,
+    "ast": 2,
+    "stl": 2,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -9769,14 +9741,14 @@
   "name": "Christian Anderson",
   "team": "CHA",
   "season": {
-   "games": 14,
-   "min": 19.4,
-   "pts": 8.4,
+   "games": 13,
+   "min": 19.2,
+   "pts": 8.7,
    "fga": 6.5,
-   "fta": 1,
+   "fta": 1.1,
    "tov": 1.1,
-   "reb": 2.2,
-   "ast": 2.3,
+   "reb": 2,
+   "ast": 2.2,
    "stl": 0.5,
    "blk": 0.1
   },
@@ -9928,15 +9900,15 @@
   "name": "Christian Braun",
   "team": "DEN",
   "season": {
-   "games": 13,
-   "min": 29.5,
-   "pts": 10.3,
-   "fga": 7.9,
+   "games": 12,
+   "min": 29.2,
+   "pts": 10.6,
+   "fga": 8.1,
    "fta": 1.1,
    "tov": 1.6,
-   "reb": 3.9,
+   "reb": 3.8,
    "ast": 2.2,
-   "stl": 1.1,
+   "stl": 1.2,
    "blk": 0.5
   },
   "last10": [
@@ -10077,6 +10049,39 @@
     "tov": 1,
     "reb": 2,
     "ast": 2,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ {
+  "id": 603,
+  "name": "Chucky Hepburn",
+  "team": "UTAH",
+  "season": {
+   "games": 1,
+   "min": 2,
+   "pts": 0,
+   "fga": 0,
+   "fta": 0,
+   "tov": 0,
+   "reb": 0,
+   "ast": 0,
+   "stl": 0,
+   "blk": 0
+  },
+  "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 2,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
     "stl": 0,
     "blk": 0
    }
@@ -10251,14 +10256,14 @@
   "name": "Coby White",
   "team": "CHA",
   "season": {
-   "games": 9,
-   "min": 28.8,
-   "pts": 19.9,
-   "fga": 15,
-   "fta": 4.6,
-   "tov": 2.9,
+   "games": 8,
+   "min": 28.6,
+   "pts": 19.3,
+   "fga": 14.6,
+   "fta": 4.5,
+   "tov": 3,
    "reb": 2.4,
-   "ast": 4.8,
+   "ast": 4.9,
    "stl": 0.9,
    "blk": 0.1
   },
@@ -10374,20 +10379,6 @@
     "ast": 3,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "BOS",
-    "home": false,
-    "min": 30,
-    "pts": 25,
-    "fga": 18,
-    "fta": 5,
-    "tov": 2,
-    "reb": 3,
-    "ast": 4,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -10396,16 +10387,16 @@
   "name": "Cody Williams",
   "team": "MIN",
   "season": {
-   "games": 6,
-   "min": 15.2,
-   "pts": 6.5,
-   "fga": 4.7,
-   "fta": 0.8,
-   "tov": 1.3,
+   "games": 5,
+   "min": 16.4,
+   "pts": 7.8,
+   "fga": 5.4,
+   "fta": 1,
+   "tov": 1.6,
    "reb": 2.2,
-   "ast": 1.2,
-   "stl": 0.3,
-   "blk": 0.5
+   "ast": 1.4,
+   "stl": 0.4,
+   "blk": 0.2
   },
   "last10": [
    {
@@ -10477,20 +10468,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "LAC",
-    "home": false,
-    "min": 9,
-    "pts": 0,
-    "fga": 1,
-    "fta": 0,
-    "tov": 0,
-    "reb": 2,
-    "ast": 0,
-    "stl": 0,
-    "blk": 2
    }
   ]
  },
@@ -10499,18 +10476,32 @@
   "name": "Colin Castleton",
   "team": "ORL",
   "season": {
-   "games": 7,
-   "min": 7.4,
-   "pts": 2.7,
-   "fga": 1.7,
-   "fta": 0.7,
+   "games": 8,
+   "min": 6.8,
+   "pts": 2.4,
+   "fga": 1.5,
+   "fta": 0.6,
    "tov": 0.1,
-   "reb": 1.7,
+   "reb": 1.5,
    "ast": 0.4,
    "stl": 0,
-   "blk": 0.1
+   "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 2,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -10616,15 +10607,15 @@
   "name": "Collin Gillespie",
   "team": "PHX",
   "season": {
-   "games": 9,
-   "min": 27.4,
-   "pts": 12.8,
-   "fga": 9.9,
-   "fta": 1.1,
+   "games": 8,
+   "min": 27.3,
+   "pts": 12.3,
+   "fga": 9.6,
+   "fta": 1.3,
    "tov": 1.8,
-   "reb": 3.2,
-   "ast": 4.7,
-   "stl": 1.2,
+   "reb": 2.6,
+   "ast": 4.8,
+   "stl": 1.4,
    "blk": 0.1
   },
   "last10": [
@@ -10739,20 +10730,6 @@
     "ast": 8,
     "stl": 2,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SAC",
-    "home": true,
-    "min": 29,
-    "pts": 17,
-    "fga": 12,
-    "fta": 0,
-    "tov": 2,
-    "reb": 8,
-    "ast": 4,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -10761,18 +10738,32 @@
   "name": "Collin Murray-Boyles",
   "team": "TOR",
   "season": {
-   "games": 9,
-   "min": 27.3,
-   "pts": 15.1,
-   "fga": 10.1,
+   "games": 10,
+   "min": 27.5,
+   "pts": 16.4,
+   "fga": 10.6,
    "fta": 4.3,
-   "tov": 1.9,
-   "reb": 7.8,
-   "ast": 3.6,
-   "stl": 2.4,
-   "blk": 1.8
+   "tov": 1.7,
+   "reb": 7.5,
+   "ast": 3.4,
+   "stl": 3.1,
+   "blk": 1.6
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 29,
+    "pts": 28,
+    "fga": 15,
+    "fta": 4,
+    "tov": 0,
+    "reb": 5,
+    "ast": 2,
+    "stl": 9,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "WSH",
@@ -10906,12 +10897,12 @@
   "name": "Collin Sexton",
   "team": "LAL",
   "season": {
-   "games": 13,
-   "min": 14.9,
-   "pts": 9.5,
-   "fga": 7.5,
+   "games": 12,
+   "min": 15.2,
+   "pts": 9.6,
+   "fga": 7.7,
    "fta": 1.3,
-   "tov": 1.7,
+   "tov": 1.8,
    "reb": 1.8,
    "ast": 2,
    "stl": 0.7,
@@ -11065,16 +11056,16 @@
   "name": "Cooper Flagg",
   "team": "DAL",
   "season": {
-   "games": 11,
-   "min": 38.3,
-   "pts": 34.2,
-   "fga": 21.3,
-   "fta": 11.7,
-   "tov": 4.4,
+   "games": 10,
+   "min": 38.1,
+   "pts": 34.8,
+   "fga": 21,
+   "fta": 12.1,
+   "tov": 4.5,
    "reb": 8.2,
-   "ast": 10.9,
-   "stl": 2.2,
-   "blk": 1.5
+   "ast": 11,
+   "stl": 1.9,
+   "blk": 1.4
   },
   "last10": [
    {
@@ -11224,14 +11215,14 @@
   "name": "Corey Kispert",
   "team": "ATL",
   "season": {
-   "games": 12,
-   "min": 22.2,
-   "pts": 11,
-   "fga": 9.2,
-   "fta": 1.6,
+   "games": 11,
+   "min": 22.8,
+   "pts": 10.5,
+   "fga": 9.6,
+   "fta": 1.4,
    "tov": 0.8,
-   "reb": 4.4,
-   "ast": 1.6,
+   "reb": 4.6,
+   "ast": 1.7,
    "stl": 0.2,
    "blk": 0.1
   },
@@ -11659,13 +11650,13 @@
   "name": "Daeqwon Plowden",
   "team": "SAC",
   "season": {
-   "games": 10,
-   "min": 10.3,
-   "pts": 3,
-   "fga": 3.2,
-   "fta": 1.1,
+   "games": 9,
+   "min": 9.3,
+   "pts": 3.1,
+   "fga": 3.1,
+   "fta": 1,
    "tov": 0.2,
-   "reb": 1.9,
+   "reb": 1.8,
    "ast": 0.7,
    "stl": 0.4,
    "blk": 0.3
@@ -11794,20 +11785,6 @@
     "tov": 0,
     "reb": 1,
     "ast": 0,
-    "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "PHX",
-    "home": false,
-    "min": 19,
-    "pts": 2,
-    "fga": 4,
-    "fta": 2,
-    "tov": 0,
-    "reb": 3,
-    "ast": 1,
     "stl": 0,
     "blk": 0
    }
@@ -12057,15 +12034,15 @@
   "name": "Daniel Gafford",
   "team": "DAL",
   "season": {
-   "games": 11,
-   "min": 30.5,
-   "pts": 13.5,
-   "fga": 8.2,
-   "fta": 3.5,
+   "games": 10,
+   "min": 30.3,
+   "pts": 14.4,
+   "fga": 8.4,
+   "fta": 3.7,
    "tov": 1.9,
    "reb": 8.2,
-   "ast": 2.1,
-   "stl": 1.4,
+   "ast": 2.3,
+   "stl": 1.3,
    "blk": 1.3
   },
   "last10": [
@@ -12217,17 +12194,31 @@
   "team": "DET",
   "season": {
    "games": 13,
-   "min": 32.5,
-   "pts": 17.4,
-   "fga": 13.1,
-   "fta": 2.6,
+   "min": 32.4,
+   "pts": 17.5,
+   "fga": 12.9,
+   "fta": 1.8,
    "tov": 1.8,
-   "reb": 2.6,
-   "ast": 5.3,
+   "reb": 2.5,
+   "ast": 5.2,
    "stl": 0.6,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 34,
+    "pts": 25,
+    "fga": 16,
+    "fta": 0,
+    "tov": 1,
+    "reb": 2,
+    "ast": 3,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -12353,20 +12344,6 @@
     "ast": 3,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "IND",
-    "home": false,
-    "min": 33,
-    "pts": 23,
-    "fga": 13,
-    "fta": 6,
-    "tov": 2,
-    "reb": 2,
-    "ast": 4,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -12375,15 +12352,15 @@
   "name": "Danny Wolf",
   "team": "BKN",
   "season": {
-   "games": 14,
-   "min": 25.6,
-   "pts": 9.6,
+   "games": 13,
+   "min": 25.5,
+   "pts": 9.5,
    "fga": 8.1,
    "fta": 0.8,
    "tov": 1.2,
-   "reb": 6.3,
-   "ast": 2.4,
-   "stl": 0.9,
+   "reb": 5.9,
+   "ast": 2.5,
+   "stl": 0.8,
    "blk": 0.4
   },
   "last10": [
@@ -12534,16 +12511,16 @@
   "name": "Darius Acuff Jr.",
   "team": "SAC",
   "season": {
-   "games": 12,
-   "min": 35.4,
-   "pts": 23.8,
+   "games": 11,
+   "min": 35.5,
+   "pts": 23.9,
    "fga": 22.5,
-   "fta": 4.2,
-   "tov": 3,
-   "reb": 3.3,
-   "ast": 7,
-   "stl": 0.7,
-   "blk": 0.6
+   "fta": 4.3,
+   "tov": 3.3,
+   "reb": 3.4,
+   "ast": 7.3,
+   "stl": 0.6,
+   "blk": 0.5
   },
   "last10": [
    {
@@ -12693,15 +12670,15 @@
   "name": "Darius Garland",
   "team": "LAC",
   "season": {
-   "games": 9,
-   "min": 27.4,
-   "pts": 15.9,
-   "fga": 13,
+   "games": 8,
+   "min": 28.4,
+   "pts": 16.9,
+   "fga": 13.5,
    "fta": 2.3,
-   "tov": 2.8,
-   "reb": 1.8,
-   "ast": 6.8,
-   "stl": 0.9,
+   "tov": 3.1,
+   "reb": 1.6,
+   "ast": 6.6,
+   "stl": 1,
    "blk": 0
   },
   "last10": [
@@ -12815,20 +12792,6 @@
     "reb": 1,
     "ast": 7,
     "stl": 1,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MIN",
-    "home": true,
-    "min": 20,
-    "pts": 8,
-    "fga": 9,
-    "fta": 3,
-    "tov": 0,
-    "reb": 3,
-    "ast": 8,
-    "stl": 0,
     "blk": 0
    }
   ]
@@ -12988,18 +12951,32 @@
   "name": "David Jones Garcia",
   "team": "SA",
   "season": {
-   "games": 5,
-   "min": 4.2,
-   "pts": 1.6,
-   "fga": 1.8,
-   "fta": 0.4,
-   "tov": 0.4,
-   "reb": 1.6,
-   "ast": 0.8,
-   "stl": 0,
+   "games": 6,
+   "min": 6.2,
+   "pts": 2.2,
+   "fga": 2.7,
+   "fta": 0.7,
+   "tov": 0.3,
+   "reb": 2,
+   "ast": 1,
+   "stl": 0.3,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 16,
+    "pts": 5,
+    "fga": 7,
+    "fta": 2,
+    "tov": 0,
+    "reb": 4,
+    "ast": 2,
+    "stl": 2,
+    "blk": 0
+   },
    {
     "date": "2026-12-27",
     "opp": "ATL",
@@ -13236,16 +13213,16 @@
   "name": "Day'Ron Sharpe",
   "team": "BKN",
   "season": {
-   "games": 13,
+   "games": 12,
    "min": 28.3,
-   "pts": 7.5,
+   "pts": 7.4,
    "fga": 5.9,
    "fta": 2.1,
-   "tov": 1.2,
-   "reb": 8.7,
-   "ast": 4.3,
-   "stl": 1.1,
-   "blk": 1.3
+   "tov": 1.3,
+   "reb": 9.2,
+   "ast": 4,
+   "stl": 0.9,
+   "blk": 1.4
   },
   "last10": [
    {
@@ -13395,16 +13372,16 @@
   "name": "De'Aaron Fox",
   "team": "SA",
   "season": {
-   "games": 4,
-   "min": 29.8,
-   "pts": 13.5,
-   "fga": 9.5,
+   "games": 3,
+   "min": 28.7,
+   "pts": 11.7,
+   "fga": 9,
    "fta": 4,
-   "tov": 2,
-   "reb": 5.5,
-   "ast": 7.5,
+   "tov": 1.3,
+   "reb": 6.3,
+   "ast": 8.3,
    "stl": 0,
-   "blk": 0.5
+   "blk": 0
   },
   "last10": [
    {
@@ -13448,20 +13425,6 @@
     "ast": 13,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "TOR",
-    "home": true,
-    "min": 33,
-    "pts": 19,
-    "fga": 11,
-    "fta": 4,
-    "tov": 4,
-    "reb": 3,
-    "ast": 5,
-    "stl": 0,
-    "blk": 2
    }
   ]
  },
@@ -13470,15 +13433,15 @@
   "name": "De'Andre Hunter",
   "team": "SAC",
   "season": {
-   "games": 11,
-   "min": 33.5,
-   "pts": 14,
+   "games": 10,
+   "min": 33.3,
+   "pts": 14.5,
    "fga": 10.2,
-   "fta": 3.3,
+   "fta": 3.4,
    "tov": 1.7,
-   "reb": 4.7,
+   "reb": 5,
    "ast": 1.9,
-   "stl": 0.5,
+   "stl": 0.4,
    "blk": 0.4
   },
   "last10": [
@@ -13690,18 +13653,32 @@
   "name": "Dean Wade",
   "team": "PHI",
   "season": {
-   "games": 7,
-   "min": 21.6,
-   "pts": 4.9,
-   "fga": 3,
+   "games": 8,
+   "min": 22.6,
+   "pts": 4.3,
+   "fga": 2.9,
    "fta": 0.3,
    "tov": 0.3,
-   "reb": 3.7,
-   "ast": 1.7,
-   "stl": 1,
+   "reb": 3.6,
+   "ast": 1.6,
+   "stl": 0.9,
    "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "MIL",
+    "home": false,
+    "min": 30,
+    "pts": 0,
+    "fga": 2,
+    "fta": 0,
+    "tov": 0,
+    "reb": 3,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "PHX",
@@ -13807,18 +13784,32 @@
   "name": "Deandre Ayton",
   "team": "WSH",
   "season": {
-   "games": 5,
-   "min": 14.8,
-   "pts": 4.8,
+   "games": 6,
+   "min": 15.7,
+   "pts": 4.7,
    "fga": 3,
-   "fta": 0.4,
-   "tov": 0.8,
-   "reb": 5.4,
-   "ast": 0.6,
+   "fta": 0.3,
+   "tov": 0.7,
+   "reb": 5.8,
+   "ast": 0.8,
    "stl": 0,
-   "blk": 0.6
+   "blk": 0.5
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "SA",
+    "home": true,
+    "min": 20,
+    "pts": 4,
+    "fga": 3,
+    "fta": 0,
+    "tov": 0,
+    "reb": 8,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "TOR",
@@ -14144,16 +14135,16 @@
   "name": "DeMar DeRozan",
   "team": "DEN",
   "season": {
-   "games": 9,
-   "min": 18.1,
-   "pts": 10.1,
-   "fga": 6.4,
-   "fta": 4.7,
-   "tov": 0.8,
-   "reb": 2.8,
-   "ast": 2,
-   "stl": 0.7,
-   "blk": 0.2
+   "games": 8,
+   "min": 19.1,
+   "pts": 10.6,
+   "fga": 6.8,
+   "fta": 5,
+   "tov": 0.6,
+   "reb": 3.1,
+   "ast": 2.3,
+   "stl": 0.8,
+   "blk": 0.3
   },
   "last10": [
    {
@@ -14266,20 +14257,6 @@
     "reb": 5,
     "ast": 2,
     "stl": 2,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "PHI",
-    "home": false,
-    "min": 10,
-    "pts": 6,
-    "fga": 4,
-    "fta": 2,
-    "tov": 2,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
     "blk": 0
    }
   ]
@@ -14607,16 +14584,16 @@
   "name": "Derik Queen",
   "team": "NO",
   "season": {
-   "games": 14,
-   "min": 21.4,
-   "pts": 9.8,
+   "games": 13,
+   "min": 21.5,
+   "pts": 9.6,
    "fga": 7.5,
    "fta": 3.1,
    "tov": 2,
-   "reb": 7.1,
-   "ast": 2.6,
+   "reb": 6.9,
+   "ast": 2.8,
    "stl": 1.2,
-   "blk": 1.1
+   "blk": 1
   },
   "last10": [
    {
@@ -14766,14 +14743,14 @@
   "name": "Derrick Jones Jr.",
   "team": "DEN",
   "season": {
-   "games": 11,
-   "min": 24.5,
-   "pts": 10.8,
-   "fga": 7,
-   "fta": 2.6,
+   "games": 10,
+   "min": 23.7,
+   "pts": 9.2,
+   "fga": 6.5,
+   "fta": 2.4,
    "tov": 0.8,
-   "reb": 5.2,
-   "ast": 0.5,
+   "reb": 5,
+   "ast": 0.6,
    "stl": 1.4,
    "blk": 0.7
   },
@@ -14926,17 +14903,31 @@
   "team": "BOS",
   "season": {
    "games": 12,
-   "min": 31.8,
-   "pts": 15.8,
-   "fga": 12.6,
-   "fta": 3.1,
-   "tov": 1.1,
-   "reb": 4.1,
-   "ast": 5.2,
+   "min": 32.6,
+   "pts": 16.6,
+   "fga": 13.1,
+   "fta": 3.5,
+   "tov": 1.3,
+   "reb": 4.7,
+   "ast": 5.4,
    "stl": 1.2,
    "blk": 0.8
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 37,
+    "pts": 28,
+    "fga": 20,
+    "fta": 7,
+    "tov": 4,
+    "reb": 9,
+    "ast": 7,
+    "stl": 1,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -15062,20 +15053,6 @@
     "ast": 2,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-08",
-    "opp": "ATL",
-    "home": false,
-    "min": 32,
-    "pts": 16,
-    "fga": 12,
-    "fta": 6,
-    "tov": 0,
-    "reb": 1,
-    "ast": 5,
-    "stl": 1,
-    "blk": 1
    }
   ]
  },
@@ -15085,17 +15062,31 @@
   "team": "ORL",
   "season": {
    "games": 14,
-   "min": 32.6,
-   "pts": 20.4,
-   "fga": 13.9,
-   "fta": 3.8,
+   "min": 32.3,
+   "pts": 20.3,
+   "fga": 13.8,
+   "fta": 4.4,
    "tov": 1.8,
-   "reb": 2.8,
-   "ast": 3.2,
-   "stl": 0.8,
-   "blk": 0.5
+   "reb": 3.1,
+   "ast": 3.3,
+   "stl": 0.6,
+   "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 31,
+    "pts": 20,
+    "fga": 16,
+    "fta": 9,
+    "tov": 4,
+    "reb": 7,
+    "ast": 3,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -15221,20 +15212,6 @@
     "ast": 3,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-14",
-    "opp": "PHI",
-    "home": true,
-    "min": 28,
-    "pts": 18,
-    "fga": 13,
-    "fta": 2,
-    "tov": 1,
-    "reb": 3,
-    "ast": 4,
-    "stl": 2,
-    "blk": 0
    }
   ]
  },
@@ -15243,15 +15220,15 @@
   "name": "Devin Booker",
   "team": "PHX",
   "season": {
-   "games": 14,
-   "min": 36.1,
-   "pts": 31.9,
-   "fga": 21.4,
+   "games": 13,
+   "min": 36.2,
+   "pts": 32,
+   "fga": 21.5,
    "fta": 10.8,
-   "tov": 2.6,
-   "reb": 3.4,
+   "tov": 2.7,
+   "reb": 3.3,
    "ast": 4.8,
-   "stl": 0.9,
+   "stl": 0.8,
    "blk": 0.1
   },
   "last10": [
@@ -15450,17 +15427,31 @@
   "team": "SA",
   "season": {
    "games": 14,
-   "min": 32.5,
-   "pts": 12.7,
+   "min": 32.2,
+   "pts": 12.9,
    "fga": 10.6,
-   "fta": 1.6,
+   "fta": 1.8,
    "tov": 0.7,
-   "reb": 4.1,
-   "ast": 3,
+   "reb": 3.9,
+   "ast": 2.9,
    "stl": 1.2,
-   "blk": 0.6
+   "blk": 0.5
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 28,
+    "pts": 19,
+    "fga": 10,
+    "fta": 4,
+    "tov": 0,
+    "reb": 1,
+    "ast": 1,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CHA",
@@ -15586,20 +15577,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "LAC",
-    "home": true,
-    "min": 38,
-    "pts": 12,
-    "fga": 10,
-    "fta": 3,
-    "tov": 2,
-    "reb": 5,
-    "ast": 1,
-    "stl": 3,
-    "blk": 0
    }
   ]
  },
@@ -15608,15 +15585,15 @@
   "name": "Dillon Brooks",
   "team": "PHX",
   "season": {
-   "games": 7,
-   "min": 28.9,
-   "pts": 23.3,
-   "fga": 16.3,
-   "fta": 3.1,
-   "tov": 2,
-   "reb": 2.4,
+   "games": 6,
+   "min": 29.2,
+   "pts": 23.8,
+   "fga": 16.7,
+   "fta": 3.7,
+   "tov": 1.8,
+   "reb": 2.3,
    "ast": 1.7,
-   "stl": 0.6,
+   "stl": 0.7,
    "blk": 0
   },
   "last10": [
@@ -15703,20 +15680,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SAC",
-    "home": true,
-    "min": 27,
-    "pts": 20,
-    "fga": 14,
-    "fta": 0,
-    "tov": 3,
-    "reb": 3,
-    "ast": 2,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -15772,16 +15735,16 @@
   "name": "Domantas Sabonis",
   "team": "SAC",
   "season": {
-   "games": 12,
-   "min": 27.3,
-   "pts": 12.9,
-   "fga": 9.6,
-   "fta": 2.8,
-   "tov": 2.8,
+   "games": 11,
+   "min": 26.7,
+   "pts": 12.2,
+   "fga": 9.3,
+   "fta": 2.5,
+   "tov": 2.5,
    "reb": 11.2,
-   "ast": 3,
+   "ast": 2.7,
    "stl": 0.6,
-   "blk": 0.4
+   "blk": 0.5
   },
   "last10": [
    {
@@ -15931,18 +15894,32 @@
   "name": "Dominick Barlow",
   "team": "PHI",
   "season": {
-   "games": 11,
-   "min": 20.7,
-   "pts": 7.7,
-   "fga": 5.5,
-   "fta": 0.6,
+   "games": 12,
+   "min": 20.6,
+   "pts": 7.9,
+   "fga": 5.4,
+   "fta": 1,
    "tov": 0.8,
-   "reb": 3.2,
-   "ast": 0.9,
-   "stl": 0.7,
-   "blk": 1
+   "reb": 2.9,
+   "ast": 0.8,
+   "stl": 0.8,
+   "blk": 0.9
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "MIL",
+    "home": false,
+    "min": 19,
+    "pts": 10,
+    "fga": 4,
+    "fta": 5,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "PHX",
@@ -16067,20 +16044,6 @@
     "reb": 2,
     "ast": 1,
     "stl": 0,
-    "blk": 1
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "DET",
-    "home": true,
-    "min": 23,
-    "pts": 12,
-    "fga": 7,
-    "fta": 0,
-    "tov": 2,
-    "reb": 5,
-    "ast": 2,
-    "stl": 1,
     "blk": 1
    }
   ]
@@ -16915,17 +16878,31 @@
   "team": "DET",
   "season": {
    "games": 13,
-   "min": 29.8,
-   "pts": 13.6,
-   "fga": 10.4,
-   "fta": 2.4,
+   "min": 29.9,
+   "pts": 13.5,
+   "fga": 10.7,
+   "fta": 2,
    "tov": 1.2,
-   "reb": 2.3,
-   "ast": 2.5,
+   "reb": 2.5,
+   "ast": 2.7,
    "stl": 0.6,
    "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 29,
+    "pts": 10,
+    "fga": 13,
+    "fta": 0,
+    "tov": 1,
+    "reb": 4,
+    "ast": 3,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -17051,20 +17028,6 @@
     "ast": 2,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "IND",
-    "home": false,
-    "min": 32,
-    "pts": 18,
-    "fga": 13,
-    "fta": 8,
-    "tov": 2,
-    "reb": 3,
-    "ast": 2,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -17073,11 +17036,11 @@
   "name": "Duop Reath",
   "team": "PHX",
   "season": {
-   "games": 5,
-   "min": 2.4,
-   "pts": 0.6,
+   "games": 4,
+   "min": 2.5,
+   "pts": 0.8,
    "fga": 1.8,
-   "fta": 0.4,
+   "fta": 0.5,
    "tov": 0,
    "reb": 0.8,
    "ast": 0,
@@ -17140,20 +17103,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SAC",
-    "home": true,
-    "min": 2,
-    "pts": 0,
-    "fga": 2,
-    "fta": 0,
-    "tov": 0,
-    "reb": 1,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -17162,15 +17111,15 @@
   "name": "Dylan Cardwell",
   "team": "SAC",
   "season": {
-   "games": 9,
-   "min": 7.2,
-   "pts": 2.2,
-   "fga": 2.1,
-   "fta": 0.9,
-   "tov": 0.2,
-   "reb": 3.7,
-   "ast": 0.2,
-   "stl": 0.2,
+   "games": 8,
+   "min": 7.4,
+   "pts": 2.5,
+   "fga": 2.4,
+   "fta": 0.8,
+   "tov": 0.3,
+   "reb": 4,
+   "ast": 0.3,
+   "stl": 0.1,
    "blk": 0.1
   },
   "last10": [
@@ -17285,20 +17234,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "PHX",
-    "home": false,
-    "min": 6,
-    "pts": 0,
-    "fga": 0,
-    "fta": 2,
-    "tov": 0,
-    "reb": 1,
-    "ast": 0,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -17308,17 +17243,31 @@
   "team": "SA",
   "season": {
    "games": 13,
-   "min": 30.6,
-   "pts": 18.5,
-   "fga": 15.8,
+   "min": 30.8,
+   "pts": 17.7,
+   "fga": 15.3,
    "fta": 3.2,
-   "tov": 2.2,
-   "reb": 4.5,
-   "ast": 5.5,
-   "stl": 0.6,
+   "tov": 2,
+   "reb": 4.8,
+   "ast": 6.2,
+   "stl": 0.7,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 32,
+    "pts": 21,
+    "fga": 12,
+    "fta": 8,
+    "tov": 2,
+    "reb": 9,
+    "ast": 12,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CHA",
@@ -17444,20 +17393,6 @@
     "ast": 7,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-11",
-    "opp": "BOS",
-    "home": false,
-    "min": 32,
-    "pts": 11,
-    "fga": 14,
-    "fta": 1,
-    "tov": 3,
-    "reb": 4,
-    "ast": 7,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -17466,16 +17401,16 @@
   "name": "Dyson Daniels",
   "team": "ATL",
   "season": {
-   "games": 13,
-   "min": 33.3,
-   "pts": 11.1,
-   "fga": 9.8,
-   "fta": 1.3,
+   "games": 12,
+   "min": 33.1,
+   "pts": 10.7,
+   "fga": 9.7,
+   "fta": 1.1,
    "tov": 1.5,
-   "reb": 9.7,
+   "reb": 9.9,
    "ast": 5.6,
    "stl": 3.3,
-   "blk": 0.2
+   "blk": 0.3
   },
   "last10": [
    {
@@ -17625,18 +17560,32 @@
   "name": "Ebuka Okorie",
   "team": "DET",
   "season": {
-   "games": 11,
-   "min": 16.1,
-   "pts": 9,
+   "games": 12,
+   "min": 16,
+   "pts": 8.9,
    "fga": 7.4,
    "fta": 2.5,
-   "tov": 0.7,
+   "tov": 0.8,
    "reb": 0.8,
    "ast": 1.7,
    "stl": 0.8,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 15,
+    "pts": 8,
+    "fga": 8,
+    "fta": 2,
+    "tov": 1,
+    "reb": 0,
+    "ast": 1,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -17762,20 +17711,6 @@
     "ast": 0,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "IND",
-    "home": false,
-    "min": 15,
-    "pts": 13,
-    "fga": 7,
-    "fta": 5,
-    "tov": 0,
-    "reb": 1,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -17784,16 +17719,16 @@
   "name": "Egor Demin",
   "team": "BKN",
   "season": {
-   "games": 13,
-   "min": 20.3,
-   "pts": 11,
-   "fga": 9.2,
-   "fta": 2.2,
-   "tov": 2,
+   "games": 12,
+   "min": 20.5,
+   "pts": 11.7,
+   "fga": 9.4,
+   "fta": 2.3,
+   "tov": 1.8,
    "reb": 1.8,
-   "ast": 2.8,
-   "stl": 0.7,
-   "blk": 0.5
+   "ast": 2.6,
+   "stl": 0.8,
+   "blk": 0.3
   },
   "last10": [
    {
@@ -17943,16 +17878,16 @@
   "name": "Elijah Harkless",
   "team": "DET",
   "season": {
-   "games": 4,
-   "min": 10.5,
-   "pts": 2.5,
-   "fga": 2.5,
-   "fta": 1.8,
-   "tov": 1.5,
-   "reb": 0.5,
-   "ast": 1.5,
-   "stl": 0.8,
-   "blk": 0.5
+   "games": 3,
+   "min": 9.3,
+   "pts": 1.3,
+   "fga": 2.3,
+   "fta": 1.3,
+   "tov": 0.7,
+   "reb": 0.3,
+   "ast": 1.3,
+   "stl": 1,
+   "blk": 0.7
   },
   "last10": [
    {
@@ -17996,20 +17931,6 @@
     "ast": 2,
     "stl": 2,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MEM",
-    "home": true,
-    "min": 14,
-    "pts": 6,
-    "fga": 3,
-    "fta": 3,
-    "tov": 4,
-    "reb": 1,
-    "ast": 2,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -18018,14 +17939,14 @@
   "name": "Emanuel Sharp",
   "team": "SAC",
   "season": {
-   "games": 12,
-   "min": 16.3,
-   "pts": 4,
-   "fga": 3.8,
+   "games": 11,
+   "min": 15.2,
+   "pts": 2.8,
+   "fga": 3.4,
    "fta": 0.5,
-   "tov": 0.6,
-   "reb": 1.5,
-   "ast": 0.7,
+   "tov": 0.5,
+   "reb": 1.3,
+   "ast": 0.6,
    "stl": 1,
    "blk": 0.3
   },
@@ -18369,11 +18290,11 @@
   "name": "Felix Okpara",
   "team": "WSH",
   "season": {
-   "games": 2,
-   "min": 2.5,
+   "games": 3,
+   "min": 2.3,
    "pts": 2,
-   "fga": 1.5,
-   "fta": 0,
+   "fga": 1,
+   "fta": 0.7,
    "tov": 0,
    "reb": 0,
    "ast": 0,
@@ -18381,6 +18302,20 @@
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "SA",
+    "home": true,
+    "min": 2,
+    "pts": 2,
+    "fga": 0,
+    "fta": 2,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-26",
     "opp": "POR",
@@ -18416,16 +18351,16 @@
   "name": "Franz Wagner",
   "team": "ORL",
   "season": {
-   "games": 4,
-   "min": 32.5,
-   "pts": 25.5,
-   "fga": 18.3,
-   "fta": 6.8,
+   "games": 3,
+   "min": 31,
+   "pts": 25.3,
+   "fga": 17.3,
+   "fta": 5.7,
    "tov": 4,
-   "reb": 6.3,
-   "ast": 6.5,
-   "stl": 0.8,
-   "blk": 0.8
+   "reb": 4.3,
+   "ast": 6.7,
+   "stl": 1,
+   "blk": 0.7
   },
   "last10": [
    {
@@ -18469,20 +18404,6 @@
     "ast": 7,
     "stl": 1,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DAL",
-    "home": false,
-    "min": 37,
-    "pts": 26,
-    "fga": 21,
-    "fta": 10,
-    "tov": 4,
-    "reb": 12,
-    "ast": 6,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -18491,18 +18412,32 @@
   "name": "Fred VanVleet",
   "team": "HOU",
   "season": {
-   "games": 9,
-   "min": 28.6,
-   "pts": 8.9,
-   "fga": 8.7,
-   "fta": 1,
-   "tov": 1.2,
-   "reb": 2.2,
+   "games": 10,
+   "min": 29.1,
+   "pts": 8.2,
+   "fga": 8.5,
+   "fta": 0.9,
+   "tov": 1.1,
+   "reb": 2.1,
    "ast": 5.1,
-   "stl": 2.1,
+   "stl": 2,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DAL",
+    "home": true,
+    "min": 34,
+    "pts": 2,
+    "fga": 7,
+    "fta": 0,
+    "tov": 0,
+    "reb": 1,
+    "ast": 5,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "LAL",
@@ -18636,14 +18571,14 @@
   "name": "Gabe Vincent",
   "team": "SAC",
   "season": {
-   "games": 11,
-   "min": 12.7,
-   "pts": 3.5,
-   "fga": 4.6,
-   "fta": 0.5,
-   "tov": 1.4,
-   "reb": 0.8,
-   "ast": 1.8,
+   "games": 10,
+   "min": 12.6,
+   "pts": 3.3,
+   "fga": 4.5,
+   "fta": 0.6,
+   "tov": 1.3,
+   "reb": 0.9,
+   "ast": 1.9,
    "stl": 0.5,
    "blk": 0.1
   },
@@ -19389,16 +19324,16 @@
   "name": "Goga Bitadze",
   "team": "ORL",
   "season": {
-   "games": 8,
-   "min": 27.3,
-   "pts": 8.1,
-   "fga": 5.9,
-   "fta": 1.6,
+   "games": 7,
+   "min": 28.6,
+   "pts": 8.6,
+   "fga": 6.4,
+   "fta": 1.7,
    "tov": 1.3,
-   "reb": 8.8,
-   "ast": 1.1,
+   "reb": 9.9,
+   "ast": 1.3,
    "stl": 0.3,
-   "blk": 1.5
+   "blk": 1.4
   },
   "last10": [
    {
@@ -19498,20 +19433,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 3
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DAL",
-    "home": false,
-    "min": 18,
-    "pts": 5,
-    "fga": 2,
-    "fta": 1,
-    "tov": 1,
-    "reb": 1,
-    "ast": 0,
-    "stl": 0,
-    "blk": 2
    }
   ]
  },
@@ -19521,17 +19442,31 @@
   "team": "LAC",
   "season": {
    "games": 10,
-   "min": 16.7,
-   "pts": 6,
-   "fga": 5.2,
-   "fta": 1.6,
-   "tov": 0.9,
+   "min": 17.9,
+   "pts": 6.5,
+   "fga": 5.5,
+   "fta": 1.8,
+   "tov": 0.8,
    "reb": 3.6,
-   "ast": 1.4,
-   "stl": 0.7,
-   "blk": 0.1
+   "ast": 1.6,
+   "stl": 0.8,
+   "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 23,
+    "pts": 7,
+    "fga": 6,
+    "fta": 2,
+    "tov": 0,
+    "reb": 2,
+    "ast": 3,
+    "stl": 2,
+    "blk": 1
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -19657,20 +19592,6 @@
     "ast": 0,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MIN",
-    "home": true,
-    "min": 11,
-    "pts": 2,
-    "fga": 3,
-    "fta": 0,
-    "tov": 1,
-    "reb": 2,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -19768,14 +19689,14 @@
   "name": "Grant Nelson",
   "team": "BKN",
   "season": {
-   "games": 13,
-   "min": 14.4,
-   "pts": 3.4,
-   "fga": 2.3,
-   "fta": 0.7,
-   "tov": 0.5,
+   "games": 12,
+   "min": 14.8,
+   "pts": 3.7,
+   "fga": 2.5,
+   "fta": 0.8,
+   "tov": 0.6,
    "reb": 2.8,
-   "ast": 2.7,
+   "ast": 2.8,
    "stl": 0.5,
    "blk": 0.5
   },
@@ -19927,15 +19848,15 @@
   "name": "Grant Williams",
   "team": "CHA",
   "season": {
-   "games": 13,
-   "min": 21.5,
-   "pts": 7.7,
-   "fga": 6.4,
-   "fta": 0.5,
-   "tov": 1,
-   "reb": 2.5,
+   "games": 12,
+   "min": 21.3,
+   "pts": 7.3,
+   "fga": 5.9,
+   "fta": 0.4,
+   "tov": 1.1,
+   "reb": 2.3,
    "ast": 0.8,
-   "stl": 0.5,
+   "stl": 0.4,
    "blk": 0.7
   },
   "last10": [
@@ -20086,15 +20007,15 @@
   "name": "Grayson Allen",
   "team": "CHA",
   "season": {
-   "games": 13,
-   "min": 29.8,
-   "pts": 14,
-   "fga": 10.5,
-   "fta": 2.5,
-   "tov": 1.2,
-   "reb": 3.5,
+   "games": 12,
+   "min": 30.1,
+   "pts": 14.3,
+   "fga": 10.4,
+   "fta": 2.7,
+   "tov": 1.3,
+   "reb": 3,
    "ast": 2.7,
-   "stl": 1.4,
+   "stl": 1.5,
    "blk": 0.1
   },
   "last10": [
@@ -20494,17 +20415,31 @@
   "team": "SA",
   "season": {
    "games": 10,
-   "min": 13.1,
-   "pts": 2.1,
-   "fga": 2.8,
-   "fta": 1,
-   "tov": 0.1,
-   "reb": 1.1,
+   "min": 13.8,
+   "pts": 2.4,
+   "fga": 3.1,
+   "fta": 1.1,
+   "tov": 0.3,
+   "reb": 1.2,
    "ast": 0.9,
-   "stl": 0.3,
+   "stl": 0.4,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 20,
+    "pts": 7,
+    "fga": 6,
+    "fta": 5,
+    "tov": 2,
+    "reb": 1,
+    "ast": 1,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-27",
     "opp": "ATL",
@@ -20630,18 +20565,37 @@
     "ast": 3,
     "stl": 0,
     "blk": 0
-   },
+   }
+  ]
+ },
+ {
+  "id": 456,
+  "name": "Harrison Ingram",
+  "team": "UTAH",
+  "season": {
+   "games": 1,
+   "min": 2,
+   "pts": 0,
+   "fga": 0,
+   "fta": 0,
+   "tov": 0,
+   "reb": 0,
+   "ast": 0,
+   "stl": 0,
+   "blk": 0
+  },
+  "last10": [
    {
-    "date": "2026-12-02",
-    "opp": "TOR",
+    "date": "2027-01-01",
+    "opp": "BOS",
     "home": true,
-    "min": 13,
-    "pts": 4,
-    "fga": 3,
-    "fta": 4,
+    "min": 2,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
     "tov": 0,
     "reb": 0,
-    "ast": 1,
+    "ast": 0,
     "stl": 0,
     "blk": 0
    }
@@ -20812,17 +20766,31 @@
   "team": "BOS",
   "season": {
    "games": 12,
-   "min": 12.8,
-   "pts": 4,
-   "fga": 3.4,
-   "fta": 1.1,
+   "min": 12.9,
+   "pts": 4.3,
+   "fga": 3.8,
+   "fta": 1.2,
    "tov": 0.5,
-   "reb": 2.4,
-   "ast": 0.5,
+   "reb": 2.6,
+   "ast": 0.3,
    "stl": 0.3,
-   "blk": 0.4
+   "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 12,
+    "pts": 7,
+    "fga": 5,
+    "fta": 1,
+    "tov": 1,
+    "reb": 3,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -20948,20 +20916,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-08",
-    "opp": "ATL",
-    "home": false,
-    "min": 12,
-    "pts": 11,
-    "fga": 3,
-    "fta": 4,
-    "tov": 0,
-    "reb": 1,
-    "ast": 0,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -20970,18 +20924,32 @@
   "name": "Immanuel Quickley",
   "team": "TOR",
   "season": {
-   "games": 11,
-   "min": 31.6,
+   "games": 12,
+   "min": 31.4,
    "pts": 18.4,
-   "fga": 14.6,
+   "fga": 14.5,
    "fta": 5.8,
-   "tov": 2.2,
-   "reb": 4,
-   "ast": 7.2,
-   "stl": 1,
+   "tov": 2.1,
+   "reb": 3.9,
+   "ast": 7.3,
+   "stl": 1.2,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 29,
+    "pts": 19,
+    "fga": 13,
+    "fta": 6,
+    "tov": 1,
+    "reb": 3,
+    "ast": 8,
+    "stl": 3,
+    "blk": 0
+   },
    {
     "date": "2026-12-28",
     "opp": "NO",
@@ -21107,20 +21075,6 @@
     "ast": 11,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "MIL",
-    "home": false,
-    "min": 35,
-    "pts": 16,
-    "fga": 12,
-    "fta": 3,
-    "tov": 2,
-    "reb": 7,
-    "ast": 11,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -21129,18 +21083,32 @@
   "name": "Isaac Jones",
   "team": "DET",
   "season": {
-   "games": 2,
-   "min": 7,
-   "pts": 4,
-   "fga": 1,
-   "fta": 2,
-   "tov": 0.5,
-   "reb": 1.5,
+   "games": 3,
+   "min": 5,
+   "pts": 2.7,
+   "fga": 0.7,
+   "fta": 1.3,
+   "tov": 0.3,
+   "reb": 1,
    "ast": 0,
    "stl": 0,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 1,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-27",
     "opp": "POR",
@@ -21335,18 +21303,32 @@
   "name": "Isaiah Collier",
   "team": "UTAH",
   "season": {
-   "games": 7,
-   "min": 13.3,
-   "pts": 5.4,
-   "fga": 2.7,
+   "games": 8,
+   "min": 13.9,
+   "pts": 5.5,
+   "fga": 3,
    "fta": 2,
    "tov": 1,
-   "reb": 1.7,
-   "ast": 3.3,
-   "stl": 0.1,
+   "reb": 1.6,
+   "ast": 3.6,
+   "stl": 0.4,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 18,
+    "pts": 6,
+    "fga": 5,
+    "fta": 2,
+    "tov": 1,
+    "reb": 1,
+    "ast": 6,
+    "stl": 2,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NY",
@@ -21672,16 +21654,16 @@
   "name": "Isaiah Hartenstein",
   "team": "OKC",
   "season": {
-   "games": 10,
-   "min": 30.1,
-   "pts": 9.7,
-   "fga": 6.8,
+   "games": 9,
+   "min": 30.6,
+   "pts": 10.6,
+   "fga": 7.2,
    "fta": 0.4,
-   "tov": 1.7,
-   "reb": 10.2,
+   "tov": 1.8,
+   "reb": 10.1,
    "ast": 3.1,
-   "stl": 0.8,
-   "blk": 0.9
+   "stl": 0.9,
+   "blk": 1
   },
   "last10": [
    {
@@ -21809,20 +21791,6 @@
     "ast": 0,
     "stl": 1,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "BKN",
-    "home": true,
-    "min": 26,
-    "pts": 2,
-    "fga": 3,
-    "fta": 0,
-    "tov": 1,
-    "reb": 11,
-    "ast": 3,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -21832,17 +21800,31 @@
   "team": "LAC",
   "season": {
    "games": 8,
-   "min": 13.8,
-   "pts": 5.5,
-   "fga": 4,
-   "fta": 1.3,
-   "tov": 0.5,
-   "reb": 3.9,
-   "ast": 1.1,
+   "min": 14.5,
+   "pts": 5,
+   "fga": 3.9,
+   "fta": 1.4,
+   "tov": 0.6,
+   "reb": 3.8,
+   "ast": 1,
    "stl": 1.1,
-   "blk": 0.6
+   "blk": 0.5
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 20,
+    "pts": 7,
+    "fga": 6,
+    "fta": 2,
+    "tov": 1,
+    "reb": 4,
+    "ast": 1,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -21940,20 +21922,6 @@
     "ast": 1,
     "stl": 2,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MIN",
-    "home": true,
-    "min": 14,
-    "pts": 11,
-    "fga": 7,
-    "fta": 1,
-    "tov": 0,
-    "reb": 5,
-    "ast": 2,
-    "stl": 0,
-    "blk": 2
    }
   ]
  },
@@ -21963,17 +21931,31 @@
   "team": "DET",
   "season": {
    "games": 12,
-   "min": 31.1,
-   "pts": 14.9,
-   "fga": 11.3,
-   "fta": 3,
-   "tov": 1.8,
-   "reb": 2.3,
-   "ast": 3.7,
-   "stl": 1.8,
+   "min": 30.4,
+   "pts": 14.8,
+   "fga": 11.2,
+   "fta": 3.2,
+   "tov": 1.6,
+   "reb": 2.8,
+   "ast": 4.1,
+   "stl": 1.5,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 28,
+    "pts": 14,
+    "fga": 9,
+    "fta": 5,
+    "tov": 1,
+    "reb": 6,
+    "ast": 6,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -22099,20 +22081,6 @@
     "ast": 4,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "PHI",
-    "home": false,
-    "min": 31,
-    "pts": 12,
-    "fga": 11,
-    "fta": 2,
-    "tov": 1,
-    "reb": 5,
-    "ast": 8,
-    "stl": 2,
-    "blk": 0
    }
   ]
  },
@@ -22121,12 +22089,12 @@
   "name": "Isaiah Stewart",
   "team": "MEM",
   "season": {
-   "games": 13,
-   "min": 18.9,
-   "pts": 10.2,
-   "fga": 7.7,
-   "fta": 2.7,
-   "tov": 1,
+   "games": 12,
+   "min": 19,
+   "pts": 10.6,
+   "fga": 7.9,
+   "fta": 2.4,
+   "tov": 0.9,
    "reb": 5.3,
    "ast": 0.3,
    "stl": 0.4,
@@ -22280,15 +22248,15 @@
   "name": "Ivica Zubac",
   "team": "IND",
   "season": {
-   "games": 13,
-   "min": 27.3,
-   "pts": 13.9,
-   "fga": 9.4,
-   "fta": 3,
+   "games": 12,
+   "min": 28,
+   "pts": 14.1,
+   "fga": 9.8,
+   "fta": 2.9,
    "tov": 1.5,
-   "reb": 10.7,
+   "reb": 11.3,
    "ast": 1.8,
-   "stl": 0.4,
+   "stl": 0.3,
    "blk": 0.2
   },
   "last10": [
@@ -22599,17 +22567,31 @@
   "team": "TOR",
   "season": {
    "games": 13,
-   "min": 30.3,
-   "pts": 9.2,
-   "fga": 8.2,
+   "min": 31.2,
+   "pts": 9.9,
+   "fga": 8.3,
    "fta": 2.8,
    "tov": 0.9,
-   "reb": 3.2,
+   "reb": 3.4,
    "ast": 1.7,
-   "stl": 1.1,
+   "stl": 1,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 32,
+    "pts": 18,
+    "fga": 9,
+    "fta": 2,
+    "tov": 1,
+    "reb": 4,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "WSH",
@@ -22735,20 +22717,6 @@
     "ast": 2,
     "stl": 2,
     "blk": 0
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "OKC",
-    "home": false,
-    "min": 36,
-    "pts": 21,
-    "fga": 9,
-    "fta": 7,
-    "tov": 1,
-    "reb": 6,
-    "ast": 1,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -22757,18 +22725,32 @@
   "name": "Ja'Kobi Gillespie",
   "team": "SA",
   "season": {
-   "games": 11,
-   "min": 12.8,
-   "pts": 3.8,
-   "fga": 2.9,
-   "fta": 0.4,
+   "games": 12,
+   "min": 14.3,
+   "pts": 4.3,
+   "fga": 3.1,
+   "fta": 0.3,
    "tov": 0.3,
-   "reb": 0.8,
+   "reb": 1.1,
    "ast": 1.5,
-   "stl": 0.7,
+   "stl": 0.8,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 31,
+    "pts": 10,
+    "fga": 5,
+    "fta": 0,
+    "tov": 0,
+    "reb": 4,
+    "ast": 2,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CHA",
@@ -22894,20 +22876,6 @@
     "ast": 0,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-15",
-    "opp": "CLE",
-    "home": false,
-    "min": 11,
-    "pts": 0,
-    "fga": 2,
-    "fta": 0,
-    "tov": 0,
-    "reb": 1,
-    "ast": 2,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -22916,18 +22884,32 @@
   "name": "Jabari Smith Jr.",
   "team": "HOU",
   "season": {
-   "games": 10,
-   "min": 30.3,
-   "pts": 15,
-   "fga": 11.6,
+   "games": 11,
+   "min": 30.9,
+   "pts": 15.3,
+   "fga": 11.5,
    "fta": 3.2,
    "tov": 0.8,
-   "reb": 5.8,
-   "ast": 1.7,
-   "stl": 0.4,
-   "blk": 0.9
+   "reb": 5.6,
+   "ast": 1.9,
+   "stl": 0.5,
+   "blk": 0.8
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DAL",
+    "home": true,
+    "min": 37,
+    "pts": 18,
+    "fga": 11,
+    "fta": 3,
+    "tov": 1,
+    "reb": 4,
+    "ast": 4,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "GS",
@@ -23053,20 +23035,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-06",
-    "opp": "PHX",
-    "home": true,
-    "min": 36,
-    "pts": 20,
-    "fga": 15,
-    "fta": 6,
-    "tov": 3,
-    "reb": 6,
-    "ast": 3,
-    "stl": 2,
-    "blk": 0
    }
   ]
  },
@@ -23075,15 +23043,15 @@
   "name": "Jabari Walker",
   "team": "PHI",
   "season": {
-   "games": 10,
-   "min": 11.6,
-   "pts": 3.2,
-   "fga": 2.8,
-   "fta": 0.7,
-   "tov": 0.5,
-   "reb": 2.8,
-   "ast": 0.3,
-   "stl": 0.2,
+   "games": 9,
+   "min": 10.2,
+   "pts": 2.9,
+   "fga": 1.9,
+   "fta": 0.8,
+   "tov": 0.3,
+   "reb": 2.3,
+   "ast": 0.2,
+   "stl": 0.1,
    "blk": 0
   },
   "last10": [
@@ -23212,20 +23180,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DEN",
-    "home": true,
-    "min": 24,
-    "pts": 6,
-    "fga": 11,
-    "fta": 0,
-    "tov": 2,
-    "reb": 7,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -23268,17 +23222,31 @@
   "team": "TOR",
   "season": {
    "games": 4,
-   "min": 8,
-   "pts": 1.8,
-   "fga": 1.3,
-   "fta": 1,
-   "tov": 0.5,
-   "reb": 1,
-   "ast": 0.8,
-   "stl": 0.3,
+   "min": 5.8,
+   "pts": 1.5,
+   "fga": 1,
+   "fta": 0,
+   "tov": 0.3,
+   "reb": 0.8,
+   "ast": 0.5,
+   "stl": 0.5,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 4,
+    "pts": 2,
+    "fga": 1,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "WSH",
@@ -23318,20 +23286,6 @@
     "tov": 1,
     "reb": 0,
     "ast": 0,
-    "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SA",
-    "home": false,
-    "min": 13,
-    "pts": 3,
-    "fga": 2,
-    "fta": 4,
-    "tov": 1,
-    "reb": 1,
-    "ast": 1,
     "stl": 0,
     "blk": 0
    }
@@ -23403,14 +23357,14 @@
   "name": "Jaden McDaniels",
   "team": "MIN",
   "season": {
-   "games": 12,
-   "min": 35.9,
-   "pts": 16.3,
-   "fga": 14.2,
-   "fta": 1.7,
-   "tov": 2.7,
-   "reb": 6.3,
-   "ast": 4.3,
+   "games": 11,
+   "min": 35.8,
+   "pts": 16.8,
+   "fga": 14.4,
+   "fta": 1.8,
+   "tov": 2.4,
+   "reb": 5.7,
+   "ast": 4,
    "stl": 1.3,
    "blk": 0.6
   },
@@ -23707,16 +23661,16 @@
   "name": "Jahmai Mashack",
   "team": "MEM",
   "season": {
-   "games": 9,
-   "min": 13,
-   "pts": 1.4,
-   "fga": 1.6,
-   "fta": 0.3,
-   "tov": 0.4,
-   "reb": 2.2,
-   "ast": 1.1,
-   "stl": 0.8,
-   "blk": 0.3
+   "games": 8,
+   "min": 12.6,
+   "pts": 1,
+   "fga": 1.3,
+   "fta": 0.4,
+   "tov": 0.3,
+   "reb": 2,
+   "ast": 0.9,
+   "stl": 0.5,
+   "blk": 0.4
   },
   "last10": [
    {
@@ -23830,20 +23784,6 @@
     "ast": 0,
     "stl": 1,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DET",
-    "home": false,
-    "min": 16,
-    "pts": 5,
-    "fga": 4,
-    "fta": 0,
-    "tov": 2,
-    "reb": 4,
-    "ast": 3,
-    "stl": 3,
-    "blk": 0
    }
   ]
  },
@@ -23852,14 +23792,14 @@
   "name": "Jaime Jaquez Jr.",
   "team": "MIL",
   "season": {
-   "games": 4,
-   "min": 27.3,
-   "pts": 16.3,
-   "fga": 11.3,
-   "fta": 4,
-   "tov": 1.5,
-   "reb": 4.5,
-   "ast": 3.5,
+   "games": 3,
+   "min": 29.3,
+   "pts": 20.3,
+   "fga": 12,
+   "fta": 5.3,
+   "tov": 2,
+   "reb": 5,
+   "ast": 3.7,
    "stl": 0.3,
    "blk": 0.3
   },
@@ -23905,20 +23845,6 @@
     "ast": 3,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "NY",
-    "home": true,
-    "min": 21,
-    "pts": 4,
-    "fga": 9,
-    "fta": 0,
-    "tov": 0,
-    "reb": 3,
-    "ast": 3,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -23927,15 +23853,15 @@
   "name": "Jake LaRavia",
   "team": "LAL",
   "season": {
-   "games": 13,
-   "min": 26.2,
-   "pts": 9,
-   "fga": 7,
-   "fta": 1.5,
-   "tov": 0.9,
+   "games": 12,
+   "min": 26.8,
+   "pts": 9.6,
+   "fga": 7.3,
+   "fta": 1.6,
+   "tov": 1,
    "reb": 3.9,
    "ast": 1.8,
-   "stl": 1.2,
+   "stl": 1.3,
    "blk": 0.5
   },
   "last10": [
@@ -24086,15 +24012,15 @@
   "name": "Jakob Poeltl",
   "team": "TOR",
   "season": {
-   "games": 10,
-   "min": 27.8,
-   "pts": 14.4,
-   "fga": 10.4,
+   "games": 9,
+   "min": 27.6,
+   "pts": 14.2,
+   "fga": 10.3,
    "fta": 2.3,
-   "tov": 1.5,
-   "reb": 7.9,
-   "ast": 1.5,
-   "stl": 0.8,
+   "tov": 1.3,
+   "reb": 7.7,
+   "ast": 1.1,
+   "stl": 0.9,
    "blk": 1
   },
   "last10": [
@@ -24223,20 +24149,6 @@
     "ast": 2,
     "stl": 1,
     "blk": 3
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SA",
-    "home": false,
-    "min": 30,
-    "pts": 16,
-    "fga": 11,
-    "fta": 2,
-    "tov": 3,
-    "reb": 10,
-    "ast": 5,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -24245,14 +24157,14 @@
   "name": "Jalen Brunson",
   "team": "NY",
   "season": {
-   "games": 12,
+   "games": 11,
    "min": 37.5,
-   "pts": 25.1,
-   "fga": 21.3,
-   "fta": 7.6,
-   "tov": 2.6,
-   "reb": 2.8,
-   "ast": 6.4,
+   "pts": 26.2,
+   "fga": 21.6,
+   "fta": 8.3,
+   "tov": 2.7,
+   "reb": 2.7,
+   "ast": 6.2,
    "stl": 0.7,
    "blk": 0.3
   },
@@ -24404,18 +24316,32 @@
   "name": "Jalen Duren",
   "team": "DET",
   "season": {
-   "games": 2,
-   "min": 16.5,
-   "pts": 11.5,
-   "fga": 7.5,
-   "fta": 6.5,
-   "tov": 1.5,
-   "reb": 8.5,
-   "ast": 2,
-   "stl": 0.5,
-   "blk": 0.5
+   "games": 3,
+   "min": 16.7,
+   "pts": 12,
+   "fga": 8.7,
+   "fta": 5,
+   "tov": 1.3,
+   "reb": 8,
+   "ast": 2.3,
+   "stl": 0.3,
+   "blk": 1.7
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 17,
+    "pts": 13,
+    "fga": 11,
+    "fta": 2,
+    "tov": 1,
+    "reb": 7,
+    "ast": 3,
+    "stl": 0,
+    "blk": 4
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -24610,13 +24536,13 @@
   "name": "Jalen Johnson",
   "team": "ATL",
   "season": {
-   "games": 4,
-   "min": 28.5,
-   "pts": 16.5,
-   "fga": 12.5,
+   "games": 3,
+   "min": 26.7,
+   "pts": 13.3,
+   "fga": 10.3,
    "fta": 4.3,
-   "tov": 3.5,
-   "reb": 6.3,
+   "tov": 3,
+   "reb": 5.7,
    "ast": 4,
    "stl": 0,
    "blk": 0
@@ -24663,20 +24589,6 @@
     "ast": 6,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "IND",
-    "home": true,
-    "min": 34,
-    "pts": 26,
-    "fga": 19,
-    "fta": 4,
-    "tov": 5,
-    "reb": 8,
-    "ast": 4,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -24685,18 +24597,32 @@
   "name": "Jalen Pickett",
   "team": "LAC",
   "season": {
-   "games": 7,
-   "min": 17.9,
-   "pts": 6.7,
+   "games": 8,
+   "min": 17.1,
+   "pts": 7.3,
    "fga": 6.3,
-   "fta": 1,
-   "tov": 0.7,
-   "reb": 1.4,
-   "ast": 4.6,
+   "fta": 0.9,
+   "tov": 0.6,
+   "reb": 1.3,
+   "ast": 4,
    "stl": 0.4,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 12,
+    "pts": 11,
+    "fga": 6,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -24802,16 +24728,16 @@
   "name": "Jalen Slawson",
   "team": "IND",
   "season": {
-   "games": 13,
-   "min": 13.5,
+   "games": 12,
+   "min": 13.6,
    "pts": 4.8,
    "fga": 2.7,
-   "fta": 0.9,
+   "fta": 1,
    "tov": 0.8,
-   "reb": 3.2,
+   "reb": 3.3,
    "ast": 1.6,
    "stl": 0.5,
-   "blk": 0.6
+   "blk": 0.7
   },
   "last10": [
    {
@@ -25079,17 +25005,31 @@
   "team": "ORL",
   "season": {
    "games": 14,
-   "min": 28.9,
-   "pts": 15.5,
-   "fga": 12.5,
-   "fta": 4.1,
+   "min": 29,
+   "pts": 16.1,
+   "fga": 12.7,
+   "fta": 4.3,
    "tov": 3.1,
-   "reb": 5.2,
-   "ast": 5.6,
+   "reb": 5.3,
+   "ast": 5.7,
    "stl": 1.6,
    "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 24,
+    "pts": 12,
+    "fga": 9,
+    "fta": 4,
+    "tov": 2,
+    "reb": 4,
+    "ast": 6,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -25215,20 +25155,6 @@
     "ast": 7,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-14",
-    "opp": "PHI",
-    "home": true,
-    "min": 31,
-    "pts": 26,
-    "fga": 17,
-    "fta": 5,
-    "tov": 4,
-    "reb": 10,
-    "ast": 7,
-    "stl": 3,
-    "blk": 1
    }
   ]
  },
@@ -25326,18 +25252,32 @@
   "name": "Jamal Cain",
   "team": "ORL",
   "season": {
-   "games": 10,
-   "min": 9.7,
+   "games": 11,
+   "min": 10,
    "pts": 4.3,
-   "fga": 3,
-   "fta": 1.1,
-   "tov": 0.3,
-   "reb": 2.3,
-   "ast": 0.4,
+   "fga": 2.9,
+   "fta": 1,
+   "tov": 0.4,
+   "reb": 2.2,
+   "ast": 0.5,
    "stl": 0.1,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 13,
+    "pts": 4,
+    "fga": 2,
+    "fta": 0,
+    "tov": 1,
+    "reb": 1,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -25463,20 +25403,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-06",
-    "opp": "CLE",
-    "home": false,
-    "min": 1,
-    "pts": 0,
-    "fga": 0,
-    "fta": 0,
-    "tov": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -25485,14 +25411,14 @@
   "name": "Jamal Murray",
   "team": "DEN",
   "season": {
-   "games": 13,
-   "min": 34.7,
-   "pts": 27.2,
-   "fga": 19.3,
-   "fta": 5.3,
+   "games": 12,
+   "min": 34.6,
+   "pts": 26.3,
+   "fga": 19,
+   "fta": 5.4,
    "tov": 2.5,
-   "reb": 4,
-   "ast": 6.2,
+   "reb": 4.1,
+   "ast": 6.5,
    "stl": 1.5,
    "blk": 0.9
   },
@@ -25645,17 +25571,31 @@
   "team": "TOR",
   "season": {
    "games": 13,
-   "min": 25.5,
-   "pts": 8.2,
-   "fga": 7.5,
-   "fta": 2.8,
+   "min": 24.2,
+   "pts": 6.6,
+   "fga": 6.4,
+   "fta": 2.3,
    "tov": 1.8,
    "reb": 2.2,
-   "ast": 5.5,
+   "ast": 5.4,
    "stl": 0.9,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 19,
+    "pts": 2,
+    "fga": 4,
+    "fta": 2,
+    "tov": 1,
+    "reb": 2,
+    "ast": 7,
+    "stl": 2,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "WSH",
@@ -25781,20 +25721,6 @@
     "ast": 0,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "OKC",
-    "home": false,
-    "min": 20,
-    "pts": 9,
-    "fga": 7,
-    "fta": 4,
-    "tov": 2,
-    "reb": 1,
-    "ast": 3,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -25803,15 +25729,15 @@
   "name": "Jamaree Bouyea",
   "team": "PHX",
   "season": {
-   "games": 12,
-   "min": 12.5,
-   "pts": 5.1,
-   "fga": 3.8,
+   "games": 11,
+   "min": 13.4,
+   "pts": 5.5,
+   "fga": 4.2,
    "fta": 0.7,
-   "tov": 0.6,
-   "reb": 1.4,
-   "ast": 1.7,
-   "stl": 0.4,
+   "tov": 0.5,
+   "reb": 1.5,
+   "ast": 1.8,
+   "stl": 0.5,
    "blk": 0.3
   },
   "last10": [
@@ -26121,13 +26047,13 @@
   "name": "James Wiseman",
   "team": "NY",
   "season": {
-   "games": 12,
-   "min": 12.5,
-   "pts": 4.1,
+   "games": 11,
+   "min": 11.9,
+   "pts": 3.9,
    "fga": 2.5,
-   "fta": 1.3,
+   "fta": 1.5,
    "tov": 0.8,
-   "reb": 3.9,
+   "reb": 4,
    "ast": 0.3,
    "stl": 0.2,
    "blk": 0.3
@@ -26281,17 +26207,31 @@
   "team": "TOR",
   "season": {
    "games": 9,
-   "min": 23,
-   "pts": 11.4,
+   "min": 22.2,
+   "pts": 11.3,
    "fga": 8.4,
    "fta": 1,
    "tov": 0.6,
-   "reb": 5.3,
-   "ast": 0.8,
-   "stl": 0.6,
+   "reb": 5.2,
+   "ast": 0.9,
+   "stl": 0.4,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 24,
+    "pts": 9,
+    "fga": 10,
+    "fta": 0,
+    "tov": 2,
+    "reb": 6,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "WSH",
@@ -26402,20 +26342,6 @@
     "reb": 5,
     "ast": 2,
     "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SA",
-    "home": false,
-    "min": 31,
-    "pts": 10,
-    "fga": 10,
-    "fta": 0,
-    "tov": 2,
-    "reb": 7,
-    "ast": 0,
-    "stl": 1,
     "blk": 0
    }
   ]
@@ -26528,16 +26454,16 @@
   "name": "Jared McCain",
   "team": "OKC",
   "season": {
-   "games": 13,
-   "min": 31.6,
-   "pts": 20.8,
-   "fga": 13.5,
-   "fta": 3.5,
+   "games": 12,
+   "min": 32,
+   "pts": 21.6,
+   "fga": 13.9,
+   "fta": 3.6,
    "tov": 1.2,
-   "reb": 2.8,
-   "ast": 2.4,
+   "reb": 3,
+   "ast": 2.5,
    "stl": 0.7,
-   "blk": 0.1
+   "blk": 0
   },
   "last10": [
    {
@@ -26687,18 +26613,32 @@
   "name": "Jaren Jackson Jr.",
   "team": "UTAH",
   "season": {
-   "games": 8,
-   "min": 19.1,
-   "pts": 11.3,
-   "fga": 10.3,
-   "fta": 3,
-   "tov": 1.3,
-   "reb": 4.3,
+   "games": 9,
+   "min": 19.2,
+   "pts": 11.1,
+   "fga": 9.9,
+   "fta": 3.4,
+   "tov": 1.2,
+   "reb": 3.9,
    "ast": 1.8,
    "stl": 1.1,
-   "blk": 0.5
+   "blk": 0.6
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 20,
+    "pts": 10,
+    "fga": 7,
+    "fta": 7,
+    "tov": 1,
+    "reb": 1,
+    "ast": 2,
+    "stl": 1,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "NY",
@@ -26818,15 +26758,15 @@
   "name": "Jarred Vanderbilt",
   "team": "LAL",
   "season": {
-   "games": 8,
+   "games": 7,
    "min": 9.1,
-   "pts": 0.8,
-   "fga": 0.9,
+   "pts": 0.9,
+   "fga": 1,
    "fta": 0,
    "tov": 0.1,
    "reb": 3.4,
-   "ast": 0.6,
-   "stl": 1.1,
+   "ast": 0.7,
+   "stl": 1.3,
    "blk": 0
   },
   "last10": [
@@ -26926,20 +26866,6 @@
     "reb": 0,
     "ast": 1,
     "stl": 1,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "NO",
-    "home": false,
-    "min": 9,
-    "pts": 0,
-    "fga": 0,
-    "fta": 0,
-    "tov": 0,
-    "reb": 3,
-    "ast": 0,
-    "stl": 0,
     "blk": 0
    }
   ]
@@ -27108,18 +27034,32 @@
   "name": "Jase Richardson",
   "team": "ORL",
   "season": {
-   "games": 7,
-   "min": 5.6,
-   "pts": 3.6,
-   "fga": 2.4,
+   "games": 8,
+   "min": 5.1,
+   "pts": 3.1,
+   "fga": 2.1,
    "fta": 0.3,
    "tov": 0.4,
-   "reb": 0.6,
-   "ast": 1.3,
-   "stl": 0.9,
+   "reb": 0.5,
+   "ast": 1.1,
+   "stl": 0.8,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 2,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -27225,15 +27165,15 @@
   "name": "Javon Small",
   "team": "MEM",
   "season": {
-   "games": 13,
-   "min": 14.9,
-   "pts": 7.3,
-   "fga": 5.6,
-   "fta": 1.4,
-   "tov": 1.4,
-   "reb": 2.4,
-   "ast": 3.7,
-   "stl": 0.5,
+   "games": 12,
+   "min": 14.8,
+   "pts": 7.6,
+   "fga": 5.8,
+   "fta": 1.3,
+   "tov": 1.2,
+   "reb": 2.3,
+   "ast": 3.9,
+   "stl": 0.4,
    "blk": 0.1
   },
   "last10": [
@@ -27385,17 +27325,31 @@
   "team": "DET",
   "season": {
    "games": 8,
-   "min": 8.4,
-   "pts": 2.5,
+   "min": 8.3,
+   "pts": 2.9,
    "fga": 3,
    "fta": 0.5,
    "tov": 0,
-   "reb": 0.6,
+   "reb": 0.5,
    "ast": 0.3,
    "stl": 0.1,
    "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 7,
+    "pts": 3,
+    "fga": 1,
+    "fta": 0,
+    "tov": 0,
+    "reb": 2,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -27490,20 +27444,6 @@
     "fta": 0,
     "tov": 0,
     "reb": 1,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MEM",
-    "home": true,
-    "min": 8,
-    "pts": 0,
-    "fga": 1,
-    "fta": 0,
-    "tov": 0,
-    "reb": 3,
     "ast": 0,
     "stl": 0,
     "blk": 0
@@ -27674,14 +27614,14 @@
   "name": "Jay Huff",
   "team": "IND",
   "season": {
-   "games": 11,
-   "min": 10.2,
-   "pts": 5.1,
-   "fga": 3.5,
+   "games": 10,
+   "min": 9.2,
+   "pts": 4.4,
+   "fga": 3.1,
    "fta": 0.5,
-   "tov": 0.5,
-   "reb": 2.1,
-   "ast": 0.5,
+   "tov": 0.4,
+   "reb": 1.9,
+   "ast": 0.6,
    "stl": 0.1,
    "blk": 0.4
   },
@@ -27833,18 +27773,32 @@
   "name": "Jaylen Brown",
   "team": "PHI",
   "season": {
-   "games": 6,
-   "min": 30.3,
-   "pts": 18.5,
-   "fga": 15.3,
-   "fta": 6,
+   "games": 7,
+   "min": 31.6,
+   "pts": 20.1,
+   "fga": 16.3,
+   "fta": 5.3,
    "tov": 2,
-   "reb": 4.7,
-   "ast": 2.8,
-   "stl": 1.5,
-   "blk": 0.5
+   "reb": 4.6,
+   "ast": 2.9,
+   "stl": 1.4,
+   "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "MIL",
+    "home": false,
+    "min": 39,
+    "pts": 30,
+    "fga": 22,
+    "fta": 1,
+    "tov": 2,
+    "reb": 4,
+    "ast": 3,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "PHX",
@@ -28025,16 +27979,16 @@
   "name": "Jaylen Wells",
   "team": "MEM",
   "season": {
-   "games": 13,
+   "games": 12,
    "min": 23,
-   "pts": 8.1,
-   "fga": 7,
-   "fta": 1.5,
-   "tov": 0.6,
-   "reb": 3.8,
-   "ast": 1.4,
-   "stl": 0.5,
-   "blk": 0.2
+   "pts": 7.9,
+   "fga": 6.9,
+   "fta": 1.6,
+   "tov": 0.7,
+   "reb": 3.9,
+   "ast": 1.3,
+   "stl": 0.6,
+   "blk": 0
   },
   "last10": [
    {
@@ -28554,15 +28508,15 @@
   "name": "Jayson Tatum",
   "team": "BOS",
   "season": {
-   "games": 12,
-   "min": 36.4,
-   "pts": 27.9,
-   "fga": 21.2,
-   "fta": 8.1,
-   "tov": 3.9,
-   "reb": 7.8,
+   "games": 11,
+   "min": 36.3,
+   "pts": 28.9,
+   "fga": 21.5,
+   "fta": 8.2,
+   "tov": 4.1,
+   "reb": 7.5,
    "ast": 7.1,
-   "stl": 1.2,
+   "stl": 1.3,
    "blk": 0.7
   },
   "last10": [
@@ -28872,14 +28826,14 @@
   "name": "Jeremiah Fears",
   "team": "NO",
   "season": {
-   "games": 14,
-   "min": 31.5,
-   "pts": 14.3,
-   "fga": 12.9,
+   "games": 13,
+   "min": 31.3,
+   "pts": 13.8,
+   "fga": 12.2,
    "fta": 3.5,
    "tov": 1.9,
-   "reb": 4.3,
-   "ast": 4.6,
+   "reb": 4.1,
+   "ast": 4.2,
    "stl": 1.1,
    "blk": 0.6
   },
@@ -29031,18 +28985,32 @@
   "name": "Jericho Sims",
   "team": "MIL",
   "season": {
-   "games": 9,
-   "min": 12.4,
-   "pts": 2.2,
-   "fga": 1.4,
-   "fta": 0.7,
-   "tov": 1.1,
-   "reb": 3,
-   "ast": 1.2,
-   "stl": 0.4,
+   "games": 10,
+   "min": 12.7,
+   "pts": 2,
+   "fga": 1.3,
+   "fta": 0.6,
+   "tov": 1,
+   "reb": 3.1,
+   "ast": 1.3,
+   "stl": 0.5,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "PHI",
+    "home": true,
+    "min": 15,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 4,
+    "ast": 2,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "ATL",
@@ -29176,18 +29144,32 @@
   "name": "Jevon Carter",
   "team": "ORL",
   "season": {
-   "games": 12,
-   "min": 10.8,
-   "pts": 1.8,
-   "fga": 1.9,
-   "fta": 0.6,
+   "games": 13,
+   "min": 10.5,
+   "pts": 1.6,
+   "fga": 1.8,
+   "fta": 0.5,
    "tov": 0.4,
    "reb": 0.7,
-   "ast": 1.1,
-   "stl": 0.6,
+   "ast": 1,
+   "stl": 0.5,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 8,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 1,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -29313,20 +29295,6 @@
     "ast": 3,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-12",
-    "opp": "PHI",
-    "home": false,
-    "min": 6,
-    "pts": 3,
-    "fga": 1,
-    "fta": 3,
-    "tov": 0,
-    "reb": 0,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -29335,16 +29303,16 @@
   "name": "Joan Beringer",
   "team": "MIN",
   "season": {
-   "games": 3,
-   "min": 21.3,
-   "pts": 9.7,
-   "fga": 4.7,
-   "fta": 3,
-   "tov": 1.3,
-   "reb": 8,
-   "ast": 1.7,
-   "stl": 0.7,
-   "blk": 1
+   "games": 2,
+   "min": 12,
+   "pts": 4,
+   "fga": 2,
+   "fta": 1,
+   "tov": 2,
+   "reb": 6,
+   "ast": 0.5,
+   "stl": 0.5,
+   "blk": 0.5
   },
   "last10": [
    {
@@ -29374,20 +29342,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "LAC",
-    "home": false,
-    "min": 40,
-    "pts": 21,
-    "fga": 10,
-    "fta": 7,
-    "tov": 0,
-    "reb": 12,
-    "ast": 4,
-    "stl": 1,
-    "blk": 2
    }
   ]
  },
@@ -29555,18 +29509,32 @@
   "name": "Joel Embiid",
   "team": "PHI",
   "season": {
-   "games": 7,
-   "min": 30.9,
-   "pts": 20.3,
+   "games": 8,
+   "min": 31.3,
+   "pts": 21,
    "fga": 13.6,
-   "fta": 8.1,
-   "tov": 2.9,
+   "fta": 8.4,
+   "tov": 2.5,
    "reb": 8.4,
-   "ast": 3.7,
-   "stl": 1.3,
-   "blk": 0.9
+   "ast": 3.4,
+   "stl": 1.1,
+   "blk": 0.8
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "MIL",
+    "home": false,
+    "min": 34,
+    "pts": 26,
+    "fga": 14,
+    "fta": 10,
+    "tov": 0,
+    "reb": 8,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "SAC",
@@ -29672,16 +29640,16 @@
   "name": "John Collins",
   "team": "DET",
   "season": {
-   "games": 11,
-   "min": 24.5,
-   "pts": 12.6,
-   "fga": 9.5,
-   "fta": 2.4,
-   "tov": 1.8,
-   "reb": 4.9,
-   "ast": 1.5,
+   "games": 10,
+   "min": 24.6,
+   "pts": 13.1,
+   "fga": 9.7,
+   "fta": 2.2,
+   "tov": 2,
+   "reb": 5.1,
+   "ast": 1.6,
    "stl": 0.6,
-   "blk": 0.9
+   "blk": 1
   },
   "last10": [
    {
@@ -29892,18 +29860,32 @@
   "name": "John Ukomadu",
   "team": "WSH",
   "season": {
-   "games": 4,
-   "min": 15,
-   "pts": 5.5,
-   "fga": 4.3,
+   "games": 5,
+   "min": 16.2,
+   "pts": 6.6,
+   "fga": 5,
    "fta": 2,
    "tov": 0.8,
-   "reb": 4.5,
-   "ast": 1,
-   "stl": 1.5,
-   "blk": 0.8
+   "reb": 4.6,
+   "ast": 0.8,
+   "stl": 1.2,
+   "blk": 0.6
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "SA",
+    "home": true,
+    "min": 21,
+    "pts": 11,
+    "fga": 8,
+    "fta": 2,
+    "tov": 1,
+    "reb": 5,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "TOR",
@@ -30225,19 +30207,52 @@
   ]
  },
  {
+  "id": 480,
+  "name": "Jonas Aidoo",
+  "team": "UTAH",
+  "season": {
+   "games": 1,
+   "min": 2,
+   "pts": 2,
+   "fga": 1,
+   "fta": 0,
+   "tov": 0,
+   "reb": 0,
+   "ast": 0,
+   "stl": 0,
+   "blk": 0
+  },
+  "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 2,
+    "pts": 2,
+    "fga": 1,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ {
   "id": 57,
   "name": "Jonathan Kuminga",
   "team": "MIN",
   "season": {
-   "games": 10,
-   "min": 31.8,
+   "games": 9,
+   "min": 31.6,
    "pts": 15.7,
-   "fga": 12.2,
-   "fta": 4.5,
+   "fga": 11.8,
+   "fta": 4.8,
    "tov": 1.9,
-   "reb": 5.7,
-   "ast": 2.3,
-   "stl": 0.8,
+   "reb": 5.3,
+   "ast": 2.1,
+   "stl": 0.9,
    "blk": 0.3
   },
   "last10": [
@@ -30366,20 +30381,6 @@
     "ast": 3,
     "stl": 2,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "LAC",
-    "home": false,
-    "min": 34,
-    "pts": 16,
-    "fga": 16,
-    "fta": 2,
-    "tov": 2,
-    "reb": 9,
-    "ast": 4,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -30496,16 +30497,16 @@
   "name": "Jordan Goodwin",
   "team": "PHX",
   "season": {
-   "games": 14,
-   "min": 23.5,
-   "pts": 7.3,
-   "fga": 6.9,
+   "games": 13,
+   "min": 23.2,
+   "pts": 7.5,
+   "fga": 6.8,
    "fta": 0.6,
-   "tov": 0.6,
-   "reb": 4.6,
-   "ast": 2.6,
-   "stl": 1.3,
-   "blk": 0.4
+   "tov": 0.3,
+   "reb": 4.5,
+   "ast": 2.2,
+   "stl": 1.2,
+   "blk": 0.5
   },
   "last10": [
    {
@@ -30759,17 +30760,31 @@
   "team": "SA",
   "season": {
    "games": 11,
-   "min": 11.1,
+   "min": 11.7,
    "pts": 2.4,
-   "fga": 1.7,
-   "fta": 0.5,
-   "tov": 0.8,
-   "reb": 1.7,
-   "ast": 1.5,
+   "fga": 2,
+   "fta": 0.4,
+   "tov": 1,
+   "reb": 2.1,
+   "ast": 1.7,
    "stl": 0.7,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 19,
+    "pts": 4,
+    "fga": 4,
+    "fta": 0,
+    "tov": 2,
+    "reb": 4,
+    "ast": 4,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "MEM",
@@ -30895,20 +30910,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-08",
-    "opp": "MEM",
-    "home": false,
-    "min": 11,
-    "pts": 8,
-    "fga": 3,
-    "fta": 0,
-    "tov": 0,
-    "reb": 1,
-    "ast": 0,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -30917,13 +30918,13 @@
   "name": "Jordan Poole",
   "team": "BKN",
   "season": {
-   "games": 14,
-   "min": 15,
-   "pts": 7.7,
+   "games": 13,
+   "min": 14.7,
+   "pts": 7.8,
    "fga": 6.2,
-   "fta": 1.9,
+   "fta": 2,
    "tov": 1.4,
-   "reb": 1.1,
+   "reb": 1.2,
    "ast": 1.7,
    "stl": 0.4,
    "blk": 0.1
@@ -31077,17 +31078,31 @@
   "team": "BOS",
   "season": {
    "games": 13,
-   "min": 16.2,
-   "pts": 6.8,
-   "fga": 4.8,
+   "min": 16.1,
+   "pts": 7.6,
+   "fga": 5.2,
    "fta": 0.6,
    "tov": 0.3,
-   "reb": 3.6,
+   "reb": 3.5,
    "ast": 0.6,
    "stl": 0.4,
    "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 17,
+    "pts": 12,
+    "fga": 9,
+    "fta": 0,
+    "tov": 0,
+    "reb": 3,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -31213,20 +31228,6 @@
     "ast": 1,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-11",
-    "opp": "SA",
-    "home": true,
-    "min": 9,
-    "pts": 3,
-    "fga": 4,
-    "fta": 0,
-    "tov": 0,
-    "reb": 0,
-    "ast": 1,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -31235,14 +31236,14 @@
   "name": "Jose Alvarado",
   "team": "NY",
   "season": {
-   "games": 12,
-   "min": 14.1,
-   "pts": 4.3,
-   "fga": 3.9,
+   "games": 11,
+   "min": 14.5,
+   "pts": 4.6,
+   "fga": 4.2,
    "fta": 0.2,
    "tov": 0.6,
    "reb": 1.2,
-   "ast": 1.8,
+   "ast": 1.7,
    "stl": 0.5,
    "blk": 0.2
   },
@@ -31656,14 +31657,14 @@
   "name": "Josh Hart",
   "team": "NY",
   "season": {
-   "games": 13,
-   "min": 33.5,
-   "pts": 10.5,
+   "games": 12,
+   "min": 33.3,
+   "pts": 9.9,
    "fga": 7.6,
-   "fta": 1.8,
-   "tov": 1.4,
-   "reb": 6.4,
-   "ast": 4.8,
+   "fta": 1.5,
+   "tov": 1.3,
+   "reb": 6.5,
+   "ast": 5,
    "stl": 1.1,
    "blk": 0.2
   },
@@ -31890,18 +31891,32 @@
   "name": "Josh Okogie",
   "team": "UTAH",
   "season": {
-   "games": 12,
-   "min": 12.7,
-   "pts": 2.7,
-   "fga": 3.3,
-   "fta": 0.4,
+   "games": 13,
+   "min": 13.3,
+   "pts": 3.1,
+   "fga": 3.4,
+   "fta": 0.5,
    "tov": 0.9,
-   "reb": 2.3,
-   "ast": 1,
-   "stl": 1,
+   "reb": 2.5,
+   "ast": 1.2,
+   "stl": 1.1,
    "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 21,
+    "pts": 8,
+    "fga": 5,
+    "fta": 2,
+    "tov": 1,
+    "reb": 4,
+    "ast": 3,
+    "stl": 2,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NY",
@@ -32027,20 +32042,6 @@
     "ast": 3,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "LAL",
-    "home": false,
-    "min": 6,
-    "pts": 0,
-    "fga": 2,
-    "fta": 0,
-    "tov": 3,
-    "reb": 0,
-    "ast": 0,
-    "stl": 1,
-    "blk": 1
    }
   ]
  },
@@ -32269,16 +32270,16 @@
   "name": "Julian Champagnie",
   "team": "SA",
   "season": {
-   "games": 15,
-   "min": 30.5,
-   "pts": 8.5,
-   "fga": 7.9,
-   "fta": 1.1,
+   "games": 14,
+   "min": 30.6,
+   "pts": 9.1,
+   "fga": 8.1,
+   "fta": 1.2,
    "tov": 0.6,
-   "reb": 5.5,
+   "reb": 5.6,
    "ast": 1.8,
    "stl": 0.7,
-   "blk": 0.5
+   "blk": 0.4
   },
   "last10": [
    {
@@ -32461,15 +32462,15 @@
   "name": "Julian Strawther",
   "team": "DEN",
   "season": {
-   "games": 13,
-   "min": 19.5,
-   "pts": 11.9,
+   "games": 12,
+   "min": 19.7,
+   "pts": 12.6,
    "fga": 9.2,
    "fta": 1.8,
-   "tov": 1.5,
+   "tov": 1.6,
    "reb": 3.2,
-   "ast": 1.8,
-   "stl": 1,
+   "ast": 1.9,
+   "stl": 0.9,
    "blk": 0.1
   },
   "last10": [
@@ -32620,14 +32621,14 @@
   "name": "Julius Randle",
   "team": "BKN",
   "season": {
-   "games": 14,
-   "min": 34.3,
-   "pts": 23,
-   "fga": 17.3,
-   "fta": 6.1,
-   "tov": 3.1,
-   "reb": 7.6,
-   "ast": 3.9,
+   "games": 13,
+   "min": 34.1,
+   "pts": 23.4,
+   "fga": 17.5,
+   "fta": 6.2,
+   "tov": 3.3,
+   "reb": 7.8,
+   "ast": 3.6,
    "stl": 0.9,
    "blk": 0.1
   },
@@ -32780,17 +32781,31 @@
   "team": "PHI",
   "season": {
    "games": 7,
-   "min": 11.1,
-   "pts": 5.1,
-   "fga": 4.1,
-   "fta": 0.6,
-   "tov": 0.4,
-   "reb": 1.3,
-   "ast": 0.4,
-   "stl": 0.4,
+   "min": 8.1,
+   "pts": 3.4,
+   "fga": 2.4,
+   "fta": 0.3,
+   "tov": 0.6,
+   "reb": 1,
+   "ast": 0.6,
+   "stl": 0.1,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "MIL",
+    "home": false,
+    "min": 9,
+    "pts": 2,
+    "fga": 2,
+    "fta": 0,
+    "tov": 1,
+    "reb": 2,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "SAC",
@@ -32873,20 +32888,6 @@
     "reb": 1,
     "ast": 0,
     "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DEN",
-    "home": true,
-    "min": 30,
-    "pts": 14,
-    "fga": 14,
-    "fta": 2,
-    "tov": 0,
-    "reb": 4,
-    "ast": 0,
-    "stl": 2,
     "blk": 0
    }
   ]
@@ -33294,18 +33295,32 @@
   "name": "Kasparas Jakucionis",
   "team": "MIL",
   "season": {
-   "games": 6,
-   "min": 16.7,
+   "games": 7,
+   "min": 17,
    "pts": 9.3,
-   "fga": 6.8,
-   "fta": 3,
-   "tov": 1,
-   "reb": 3.2,
-   "ast": 1.8,
-   "stl": 1,
+   "fga": 6.7,
+   "fta": 3.4,
+   "tov": 1.1,
+   "reb": 3.1,
+   "ast": 1.9,
+   "stl": 0.9,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "PHI",
+    "home": true,
+    "min": 19,
+    "pts": 9,
+    "fga": 6,
+    "fta": 6,
+    "tov": 2,
+    "reb": 3,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "ATL",
@@ -33399,16 +33414,30 @@
   "season": {
    "games": 12,
    "min": 23.3,
-   "pts": 13.9,
-   "fga": 11.1,
-   "fta": 5,
-   "tov": 1.2,
-   "reb": 3.5,
-   "ast": 2.4,
+   "pts": 13.8,
+   "fga": 11.2,
+   "fta": 4.7,
+   "tov": 1.3,
+   "reb": 3.6,
+   "ast": 2.3,
    "stl": 0.7,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 30,
+    "pts": 27,
+    "fga": 18,
+    "fta": 5,
+    "tov": 4,
+    "reb": 4,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -33534,20 +33563,6 @@
     "ast": 3,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "HOU",
-    "home": true,
-    "min": 16,
-    "pts": 10,
-    "fga": 9,
-    "fta": 6,
-    "tov": 2,
-    "reb": 8,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -33556,15 +33571,15 @@
   "name": "Keegan Murray",
   "team": "SAC",
   "season": {
-   "games": 5,
-   "min": 29.2,
-   "pts": 8.8,
-   "fga": 9.6,
-   "fta": 0.2,
-   "tov": 0.6,
+   "games": 4,
+   "min": 29,
+   "pts": 9.5,
+   "fga": 9.5,
+   "fta": 0.3,
+   "tov": 0.8,
    "reb": 4.8,
-   "ast": 1.6,
-   "stl": 1,
+   "ast": 1.3,
+   "stl": 0.8,
    "blk": 1
   },
   "last10": [
@@ -33623,20 +33638,6 @@
     "ast": 2,
     "stl": 1,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "PHX",
-    "home": false,
-    "min": 30,
-    "pts": 6,
-    "fga": 10,
-    "fta": 0,
-    "tov": 0,
-    "reb": 5,
-    "ast": 3,
-    "stl": 2,
-    "blk": 1
    }
   ]
  },
@@ -33647,16 +33648,30 @@
   "season": {
    "games": 13,
    "min": 31.2,
-   "pts": 15.9,
-   "fga": 13.1,
-   "fta": 2.2,
-   "tov": 1.6,
-   "reb": 10.4,
-   "ast": 2.1,
-   "stl": 1,
-   "blk": 1
+   "pts": 15.8,
+   "fga": 13.5,
+   "fta": 2.1,
+   "tov": 1.5,
+   "reb": 10.2,
+   "ast": 2,
+   "stl": 0.8,
+   "blk": 0.9
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "PHI",
+    "home": true,
+    "min": 29,
+    "pts": 17,
+    "fga": 14,
+    "fta": 2,
+    "tov": 0,
+    "reb": 11,
+    "ast": 1,
+    "stl": 1,
+    "blk": 1
+   },
    {
     "date": "2026-12-31",
     "opp": "ATL",
@@ -33782,20 +33797,6 @@
     "ast": 3,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-12",
-    "opp": "MEM",
-    "home": false,
-    "min": 27,
-    "pts": 13,
-    "fga": 11,
-    "fta": 2,
-    "tov": 0,
-    "reb": 9,
-    "ast": 0,
-    "stl": 1,
-    "blk": 1
    }
   ]
  },
@@ -33804,16 +33805,16 @@
   "name": "Keldon Johnson",
   "team": "SA",
   "season": {
-   "games": 3,
-   "min": 18.3,
-   "pts": 5.3,
-   "fga": 4.7,
-   "fta": 1.3,
-   "tov": 0.3,
-   "reb": 3.3,
-   "ast": 1.3,
-   "stl": 0.3,
-   "blk": 0.3
+   "games": 2,
+   "min": 18.5,
+   "pts": 7,
+   "fga": 6.5,
+   "fta": 1,
+   "tov": 0,
+   "reb": 3.5,
+   "ast": 1,
+   "stl": 0.5,
+   "blk": 0.5
   },
   "last10": [
    {
@@ -33843,20 +33844,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "TOR",
-    "home": true,
-    "min": 18,
-    "pts": 2,
-    "fga": 1,
-    "fta": 2,
-    "tov": 1,
-    "reb": 3,
-    "ast": 2,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -33865,16 +33852,16 @@
   "name": "Kelly Oubre Jr.",
   "team": "IND",
   "season": {
-   "games": 13,
-   "min": 28.7,
+   "games": 12,
+   "min": 29.1,
    "pts": 14.1,
-   "fga": 10.3,
-   "fta": 3.7,
+   "fga": 10.8,
+   "fta": 3.5,
    "tov": 0.7,
-   "reb": 3.8,
+   "reb": 3.9,
    "ast": 0.8,
-   "stl": 1.2,
-   "blk": 0.9
+   "stl": 1.1,
+   "blk": 1
   },
   "last10": [
    {
@@ -34024,16 +34011,16 @@
   "name": "Kenrich Williams",
   "team": "OKC",
   "season": {
-   "games": 13,
-   "min": 26.6,
+   "games": 12,
+   "min": 26.9,
    "pts": 9.2,
    "fga": 7.5,
-   "fta": 1.3,
-   "tov": 0.5,
-   "reb": 4.2,
-   "ast": 1.8,
+   "fta": 1.1,
+   "tov": 0.6,
+   "reb": 4.5,
+   "ast": 1.9,
    "stl": 0.6,
-   "blk": 0.2
+   "blk": 0.1
   },
   "last10": [
    {
@@ -34183,15 +34170,15 @@
   "name": "Kentavious Caldwell-Pope",
   "team": "PHI",
   "season": {
-   "games": 12,
-   "min": 22.3,
-   "pts": 5.1,
-   "fga": 5.2,
-   "fta": 0.3,
+   "games": 11,
+   "min": 21.2,
+   "pts": 5,
+   "fga": 5,
+   "fta": 0.4,
    "tov": 0.7,
-   "reb": 1.8,
-   "ast": 0.8,
-   "stl": 1,
+   "reb": 1.6,
+   "ast": 0.9,
+   "stl": 1.1,
    "blk": 0.1
   },
   "last10": [
@@ -34342,14 +34329,14 @@
   "name": "Keon Ellis",
   "team": "BKN",
   "season": {
-   "games": 12,
-   "min": 14.7,
-   "pts": 3.9,
-   "fga": 3.8,
-   "fta": 1.3,
-   "tov": 0.6,
-   "reb": 1.7,
-   "ast": 0.8,
+   "games": 11,
+   "min": 13.8,
+   "pts": 3.5,
+   "fga": 3.3,
+   "fta": 1.4,
+   "tov": 0.5,
+   "reb": 1.5,
+   "ast": 0.7,
    "stl": 0.5,
    "blk": 0.1
   },
@@ -34534,18 +34521,32 @@
   "name": "Kevin Durant",
   "team": "HOU",
   "season": {
-   "games": 10,
-   "min": 33.2,
-   "pts": 21.9,
-   "fga": 15.9,
-   "fta": 6.2,
-   "tov": 1.7,
-   "reb": 3.2,
-   "ast": 3.9,
-   "stl": 0.8,
+   "games": 11,
+   "min": 33.4,
+   "pts": 21.5,
+   "fga": 15.6,
+   "fta": 6.1,
+   "tov": 2.2,
+   "reb": 3.3,
+   "ast": 4.1,
+   "stl": 0.7,
    "blk": 0.6
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DAL",
+    "home": true,
+    "min": 35,
+    "pts": 18,
+    "fga": 13,
+    "fta": 5,
+    "tov": 7,
+    "reb": 4,
+    "ast": 6,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-29",
     "opp": "LAL",
@@ -34671,20 +34672,6 @@
     "ast": 8,
     "stl": 1,
     "blk": 1
-   },
-   {
-    "date": "2026-12-06",
-    "opp": "PHX",
-    "home": true,
-    "min": 30,
-    "pts": 15,
-    "fga": 11,
-    "fta": 3,
-    "tov": 0,
-    "reb": 1,
-    "ast": 3,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -34694,17 +34681,31 @@
   "team": "DET",
   "season": {
    "games": 13,
-   "min": 27.1,
-   "pts": 10.9,
-   "fga": 9.1,
-   "fta": 0.5,
-   "tov": 1.6,
-   "reb": 3.3,
+   "min": 27.3,
+   "pts": 11.5,
+   "fga": 9.2,
+   "fta": 0.6,
+   "tov": 1.5,
+   "reb": 2.8,
    "ast": 3.8,
    "stl": 1,
    "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 29,
+    "pts": 14,
+    "fga": 9,
+    "fta": 1,
+    "tov": 0,
+    "reb": 1,
+    "ast": 5,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -34830,20 +34831,6 @@
     "ast": 3,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "IND",
-    "home": false,
-    "min": 25,
-    "pts": 10,
-    "fga": 9,
-    "fta": 0,
-    "tov": 3,
-    "reb": 1,
-    "ast": 2,
-    "stl": 0,
-    "blk": 2
    }
   ]
  },
@@ -34853,17 +34840,31 @@
   "team": "ORL",
   "season": {
    "games": 14,
-   "min": 18.5,
-   "pts": 12.2,
-   "fga": 8.4,
-   "fta": 3.8,
-   "tov": 1.9,
-   "reb": 3.6,
-   "ast": 2.8,
-   "stl": 0.8,
+   "min": 19.6,
+   "pts": 13.6,
+   "fga": 8.9,
+   "fta": 4.2,
+   "tov": 2.1,
+   "reb": 3.4,
+   "ast": 2.9,
+   "stl": 1,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 29,
+    "pts": 20,
+    "fga": 13,
+    "fta": 6,
+    "tov": 2,
+    "reb": 2,
+    "ast": 5,
+    "stl": 3,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -34989,20 +34990,6 @@
     "ast": 6,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-14",
-    "opp": "PHI",
-    "home": true,
-    "min": 21,
-    "pts": 10,
-    "fga": 6,
-    "fta": 2,
-    "tov": 3,
-    "reb": 5,
-    "ast": 0,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -35058,18 +35045,32 @@
   "name": "Keyonte George",
   "team": "UTAH",
   "season": {
-   "games": 12,
-   "min": 35,
-   "pts": 18.8,
-   "fga": 14.8,
-   "fta": 5.3,
-   "tov": 4,
-   "reb": 3.3,
-   "ast": 9,
-   "stl": 1,
+   "games": 13,
+   "min": 34.5,
+   "pts": 18.4,
+   "fga": 14.6,
+   "fta": 5.1,
+   "tov": 3.8,
+   "reb": 3.2,
+   "ast": 8.7,
+   "stl": 0.9,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 28,
+    "pts": 14,
+    "fga": 12,
+    "fta": 3,
+    "tov": 1,
+    "reb": 3,
+    "ast": 5,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NY",
@@ -35195,20 +35196,6 @@
     "ast": 8,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "LAL",
-    "home": false,
-    "min": 36,
-    "pts": 26,
-    "fga": 16,
-    "fta": 2,
-    "tov": 5,
-    "reb": 4,
-    "ast": 13,
-    "stl": 2,
-    "blk": 0
    }
   ]
  },
@@ -35278,15 +35265,15 @@
   "name": "Khaman Maluach",
   "team": "PHX",
   "season": {
-   "games": 14,
-   "min": 22.6,
-   "pts": 6.4,
-   "fga": 4.4,
-   "fta": 1.7,
+   "games": 13,
+   "min": 22.3,
+   "pts": 6.1,
+   "fga": 4.2,
+   "fta": 1.6,
    "tov": 1.2,
-   "reb": 7.6,
-   "ast": 0.9,
-   "stl": 0.4,
+   "reb": 7.3,
+   "ast": 1,
+   "stl": 0.5,
    "blk": 1.2
   },
   "last10": [
@@ -35596,16 +35583,16 @@
   "name": "Kingston Flemings",
   "team": "ATL",
   "season": {
-   "games": 13,
-   "min": 31.5,
-   "pts": 12.5,
-   "fga": 10.4,
-   "fta": 1.7,
-   "tov": 2,
-   "reb": 3.3,
-   "ast": 6.6,
-   "stl": 1.2,
-   "blk": 0.2
+   "games": 12,
+   "min": 32.1,
+   "pts": 12.7,
+   "fga": 10.6,
+   "fta": 1.5,
+   "tov": 2.1,
+   "reb": 3.2,
+   "ast": 6.8,
+   "stl": 1.3,
+   "blk": 0.3
   },
   "last10": [
    {
@@ -35914,13 +35901,13 @@
   "name": "Koa Peat",
   "team": "PHX",
   "season": {
-   "games": 4,
-   "min": 4.8,
-   "pts": 2.5,
-   "fga": 1.8,
-   "fta": 1,
+   "games": 3,
+   "min": 5.7,
+   "pts": 3.3,
+   "fga": 2.3,
+   "fta": 1.3,
    "tov": 0,
-   "reb": 0.8,
+   "reb": 0.7,
    "ast": 0.3,
    "stl": 0,
    "blk": 0
@@ -35964,20 +35951,6 @@
     "fta": 2,
     "tov": 0,
     "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SAC",
-    "home": true,
-    "min": 2,
-    "pts": 0,
-    "fga": 0,
-    "fta": 0,
-    "tov": 0,
-    "reb": 1,
     "ast": 0,
     "stl": 0,
     "blk": 0
@@ -36037,17 +36010,31 @@
   "team": "LAC",
   "season": {
    "games": 13,
-   "min": 22.4,
-   "pts": 7.2,
-   "fga": 6.1,
-   "fta": 0.8,
-   "tov": 0.7,
-   "reb": 2.1,
+   "min": 22.3,
+   "pts": 6.8,
+   "fga": 5.8,
+   "fta": 0.6,
+   "tov": 0.8,
+   "reb": 2,
    "ast": 1.2,
-   "stl": 0.7,
-   "blk": 0.1
+   "stl": 0.5,
+   "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 29,
+    "pts": 2,
+    "fga": 5,
+    "fta": 0,
+    "tov": 2,
+    "reb": 4,
+    "ast": 3,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -36173,20 +36160,6 @@
     "ast": 2,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "SA",
-    "home": false,
-    "min": 14,
-    "pts": 6,
-    "fga": 4,
-    "fta": 0,
-    "tov": 1,
-    "reb": 3,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -36195,16 +36168,16 @@
   "name": "Kris Dunn",
   "team": "DEN",
   "season": {
-   "games": 12,
-   "min": 22.3,
-   "pts": 4.1,
+   "games": 11,
+   "min": 21.7,
+   "pts": 4,
    "fga": 4.5,
-   "fta": 0.3,
-   "tov": 1.1,
-   "reb": 3,
-   "ast": 3.8,
-   "stl": 2.3,
-   "blk": 0.3
+   "fta": 0.2,
+   "tov": 0.9,
+   "reb": 3.1,
+   "ast": 3.7,
+   "stl": 2.4,
+   "blk": 0.4
   },
   "last10": [
    {
@@ -36354,15 +36327,15 @@
   "name": "Kris Murray",
   "team": "MEM",
   "season": {
-   "games": 11,
-   "min": 26.6,
-   "pts": 5.5,
-   "fga": 4.5,
-   "fta": 0.4,
+   "games": 10,
+   "min": 26.3,
+   "pts": 5.8,
+   "fga": 4.4,
+   "fta": 0.2,
    "tov": 1.6,
-   "reb": 4.9,
-   "ast": 2.4,
-   "stl": 0.9,
+   "reb": 4.7,
+   "ast": 2.6,
+   "stl": 0.8,
    "blk": 0.5
   },
   "last10": [
@@ -36514,17 +36487,31 @@
   "team": "TOR",
   "season": {
    "games": 6,
-   "min": 5.8,
-   "pts": 0.7,
-   "fga": 1.7,
-   "fta": 0.3,
+   "min": 4.8,
+   "pts": 0.3,
+   "fga": 1.2,
+   "fta": 0,
    "tov": 0.5,
-   "reb": 1,
-   "ast": 1,
-   "stl": 0.2,
+   "reb": 0.5,
+   "ast": 0.5,
+   "stl": 0,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 4,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 1,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-28",
     "opp": "NO",
@@ -36594,20 +36581,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SA",
-    "home": false,
-    "min": 10,
-    "pts": 2,
-    "fga": 3,
-    "fta": 2,
-    "tov": 1,
-    "reb": 3,
-    "ast": 3,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -36616,18 +36589,32 @@
   "name": "Kyle Filipowski",
   "team": "UTAH",
   "season": {
-   "games": 6,
-   "min": 8.8,
-   "pts": 3.3,
-   "fga": 2.8,
-   "fta": 0.7,
-   "tov": 0.5,
-   "reb": 2.5,
-   "ast": 0.2,
-   "stl": 0.2,
+   "games": 7,
+   "min": 9,
+   "pts": 3.6,
+   "fga": 2.7,
+   "fta": 0.6,
+   "tov": 0.6,
+   "reb": 2.6,
+   "ast": 0.1,
+   "stl": 0.1,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 10,
+    "pts": 5,
+    "fga": 2,
+    "fta": 0,
+    "tov": 1,
+    "reb": 3,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-27",
     "opp": "SAC",
@@ -36719,16 +36706,16 @@
   "name": "Kyle Kuzma",
   "team": "MIL",
   "season": {
-   "games": 6,
-   "min": 27.2,
-   "pts": 14,
-   "fga": 11.2,
-   "fta": 3.8,
-   "tov": 1.5,
-   "reb": 4.2,
-   "ast": 3.2,
-   "stl": 0.5,
-   "blk": 0.7
+   "games": 5,
+   "min": 26.6,
+   "pts": 12.2,
+   "fga": 10.4,
+   "fta": 4,
+   "tov": 1.6,
+   "reb": 3.4,
+   "ast": 3,
+   "stl": 0.6,
+   "blk": 0.4
   },
   "last10": [
    {
@@ -36800,20 +36787,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "NY",
-    "home": true,
-    "min": 30,
-    "pts": 23,
-    "fga": 15,
-    "fta": 3,
-    "tov": 1,
-    "reb": 8,
-    "ast": 4,
-    "stl": 0,
-    "blk": 2
    }
   ]
  },
@@ -36822,16 +36795,16 @@
   "name": "Kyrie Irving",
   "team": "DAL",
   "season": {
-   "games": 4,
-   "min": 30.5,
-   "pts": 13.5,
-   "fga": 14.3,
-   "fta": 3.5,
-   "tov": 0.8,
-   "reb": 3.8,
+   "games": 3,
+   "min": 28.3,
+   "pts": 13,
+   "fga": 14.7,
+   "fta": 3,
+   "tov": 0.3,
+   "reb": 3.3,
    "ast": 6,
-   "stl": 0.5,
-   "blk": 0.5
+   "stl": 0,
+   "blk": 0.3
   },
   "last10": [
    {
@@ -36875,20 +36848,6 @@
     "ast": 8,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "ORL",
-    "home": true,
-    "min": 37,
-    "pts": 15,
-    "fga": 13,
-    "fta": 5,
-    "tov": 2,
-    "reb": 5,
-    "ast": 6,
-    "stl": 2,
-    "blk": 1
    }
   ]
  },
@@ -37056,15 +37015,15 @@
   "name": "Labaron Philon Jr.",
   "team": "PHI",
   "season": {
-   "games": 8,
-   "min": 8.6,
-   "pts": 4,
-   "fga": 3.8,
-   "fta": 1.3,
-   "tov": 0.8,
-   "reb": 0.6,
-   "ast": 1.4,
-   "stl": 0.5,
+   "games": 7,
+   "min": 7.7,
+   "pts": 3.7,
+   "fga": 3.4,
+   "fta": 1.4,
+   "tov": 0.6,
+   "reb": 0.3,
+   "ast": 1.1,
+   "stl": 0.4,
    "blk": 0.3
   },
   "last10": [
@@ -37165,20 +37124,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DEN",
-    "home": true,
-    "min": 15,
-    "pts": 6,
-    "fga": 6,
-    "fta": 0,
-    "tov": 2,
-    "reb": 3,
-    "ast": 3,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -37332,14 +37277,14 @@
   "name": "Landry Shamet",
   "team": "NY",
   "season": {
-   "games": 8,
-   "min": 29.1,
+   "games": 7,
+   "min": 29.3,
    "pts": 11.4,
    "fga": 8.6,
    "fta": 2.3,
-   "tov": 0.6,
+   "tov": 0.7,
    "reb": 3.4,
-   "ast": 1.5,
+   "ast": 1.3,
    "stl": 1.1,
    "blk": 0.1
   },
@@ -37441,20 +37386,6 @@
     "ast": 2,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MIL",
-    "home": false,
-    "min": 28,
-    "pts": 11,
-    "fga": 9,
-    "fta": 2,
-    "tov": 0,
-    "reb": 3,
-    "ast": 3,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -37463,14 +37394,14 @@
   "name": "Larry Nance Jr.",
   "team": "IND",
   "season": {
-   "games": 11,
-   "min": 10.5,
-   "pts": 3.9,
+   "games": 10,
+   "min": 10.7,
+   "pts": 3.7,
    "fga": 3,
    "fta": 0.5,
    "tov": 0.6,
-   "reb": 1.6,
-   "ast": 0.7,
+   "reb": 1.5,
+   "ast": 0.8,
    "stl": 0.4,
    "blk": 0.2
   },
@@ -37622,18 +37553,32 @@
   "name": "Lauri Markkanen",
   "team": "UTAH",
   "season": {
-   "games": 10,
-   "min": 32.5,
-   "pts": 19.4,
+   "games": 11,
+   "min": 32.6,
+   "pts": 18.7,
    "fga": 13.3,
-   "fta": 4.4,
-   "tov": 1.6,
-   "reb": 5.8,
+   "fta": 4.1,
+   "tov": 1.5,
+   "reb": 5.5,
    "ast": 1.6,
    "stl": 0.9,
-   "blk": 0.6
+   "blk": 0.5
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 34,
+    "pts": 12,
+    "fga": 13,
+    "fta": 1,
+    "tov": 1,
+    "reb": 2,
+    "ast": 2,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NY",
@@ -37759,20 +37704,6 @@
     "ast": 2,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "LAL",
-    "home": false,
-    "min": 29,
-    "pts": 24,
-    "fga": 14,
-    "fta": 7,
-    "tov": 1,
-    "reb": 5,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -37781,13 +37712,13 @@
   "name": "Lawson Lovering",
   "team": "MEM",
   "season": {
-   "games": 2,
-   "min": 2.5,
-   "pts": 1,
-   "fga": 1,
+   "games": 1,
+   "min": 2,
+   "pts": 0,
+   "fga": 0,
    "fta": 0,
-   "tov": 1,
-   "reb": 0.5,
+   "tov": 0,
+   "reb": 1,
    "ast": 0,
    "stl": 0,
    "blk": 0
@@ -37806,20 +37737,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DET",
-    "home": false,
-    "min": 3,
-    "pts": 2,
-    "fga": 2,
-    "fta": 0,
-    "tov": 2,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -37828,15 +37745,15 @@
   "name": "Leaky Black",
   "team": "SAC",
   "season": {
-   "games": 8,
-   "min": 15.3,
-   "pts": 3.3,
-   "fga": 3.4,
-   "fta": 0.5,
+   "games": 7,
+   "min": 14.3,
+   "pts": 2.4,
+   "fga": 2.6,
+   "fta": 0.6,
    "tov": 0,
-   "reb": 2.5,
-   "ast": 1,
-   "stl": 1.3,
+   "reb": 2.3,
+   "ast": 0.9,
+   "stl": 0.9,
    "blk": 0.6
   },
   "last10": [
@@ -37937,20 +37854,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "PHX",
-    "home": false,
-    "min": 22,
-    "pts": 9,
-    "fga": 9,
-    "fta": 0,
-    "tov": 0,
-    "reb": 4,
-    "ast": 2,
-    "stl": 4,
-    "blk": 1
    }
   ]
  },
@@ -37959,18 +37862,32 @@
   "name": "LeBron James",
   "team": "PHI",
   "season": {
-   "games": 8,
-   "min": 32.1,
-   "pts": 19,
-   "fga": 13,
-   "fta": 3.1,
-   "tov": 2.5,
-   "reb": 6.4,
-   "ast": 6.4,
-   "stl": 1.3,
-   "blk": 0.4
+   "games": 9,
+   "min": 32.7,
+   "pts": 18.8,
+   "fga": 13.3,
+   "fta": 3.2,
+   "tov": 2.8,
+   "reb": 6.9,
+   "ast": 6.9,
+   "stl": 1.1,
+   "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "MIL",
+    "home": false,
+    "min": 37,
+    "pts": 17,
+    "fga": 16,
+    "fta": 4,
+    "tov": 5,
+    "reb": 11,
+    "ast": 11,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "SAC",
@@ -38343,15 +38260,15 @@
   "name": "Luguentz Dort",
   "team": "ATL",
   "season": {
-   "games": 11,
-   "min": 26.9,
-   "pts": 10.8,
+   "games": 10,
+   "min": 27.2,
+   "pts": 11.2,
    "fga": 8.9,
-   "fta": 2.5,
-   "tov": 0.9,
-   "reb": 3.5,
+   "fta": 2.8,
+   "tov": 0.7,
+   "reb": 3.8,
    "ast": 1.3,
-   "stl": 1,
+   "stl": 0.9,
    "blk": 0.2
   },
   "last10": [
@@ -38502,16 +38419,16 @@
   "name": "Luka Doncic",
   "team": "LAL",
   "season": {
-   "games": 8,
-   "min": 34.9,
-   "pts": 36.9,
+   "games": 7,
+   "min": 34.4,
+   "pts": 35.7,
    "fga": 25.1,
-   "fta": 9.9,
-   "tov": 4.3,
-   "reb": 6.5,
-   "ast": 8.8,
-   "stl": 1.5,
-   "blk": 0.3
+   "fta": 9.1,
+   "tov": 3.9,
+   "reb": 5.7,
+   "ast": 8.4,
+   "stl": 1,
+   "blk": 0.1
   },
   "last10": [
    {
@@ -38611,20 +38528,6 @@
     "ast": 8,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "NO",
-    "home": false,
-    "min": 38,
-    "pts": 45,
-    "fga": 25,
-    "fta": 15,
-    "tov": 7,
-    "reb": 12,
-    "ast": 11,
-    "stl": 5,
-    "blk": 1
    }
   ]
  },
@@ -38634,17 +38537,31 @@
   "team": "BOS",
   "season": {
    "games": 9,
-   "min": 11.4,
-   "pts": 6.2,
-   "fga": 4.2,
-   "fta": 1.1,
+   "min": 12.3,
+   "pts": 7.4,
+   "fga": 4.9,
+   "fta": 1.3,
    "tov": 0.1,
-   "reb": 2,
-   "ast": 1.2,
+   "reb": 2.4,
+   "ast": 1.4,
    "stl": 0.1,
-   "blk": 0.6
+   "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 14,
+    "pts": 11,
+    "fga": 6,
+    "fta": 2,
+    "tov": 0,
+    "reb": 4,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -38756,20 +38673,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "CHA",
-    "home": true,
-    "min": 6,
-    "pts": 0,
-    "fga": 0,
-    "fta": 0,
-    "tov": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -38778,15 +38681,15 @@
   "name": "Luke Kennard",
   "team": "PHX",
   "season": {
-   "games": 9,
-   "min": 16.8,
-   "pts": 4.1,
-   "fga": 4.9,
+   "games": 8,
+   "min": 16,
+   "pts": 4,
+   "fga": 4.8,
    "fta": 0,
-   "tov": 0.7,
-   "reb": 1.6,
+   "tov": 0.6,
+   "reb": 1.5,
    "ast": 0.9,
-   "stl": 0.4,
+   "stl": 0.5,
    "blk": 0
   },
   "last10": [
@@ -38901,20 +38804,6 @@
     "ast": 0,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SAC",
-    "home": true,
-    "min": 23,
-    "pts": 5,
-    "fga": 6,
-    "fta": 0,
-    "tov": 1,
-    "reb": 2,
-    "ast": 1,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -38925,16 +38814,30 @@
   "season": {
    "games": 11,
    "min": 14.3,
-   "pts": 3.5,
-   "fga": 1.8,
-   "fta": 1.5,
-   "tov": 0.4,
-   "reb": 3.3,
-   "ast": 0.5,
-   "stl": 0.4,
-   "blk": 0.5
+   "pts": 3.2,
+   "fga": 1.6,
+   "fta": 1.3,
+   "tov": 0.3,
+   "reb": 3.2,
+   "ast": 0.6,
+   "stl": 0.3,
+   "blk": 0.6
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 13,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 2,
+    "ast": 2,
+    "stl": 0,
+    "blk": 2
+   },
    {
     "date": "2026-12-31",
     "opp": "CHA",
@@ -39060,20 +38963,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-04",
-    "opp": "DAL",
-    "home": false,
-    "min": 12,
-    "pts": 4,
-    "fga": 3,
-    "fta": 0,
-    "tov": 0,
-    "reb": 2,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -39083,17 +38972,31 @@
   "team": "TOR",
   "season": {
    "games": 9,
-   "min": 10.1,
-   "pts": 3.4,
-   "fga": 2.9,
-   "fta": 0.7,
+   "min": 8.8,
+   "pts": 2.9,
+   "fga": 2.4,
+   "fta": 0.4,
    "tov": 0,
-   "reb": 1,
+   "reb": 0.8,
    "ast": 0.7,
    "stl": 0.9,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 4,
+    "pts": 5,
+    "fga": 2,
+    "fta": 0,
+    "tov": 0,
+    "reb": 1,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-28",
     "opp": "NO",
@@ -39205,20 +39108,6 @@
     "ast": 1,
     "stl": 1,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SA",
-    "home": false,
-    "min": 16,
-    "pts": 10,
-    "fga": 6,
-    "fta": 2,
-    "tov": 0,
-    "reb": 3,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -39475,18 +39364,32 @@
   "name": "Maliq Brown",
   "team": "SA",
   "season": {
-   "games": 1,
-   "min": 2,
+   "games": 2,
+   "min": 3.5,
    "pts": 0,
    "fga": 0,
    "fta": 0,
    "tov": 0,
-   "reb": 1,
+   "reb": 0.5,
    "ast": 0,
    "stl": 0,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 5,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-16",
     "opp": "TOR",
@@ -39508,18 +39411,32 @@
   "name": "Marcus Sasser",
   "team": "DAL",
   "season": {
-   "games": 4,
-   "min": 3.5,
-   "pts": 0,
-   "fga": 1,
-   "fta": 0,
-   "tov": 0.3,
-   "reb": 0,
+   "games": 5,
+   "min": 8.4,
+   "pts": 4,
+   "fga": 3.4,
+   "fta": 1.2,
+   "tov": 0.4,
+   "reb": 0.2,
    "ast": 0,
-   "stl": 0.3,
+   "stl": 1.2,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "HOU",
+    "home": false,
+    "min": 28,
+    "pts": 20,
+    "fga": 13,
+    "fta": 6,
+    "tov": 1,
+    "reb": 1,
+    "ast": 0,
+    "stl": 5,
+    "blk": 0
+   },
    {
     "date": "2026-12-23",
     "opp": "SAC",
@@ -39817,13 +39734,13 @@
   "name": "Marvin Bagley III",
   "team": "DEN",
   "season": {
-   "games": 13,
-   "min": 14.6,
-   "pts": 6.7,
-   "fga": 5.1,
-   "fta": 0.8,
+   "games": 12,
+   "min": 15.2,
+   "pts": 7.1,
+   "fga": 5.4,
+   "fta": 0.9,
    "tov": 0.2,
-   "reb": 3.7,
+   "reb": 3.8,
    "ast": 0.6,
    "stl": 0.4,
    "blk": 0.8
@@ -40135,14 +40052,14 @@
   "name": "Matisse Thybulle",
   "team": "LAL",
   "season": {
-   "games": 12,
-   "min": 21.8,
-   "pts": 3.9,
-   "fga": 4,
-   "fta": 0.3,
+   "games": 11,
+   "min": 22.7,
+   "pts": 4.1,
+   "fga": 4.1,
+   "fta": 0.4,
    "tov": 0.8,
-   "reb": 2.2,
-   "ast": 1.3,
+   "reb": 2.3,
+   "ast": 1.4,
    "stl": 2.8,
    "blk": 0.3
   },
@@ -40295,17 +40212,31 @@
   "team": "DAL",
   "season": {
    "games": 11,
-   "min": 16.5,
-   "pts": 6.4,
-   "fga": 5,
+   "min": 16.3,
+   "pts": 6.2,
+   "fga": 5.2,
    "fta": 0.2,
    "tov": 0.5,
-   "reb": 1.6,
+   "reb": 1.8,
    "ast": 0.5,
    "stl": 0.1,
-   "blk": 0.4
+   "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "HOU",
+    "home": false,
+    "min": 14,
+    "pts": 5,
+    "fga": 7,
+    "fta": 0,
+    "tov": 1,
+    "reb": 2,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "MIA",
@@ -40431,20 +40362,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-04",
-    "opp": "SA",
-    "home": true,
-    "min": 17,
-    "pts": 3,
-    "fga": 7,
-    "fta": 0,
-    "tov": 0,
-    "reb": 2,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -40454,17 +40371,31 @@
   "team": "LAC",
   "season": {
    "games": 13,
-   "min": 26.4,
-   "pts": 9.4,
-   "fga": 8.2,
+   "min": 26.3,
+   "pts": 9.8,
+   "fga": 8.5,
    "fta": 1.1,
    "tov": 1.5,
-   "reb": 5.2,
-   "ast": 2.3,
-   "stl": 0.8,
+   "reb": 5.4,
+   "ast": 2.4,
+   "stl": 0.7,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 27,
+    "pts": 9,
+    "fga": 12,
+    "fta": 0,
+    "tov": 3,
+    "reb": 7,
+    "ast": 4,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -40590,20 +40521,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "SA",
-    "home": false,
-    "min": 24,
-    "pts": 3,
-    "fga": 5,
-    "fta": 1,
-    "tov": 2,
-    "reb": 9,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -40612,13 +40529,13 @@
   "name": "Maxime Raynaud",
   "team": "SAC",
   "season": {
-   "games": 12,
-   "min": 17.8,
-   "pts": 8,
-   "fga": 5.8,
-   "fta": 1,
+   "games": 11,
+   "min": 18.4,
+   "pts": 8.2,
+   "fga": 6.1,
+   "fta": 0.9,
    "tov": 1.5,
-   "reb": 4.5,
+   "reb": 4.7,
    "ast": 2.7,
    "stl": 0.2,
    "blk": 0.2
@@ -40930,15 +40847,15 @@
   "name": "Micah Peavy",
   "team": "OKC",
   "season": {
-   "games": 6,
-   "min": 13.2,
-   "pts": 2.5,
-   "fga": 2.5,
-   "fta": 0.3,
-   "tov": 0.5,
-   "reb": 2.8,
+   "games": 5,
+   "min": 12.4,
+   "pts": 3,
+   "fga": 3,
+   "fta": 0.4,
+   "tov": 0.6,
+   "reb": 2.4,
    "ast": 0.8,
-   "stl": 0.5,
+   "stl": 0.6,
    "blk": 0.2
   },
   "last10": [
@@ -41011,20 +40928,6 @@
     "ast": 1,
     "stl": 2,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "BKN",
-    "home": true,
-    "min": 17,
-    "pts": 0,
-    "fga": 0,
-    "fta": 0,
-    "tov": 0,
-    "reb": 5,
-    "ast": 1,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -41164,16 +41067,16 @@
   "name": "Michael Porter Jr.",
   "team": "NO",
   "season": {
-   "games": 12,
-   "min": 32.5,
-   "pts": 18.3,
-   "fga": 14.9,
-   "fta": 2.9,
-   "tov": 1.3,
-   "reb": 7,
+   "games": 11,
+   "min": 31.7,
+   "pts": 16.8,
+   "fga": 14.3,
+   "fta": 2.6,
+   "tov": 1.2,
+   "reb": 7.1,
    "ast": 2,
    "stl": 0.7,
-   "blk": 0.3
+   "blk": 0.4
   },
   "last10": [
    {
@@ -41323,16 +41226,16 @@
   "name": "Mikal Bridges",
   "team": "NY",
   "season": {
-   "games": 13,
+   "games": 12,
    "min": 35.8,
    "pts": 16.4,
-   "fga": 14.6,
-   "fta": 1,
+   "fga": 14,
+   "fta": 1.1,
    "tov": 1.2,
    "reb": 3.1,
-   "ast": 3.4,
+   "ast": 3.5,
    "stl": 1.3,
-   "blk": 0.7
+   "blk": 0.6
   },
   "last10": [
    {
@@ -41482,15 +41385,15 @@
   "name": "Mike Conley",
   "team": "BOS",
   "season": {
-   "games": 5,
-   "min": 13,
-   "pts": 4.2,
-   "fga": 3.2,
-   "fta": 1.2,
+   "games": 4,
+   "min": 15,
+   "pts": 4.5,
+   "fga": 3.8,
+   "fta": 1.5,
    "tov": 1,
-   "reb": 1.6,
-   "ast": 4.2,
-   "stl": 0.6,
+   "reb": 1.8,
+   "ast": 5,
+   "stl": 0.8,
    "blk": 0
   },
   "last10": [
@@ -41549,20 +41452,6 @@
     "ast": 5,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "CHA",
-    "home": true,
-    "min": 5,
-    "pts": 3,
-    "fga": 1,
-    "fta": 0,
-    "tov": 1,
-    "reb": 1,
-    "ast": 1,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -41571,15 +41460,15 @@
   "name": "Mikel Brown Jr.",
   "team": "BKN",
   "season": {
-   "games": 13,
-   "min": 30.8,
-   "pts": 18.7,
-   "fga": 14.7,
+   "games": 12,
+   "min": 30.9,
+   "pts": 18.3,
+   "fga": 14.8,
    "fta": 2.6,
-   "tov": 2.7,
-   "reb": 2.8,
-   "ast": 3.9,
-   "stl": 1.1,
+   "tov": 2.8,
+   "reb": 2.6,
+   "ast": 4,
+   "stl": 1.2,
    "blk": 0.2
   },
   "last10": [
@@ -41730,14 +41619,14 @@
   "name": "Miles Bridges",
   "team": "PHX",
   "season": {
-   "games": 14,
-   "min": 32.3,
-   "pts": 18,
-   "fga": 12.3,
-   "fta": 3.9,
+   "games": 13,
+   "min": 32.6,
+   "pts": 18.4,
+   "fga": 12.6,
+   "fta": 4.1,
    "tov": 1.4,
-   "reb": 5.5,
-   "ast": 2.6,
+   "reb": 5.6,
+   "ast": 2.5,
    "stl": 1.1,
    "blk": 0.2
   },
@@ -41889,16 +41778,16 @@
   "name": "Miles McBride",
   "team": "NY",
   "season": {
-   "games": 3,
-   "min": 23,
-   "pts": 5.3,
-   "fga": 7.7,
+   "games": 2,
+   "min": 24.5,
+   "pts": 4,
+   "fga": 7.5,
    "fta": 0,
    "tov": 0,
-   "reb": 4.3,
-   "ast": 1.3,
-   "stl": 1.3,
-   "blk": 0.3
+   "reb": 4.5,
+   "ast": 1,
+   "stl": 1,
+   "blk": 0.5
   },
   "last10": [
    {
@@ -41928,20 +41817,6 @@
     "ast": 2,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MIL",
-    "home": false,
-    "min": 20,
-    "pts": 8,
-    "fga": 8,
-    "fta": 0,
-    "tov": 0,
-    "reb": 4,
-    "ast": 2,
-    "stl": 2,
-    "blk": 0
    }
   ]
  },
@@ -41950,14 +41825,14 @@
   "name": "Mitchell Robinson",
   "team": "BOS",
   "season": {
-   "games": 12,
-   "min": 21.3,
-   "pts": 5.6,
+   "games": 11,
+   "min": 21.6,
+   "pts": 5.9,
    "fga": 2.6,
-   "fta": 3.6,
+   "fta": 3.9,
    "tov": 0.8,
-   "reb": 7.5,
-   "ast": 0.8,
+   "reb": 7.7,
+   "ast": 0.7,
    "stl": 1.2,
    "blk": 1.2
   },
@@ -42109,18 +41984,32 @@
   "name": "Mo Bamba",
   "team": "UTAH",
   "season": {
-   "games": 4,
-   "min": 10.5,
-   "pts": 2,
-   "fga": 1.8,
-   "fta": 0,
-   "tov": 0.3,
-   "reb": 3.3,
-   "ast": 0.5,
+   "games": 5,
+   "min": 13.4,
+   "pts": 3.6,
+   "fga": 2.8,
+   "fta": 0.4,
+   "tov": 0.4,
+   "reb": 4.4,
+   "ast": 0.6,
    "stl": 0,
-   "blk": 0.5
+   "blk": 0.6
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 25,
+    "pts": 10,
+    "fga": 7,
+    "fta": 2,
+    "tov": 1,
+    "reb": 9,
+    "ast": 1,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "NY",
@@ -42184,16 +42073,16 @@
   "name": "Mohamed Diawara",
   "team": "NY",
   "season": {
-   "games": 5,
-   "min": 14,
-   "pts": 4.6,
-   "fga": 4.4,
+   "games": 4,
+   "min": 13,
+   "pts": 2.8,
+   "fga": 3.8,
    "fta": 0,
-   "tov": 0.6,
-   "reb": 2.2,
+   "tov": 0.8,
+   "reb": 2,
    "ast": 0.8,
-   "stl": 0.2,
-   "blk": 0.2
+   "stl": 0.3,
+   "blk": 0.3
   },
   "last10": [
    {
@@ -42251,20 +42140,6 @@
     "ast": 0,
     "stl": 1,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MIL",
-    "home": false,
-    "min": 18,
-    "pts": 12,
-    "fga": 7,
-    "fta": 0,
-    "tov": 0,
-    "reb": 3,
-    "ast": 1,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -42274,17 +42149,31 @@
   "team": "DAL",
   "season": {
    "games": 11,
-   "min": 23.9,
-   "pts": 9.2,
-   "fga": 7.2,
-   "fta": 2.2,
-   "tov": 1,
-   "reb": 6.3,
-   "ast": 1.6,
-   "stl": 0.8,
-   "blk": 0.7
+   "min": 25.1,
+   "pts": 9,
+   "fga": 7.5,
+   "fta": 2,
+   "tov": 0.9,
+   "reb": 6.7,
+   "ast": 1.9,
+   "stl": 1.1,
+   "blk": 0.8
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "HOU",
+    "home": false,
+    "min": 28,
+    "pts": 8,
+    "fga": 8,
+    "fta": 2,
+    "tov": 0,
+    "reb": 8,
+    "ast": 4,
+    "stl": 3,
+    "blk": 1
+   },
    {
     "date": "2026-12-29",
     "opp": "MIA",
@@ -42409,20 +42298,6 @@
     "reb": 2,
     "ast": 2,
     "stl": 1,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-04",
-    "opp": "SA",
-    "home": true,
-    "min": 14,
-    "pts": 4,
-    "fga": 6,
-    "fta": 0,
-    "tov": 0,
-    "reb": 2,
-    "ast": 1,
-    "stl": 0,
     "blk": 0
    }
   ]
@@ -42563,18 +42438,32 @@
   "name": "Moussa Cisse",
   "team": "DAL",
   "season": {
-   "games": 7,
-   "min": 6.1,
-   "pts": 1,
-   "fga": 1.3,
-   "fta": 0.6,
-   "tov": 0.4,
-   "reb": 3,
-   "ast": 0.1,
-   "stl": 0.3,
-   "blk": 0.3
+   "games": 8,
+   "min": 8.8,
+   "pts": 1.9,
+   "fga": 1.9,
+   "fta": 0.8,
+   "tov": 0.5,
+   "reb": 4.1,
+   "ast": 0.3,
+   "stl": 0.6,
+   "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "HOU",
+    "home": false,
+    "min": 27,
+    "pts": 8,
+    "fga": 6,
+    "fta": 2,
+    "tov": 1,
+    "reb": 12,
+    "ast": 1,
+    "stl": 3,
+    "blk": 1
+   },
    {
     "date": "2026-12-26",
     "opp": "PHX",
@@ -42680,14 +42569,14 @@
   "name": "Moussa Diabate",
   "team": "CHA",
   "season": {
-   "games": 11,
-   "min": 27.8,
+   "games": 10,
+   "min": 27.5,
    "pts": 10,
-   "fga": 6.4,
-   "fta": 3.1,
+   "fga": 6.5,
+   "fta": 3.2,
    "tov": 1.3,
    "reb": 8.7,
-   "ast": 2.3,
+   "ast": 2.2,
    "stl": 0.6,
    "blk": 1.1
   },
@@ -42999,17 +42888,31 @@
   "team": "DAL",
   "season": {
    "games": 10,
-   "min": 19,
-   "pts": 9.3,
-   "fga": 6.3,
-   "fta": 2.6,
-   "tov": 1.2,
-   "reb": 2.3,
+   "min": 19.8,
+   "pts": 10.3,
+   "fga": 6.7,
+   "fta": 2.9,
+   "tov": 1.4,
+   "reb": 2.1,
    "ast": 1.5,
-   "stl": 1.4,
+   "stl": 1.2,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "HOU",
+    "home": false,
+    "min": 27,
+    "pts": 14,
+    "fga": 11,
+    "fta": 5,
+    "tov": 3,
+    "reb": 3,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "MIA",
@@ -43135,20 +43038,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "ORL",
-    "home": true,
-    "min": 19,
-    "pts": 4,
-    "fga": 7,
-    "fta": 2,
-    "tov": 1,
-    "reb": 5,
-    "ast": 2,
-    "stl": 2,
-    "blk": 0
    }
   ]
  },
@@ -43158,17 +43047,31 @@
   "team": "MIL",
   "season": {
    "games": 9,
-   "min": 21.8,
-   "pts": 9.4,
-   "fga": 6.1,
-   "fta": 3.6,
+   "min": 23.8,
+   "pts": 10.7,
+   "fga": 6.8,
+   "fta": 3.8,
    "tov": 0.8,
-   "reb": 2.9,
-   "ast": 0.9,
-   "stl": 0.4,
+   "reb": 3.1,
+   "ast": 1,
+   "stl": 0.3,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "PHI",
+    "home": true,
+    "min": 28,
+    "pts": 11,
+    "fga": 10,
+    "fta": 2,
+    "tov": 1,
+    "reb": 3,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "ATL",
@@ -43280,20 +43183,6 @@
     "ast": 1,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "NY",
-    "home": true,
-    "min": 10,
-    "pts": 0,
-    "fga": 4,
-    "fta": 0,
-    "tov": 1,
-    "reb": 1,
-    "ast": 0,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -43303,17 +43192,31 @@
   "team": "TOR",
   "season": {
    "games": 10,
-   "min": 9.5,
-   "pts": 3.7,
-   "fga": 3.3,
-   "fta": 0,
+   "min": 10.5,
+   "pts": 4.2,
+   "fga": 3.8,
+   "fta": 0.2,
    "tov": 0.6,
-   "reb": 1.9,
-   "ast": 0.4,
+   "reb": 2.4,
+   "ast": 0.8,
    "stl": 0.3,
-   "blk": 0.8
+   "blk": 1.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 19,
+    "pts": 5,
+    "fga": 5,
+    "fta": 2,
+    "tov": 2,
+    "reb": 5,
+    "ast": 4,
+    "stl": 0,
+    "blk": 5
+   },
    {
     "date": "2026-12-30",
     "opp": "WSH",
@@ -43439,20 +43342,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SA",
-    "home": false,
-    "min": 9,
-    "pts": 0,
-    "fga": 0,
-    "fta": 0,
-    "tov": 2,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -43461,14 +43350,14 @@
   "name": "Naz Reid",
   "team": "CHA",
   "season": {
-   "games": 13,
-   "min": 35.5,
-   "pts": 17.1,
-   "fga": 14.2,
-   "fta": 3.5,
-   "tov": 3.5,
-   "reb": 9.4,
-   "ast": 3,
+   "games": 12,
+   "min": 35.8,
+   "pts": 17.8,
+   "fga": 14.4,
+   "fta": 3.4,
+   "tov": 3.4,
+   "reb": 9.9,
+   "ast": 3.2,
    "stl": 1.1,
    "blk": 1
   },
@@ -43621,17 +43510,31 @@
   "team": "BOS",
   "season": {
    "games": 11,
-   "min": 23.4,
-   "pts": 12.1,
-   "fga": 8.3,
+   "min": 22.9,
+   "pts": 11.4,
+   "fga": 8.1,
    "fta": 2.1,
-   "tov": 1.6,
+   "tov": 1.5,
    "reb": 7.5,
    "ast": 2.5,
    "stl": 0.5,
-   "blk": 1.1
+   "blk": 1.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 19,
+    "pts": 4,
+    "fga": 5,
+    "fta": 2,
+    "tov": 1,
+    "reb": 5,
+    "ast": 1,
+    "stl": 1,
+    "blk": 2
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -43757,20 +43660,6 @@
     "ast": 3,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-05",
-    "opp": "DET",
-    "home": false,
-    "min": 19,
-    "pts": 10,
-    "fga": 7,
-    "fta": 1,
-    "tov": 3,
-    "reb": 6,
-    "ast": 2,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -44116,14 +44005,14 @@
   "name": "Nickeil Alexander-Walker",
   "team": "ATL",
   "season": {
-   "games": 13,
+   "games": 12,
    "min": 32.4,
-   "pts": 20.4,
-   "fga": 16.8,
-   "fta": 6,
-   "tov": 1.7,
-   "reb": 3.4,
-   "ast": 3.7,
+   "pts": 21.3,
+   "fga": 17,
+   "fta": 6.3,
+   "tov": 1.8,
+   "reb": 3.5,
+   "ast": 3.8,
    "stl": 0.9,
    "blk": 1
   },
@@ -44275,16 +44164,16 @@
   "name": "Nikola Jokic",
   "team": "DEN",
   "season": {
-   "games": 13,
-   "min": 33.6,
-   "pts": 22,
-   "fga": 15.5,
+   "games": 12,
+   "min": 33.2,
+   "pts": 22.3,
+   "fga": 15.9,
    "fta": 5.7,
-   "tov": 3.8,
-   "reb": 8.2,
-   "ast": 8.7,
-   "stl": 1.5,
-   "blk": 0.6
+   "tov": 3.6,
+   "reb": 7.8,
+   "ast": 8.5,
+   "stl": 1.6,
+   "blk": 0.5
   },
   "last10": [
    {
@@ -44753,17 +44642,31 @@
   "team": "ORL",
   "season": {
    "games": 14,
-   "min": 20.8,
-   "pts": 7.1,
-   "fga": 6.6,
-   "fta": 1,
-   "tov": 0.5,
-   "reb": 6.6,
-   "ast": 2.1,
+   "min": 21.6,
+   "pts": 7.7,
+   "fga": 6.7,
+   "fta": 1.1,
+   "tov": 0.4,
+   "reb": 6.9,
+   "ast": 2.4,
    "stl": 0.4,
    "blk": 0.5
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 27,
+    "pts": 15,
+    "fga": 10,
+    "fta": 2,
+    "tov": 0,
+    "reb": 6,
+    "ast": 4,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -44889,20 +44792,6 @@
     "ast": 2,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-14",
-    "opp": "PHI",
-    "home": true,
-    "min": 13,
-    "pts": 4,
-    "fga": 4,
-    "fta": 2,
-    "tov": 0,
-    "reb": 5,
-    "ast": 2,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -44911,13 +44800,13 @@
   "name": "Nique Clifford",
   "team": "OKC",
   "season": {
-   "games": 11,
-   "min": 14.4,
-   "pts": 3.8,
-   "fga": 3.2,
-   "fta": 0.5,
+   "games": 10,
+   "min": 14.7,
+   "pts": 4,
+   "fga": 3.1,
+   "fta": 0.6,
    "tov": 0.3,
-   "reb": 2.5,
+   "reb": 2.2,
    "ast": 0.6,
    "stl": 0.3,
    "blk": 0.1
@@ -45229,13 +45118,13 @@
   "name": "Noah Clowney",
   "team": "BKN",
   "season": {
-   "games": 14,
-   "min": 19.7,
-   "pts": 6.5,
-   "fga": 5.6,
-   "fta": 1.8,
-   "tov": 0.3,
-   "reb": 3.3,
+   "games": 13,
+   "min": 19.2,
+   "pts": 6.1,
+   "fga": 5.1,
+   "fta": 1.9,
+   "tov": 0.2,
+   "reb": 3.1,
    "ast": 1.1,
    "stl": 0.3,
    "blk": 0.5
@@ -45636,15 +45525,15 @@
   "name": "Obi Toppin",
   "team": "IND",
   "season": {
-   "games": 13,
-   "min": 20.2,
-   "pts": 12.1,
-   "fga": 7.5,
-   "fta": 0.9,
-   "tov": 1,
-   "reb": 4,
-   "ast": 2,
-   "stl": 0.6,
+   "games": 12,
+   "min": 20.5,
+   "pts": 12.4,
+   "fga": 7.8,
+   "fta": 1,
+   "tov": 0.9,
+   "reb": 4.2,
+   "ast": 1.9,
+   "stl": 0.7,
    "blk": 0.3
   },
   "last10": [
@@ -45795,16 +45684,16 @@
   "name": "OG Anunoby",
   "team": "NY",
   "season": {
-   "games": 10,
-   "min": 32.8,
-   "pts": 16.2,
-   "fga": 13.1,
-   "fta": 2.6,
+   "games": 9,
+   "min": 32.3,
+   "pts": 15.8,
+   "fga": 13,
+   "fta": 1.8,
    "tov": 1.7,
-   "reb": 6.2,
-   "ast": 2.7,
+   "reb": 5.6,
+   "ast": 2.2,
    "stl": 0.7,
-   "blk": 1
+   "blk": 0.8
   },
   "last10": [
    {
@@ -45932,20 +45821,6 @@
     "ast": 1,
     "stl": 1,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MIL",
-    "home": false,
-    "min": 37,
-    "pts": 20,
-    "fga": 14,
-    "fta": 10,
-    "tov": 2,
-    "reb": 12,
-    "ast": 7,
-    "stl": 1,
-    "blk": 3
    }
   ]
  },
@@ -46085,14 +45960,14 @@
   "name": "Onyeka Okongwu",
   "team": "ATL",
   "season": {
-   "games": 13,
-   "min": 29.6,
-   "pts": 17.2,
-   "fga": 12.6,
-   "fta": 1.9,
-   "tov": 1.5,
-   "reb": 7.4,
-   "ast": 2.8,
+   "games": 12,
+   "min": 29.5,
+   "pts": 17.8,
+   "fga": 13,
+   "fta": 2.1,
+   "tov": 1.6,
+   "reb": 7.8,
+   "ast": 3,
    "stl": 0.6,
    "blk": 1
   },
@@ -46277,16 +46152,16 @@
   "name": "Oso Ighodaro",
   "team": "PHX",
   "season": {
-   "games": 14,
-   "min": 21.1,
+   "games": 13,
+   "min": 21.2,
    "pts": 4.5,
    "fga": 4.1,
-   "fta": 0.4,
+   "fta": 0.5,
    "tov": 1,
-   "reb": 4.5,
-   "ast": 2.1,
+   "reb": 4.7,
+   "ast": 2,
    "stl": 0.8,
-   "blk": 0.6
+   "blk": 0.7
   },
   "last10": [
    {
@@ -46437,17 +46312,31 @@
   "team": "MIL",
   "season": {
    "games": 12,
-   "min": 21.6,
+   "min": 21.7,
    "pts": 6.1,
-   "fga": 6.2,
-   "fta": 1.3,
-   "tov": 1.9,
-   "reb": 3.4,
-   "ast": 4.7,
+   "fga": 6.3,
+   "fta": 0.9,
+   "tov": 2,
+   "reb": 3.5,
+   "ast": 4.6,
    "stl": 0.6,
-   "blk": 0.5
+   "blk": 0.6
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "PHI",
+    "home": true,
+    "min": 24,
+    "pts": 7,
+    "fga": 7,
+    "fta": 0,
+    "tov": 2,
+    "reb": 4,
+    "ast": 3,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-31",
     "opp": "ATL",
@@ -46573,20 +46462,6 @@
     "ast": 5,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "TOR",
-    "home": true,
-    "min": 11,
-    "pts": 4,
-    "fga": 4,
-    "fta": 2,
-    "tov": 1,
-    "reb": 1,
-    "ast": 1,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -46595,16 +46470,16 @@
   "name": "P.J. Washington",
   "team": "DAL",
   "season": {
-   "games": 4,
-   "min": 34.5,
-   "pts": 16.5,
-   "fga": 10.5,
-   "fta": 2.5,
-   "tov": 1.8,
-   "reb": 7,
-   "ast": 0.8,
-   "stl": 1.5,
-   "blk": 0.5
+   "games": 3,
+   "min": 31.3,
+   "pts": 15.7,
+   "fga": 9,
+   "fta": 2,
+   "tov": 2,
+   "reb": 6.7,
+   "ast": 1,
+   "stl": 1,
+   "blk": 0.7
   },
   "last10": [
    {
@@ -46647,20 +46522,6 @@
     "reb": 8,
     "ast": 2,
     "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "ORL",
-    "home": true,
-    "min": 44,
-    "pts": 19,
-    "fga": 15,
-    "fta": 4,
-    "tov": 1,
-    "reb": 8,
-    "ast": 0,
-    "stl": 3,
     "blk": 0
    }
   ]
@@ -46815,16 +46676,16 @@
   "name": "Pascal Siakam",
   "team": "IND",
   "season": {
-   "games": 12,
-   "min": 30.3,
-   "pts": 19.8,
-   "fga": 15.1,
-   "fta": 4.2,
-   "tov": 1.3,
-   "reb": 4.4,
-   "ast": 3.1,
-   "stl": 0.4,
-   "blk": 0.8
+   "games": 11,
+   "min": 30.1,
+   "pts": 19.5,
+   "fga": 14.8,
+   "fta": 4.4,
+   "tov": 1.5,
+   "reb": 4.1,
+   "ast": 3.2,
+   "stl": 0.5,
+   "blk": 0.7
   },
   "last10": [
    {
@@ -46974,15 +46835,15 @@
   "name": "Pat Spencer",
   "team": "PHX",
   "season": {
-   "games": 6,
-   "min": 3.2,
-   "pts": 1.2,
-   "fga": 1,
+   "games": 5,
+   "min": 3.4,
+   "pts": 1.4,
+   "fga": 1.2,
    "fta": 0.2,
    "tov": 0.2,
-   "reb": 0.3,
-   "ast": 0.3,
-   "stl": 0.5,
+   "reb": 0.4,
+   "ast": 0.4,
+   "stl": 0.6,
    "blk": 0
   },
   "last10": [
@@ -47049,20 +46910,6 @@
     "min": 1,
     "pts": 0,
     "fga": 1,
-    "fta": 0,
-    "tov": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "SAC",
-    "home": true,
-    "min": 2,
-    "pts": 0,
-    "fga": 0,
     "fta": 0,
     "tov": 0,
     "reb": 0,
@@ -47237,17 +47084,31 @@
   "team": "BOS",
   "season": {
    "games": 11,
-   "min": 32.1,
-   "pts": 18.5,
-   "fga": 15.3,
-   "fta": 1.8,
+   "min": 32.3,
+   "pts": 19.5,
+   "fga": 15.1,
+   "fta": 2.5,
    "tov": 2.4,
-   "reb": 4.5,
-   "ast": 3.4,
+   "reb": 5.1,
+   "ast": 3.3,
    "stl": 1.8,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 35,
+    "pts": 33,
+    "fga": 16,
+    "fta": 10,
+    "tov": 2,
+    "reb": 8,
+    "ast": 4,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -47373,20 +47234,6 @@
     "ast": 3,
     "stl": 3,
     "blk": 0
-   },
-   {
-    "date": "2026-12-05",
-    "opp": "DET",
-    "home": false,
-    "min": 34,
-    "pts": 16,
-    "fga": 12,
-    "fta": 7,
-    "tov": 3,
-    "reb": 10,
-    "ast": 3,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -47396,17 +47243,31 @@
   "team": "DET",
   "season": {
    "games": 8,
-   "min": 20.1,
-   "pts": 7.8,
-   "fga": 7.8,
-   "fta": 1,
+   "min": 17.8,
+   "pts": 6.9,
+   "fga": 6.9,
+   "fta": 0.8,
    "tov": 0.6,
-   "reb": 6.1,
+   "reb": 5.4,
    "ast": 1.5,
-   "stl": 1.8,
-   "blk": 1.4
+   "stl": 1.3,
+   "blk": 1.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 6,
+    "pts": 2,
+    "fga": 2,
+    "fta": 0,
+    "tov": 0,
+    "reb": 1,
+    "ast": 1,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -47504,20 +47365,6 @@
     "ast": 2,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "MEM",
-    "home": true,
-    "min": 25,
-    "pts": 9,
-    "fga": 9,
-    "fta": 2,
-    "tov": 0,
-    "reb": 7,
-    "ast": 1,
-    "stl": 4,
-    "blk": 2
    }
   ]
  },
@@ -47527,17 +47374,31 @@
   "team": "BOS",
   "season": {
    "games": 10,
-   "min": 30.7,
-   "pts": 17.9,
-   "fga": 14.8,
-   "fta": 1.3,
+   "min": 31.2,
+   "pts": 17.3,
+   "fga": 15,
+   "fta": 1.1,
    "tov": 1.8,
-   "reb": 2.5,
-   "ast": 4.2,
+   "reb": 2.6,
+   "ast": 4.3,
    "stl": 0.9,
-   "blk": 0.1
+   "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 31,
+    "pts": 10,
+    "fga": 11,
+    "fta": 0,
+    "tov": 2,
+    "reb": 4,
+    "ast": 6,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -47662,20 +47523,6 @@
     "reb": 1,
     "ast": 5,
     "stl": 1,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "CHA",
-    "home": true,
-    "min": 26,
-    "pts": 16,
-    "fga": 9,
-    "fta": 2,
-    "tov": 2,
-    "reb": 3,
-    "ast": 5,
-    "stl": 0,
     "blk": 0
    }
   ]
@@ -47845,17 +47692,31 @@
   "team": "MIL",
   "season": {
    "games": 13,
-   "min": 21.3,
-   "pts": 5.5,
+   "min": 20.6,
+   "pts": 5,
    "fga": 4.3,
    "fta": 0.5,
-   "tov": 0.9,
-   "reb": 2.7,
-   "ast": 1.3,
+   "tov": 0.8,
+   "reb": 2.4,
+   "ast": 1.2,
    "stl": 0.4,
    "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "PHI",
+    "home": true,
+    "min": 9,
+    "pts": 2,
+    "fga": 3,
+    "fta": 0,
+    "tov": 0,
+    "reb": 1,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "ATL",
@@ -47981,20 +47842,6 @@
     "ast": 2,
     "stl": 2,
     "blk": 0
-   },
-   {
-    "date": "2026-12-12",
-    "opp": "MEM",
-    "home": false,
-    "min": 29,
-    "pts": 12,
-    "fga": 6,
-    "fta": 0,
-    "tov": 0,
-    "reb": 3,
-    "ast": 3,
-    "stl": 2,
-    "blk": 1
    }
   ]
  },
@@ -48162,15 +48009,15 @@
   "name": "Precious Achiuwa",
   "team": "SAC",
   "season": {
-   "games": 12,
-   "min": 25.9,
-   "pts": 9.1,
-   "fga": 7.8,
-   "fta": 2.8,
-   "tov": 1.4,
-   "reb": 5.7,
-   "ast": 1,
-   "stl": 0.8,
+   "games": 11,
+   "min": 27.6,
+   "pts": 9.7,
+   "fga": 8.5,
+   "fta": 2.9,
+   "tov": 1.5,
+   "reb": 6,
+   "ast": 1.1,
+   "stl": 0.9,
    "blk": 0.7
   },
   "last10": [
@@ -48354,15 +48201,15 @@
   "name": "Quentin Grimes",
   "team": "LAL",
   "season": {
-   "games": 13,
-   "min": 31,
-   "pts": 15.4,
+   "games": 12,
+   "min": 30.9,
+   "pts": 15.5,
    "fga": 9.8,
-   "fta": 4.2,
-   "tov": 2.2,
-   "reb": 3.1,
+   "fta": 4.4,
+   "tov": 2.3,
+   "reb": 3.2,
    "ast": 3.3,
-   "stl": 0.6,
+   "stl": 0.7,
    "blk": 0.2
   },
   "last10": [
@@ -48509,39 +48356,6 @@
   ]
  },
  {
-  "id": 134,
-  "name": "Quenton Jackson",
-  "team": "IND",
-  "season": {
-   "games": 1,
-   "min": 14,
-   "pts": 13,
-   "fga": 5,
-   "fta": 6,
-   "tov": 0,
-   "reb": 1,
-   "ast": 3,
-   "stl": 3,
-   "blk": 0
-  },
-  "last10": [
-   {
-    "date": "2026-12-02",
-    "opp": "ATL",
-    "home": false,
-    "min": 14,
-    "pts": 13,
-    "fga": 5,
-    "fta": 6,
-    "tov": 0,
-    "reb": 1,
-    "ast": 3,
-    "stl": 3,
-    "blk": 0
-   }
-  ]
- },
- {
   "id": 299,
   "name": "Quinten Post",
   "team": "MEM",
@@ -48640,9 +48454,9 @@
   "name": "Rasheer Fleming",
   "team": "PHX",
   "season": {
-   "games": 14,
-   "min": 7.4,
-   "pts": 2.1,
+   "games": 13,
+   "min": 7.8,
+   "pts": 2.2,
    "fga": 2,
    "fta": 0.2,
    "tov": 0.4,
@@ -48800,17 +48614,31 @@
   "team": "PHI",
   "season": {
    "games": 2,
-   "min": 4.5,
+   "min": 4,
    "pts": 1,
-   "fga": 1,
+   "fga": 0.5,
    "fta": 0,
    "tov": 0,
-   "reb": 2,
-   "ast": 1,
+   "reb": 0.5,
+   "ast": 0.5,
    "stl": 0.5,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "MIL",
+    "home": false,
+    "min": 3,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-23",
     "opp": "HOU",
@@ -48823,20 +48651,6 @@
     "reb": 1,
     "ast": 1,
     "stl": 1,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DEN",
-    "home": true,
-    "min": 4,
-    "pts": 0,
-    "fga": 1,
-    "fta": 0,
-    "tov": 0,
-    "reb": 3,
-    "ast": 1,
-    "stl": 0,
     "blk": 0
    }
   ]
@@ -48949,18 +48763,32 @@
   "name": "Reed Sheppard",
   "team": "HOU",
   "season": {
-   "games": 11,
-   "min": 20.3,
-   "pts": 9.8,
-   "fga": 8,
-   "fta": 1.1,
-   "tov": 0.8,
-   "reb": 1.5,
-   "ast": 2.1,
-   "stl": 1.8,
+   "games": 12,
+   "min": 19.6,
+   "pts": 9.4,
+   "fga": 7.8,
+   "fta": 1,
+   "tov": 0.9,
+   "reb": 1.4,
+   "ast": 2,
+   "stl": 1.7,
    "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DAL",
+    "home": true,
+    "min": 12,
+    "pts": 5,
+    "fga": 6,
+    "fta": 0,
+    "tov": 2,
+    "reb": 0,
+    "ast": 1,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "GS",
@@ -49086,20 +48914,6 @@
     "ast": 2,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "LAC",
-    "home": false,
-    "min": 18,
-    "pts": 14,
-    "fga": 9,
-    "fta": 0,
-    "tov": 1,
-    "reb": 2,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -49108,18 +48922,32 @@
   "name": "RJ Barrett",
   "team": "TOR",
   "season": {
-   "games": 10,
-   "min": 33.2,
-   "pts": 20.3,
+   "games": 11,
+   "min": 32.5,
+   "pts": 20.7,
    "fga": 16.4,
-   "fta": 6,
-   "tov": 3.3,
+   "fta": 6.3,
+   "tov": 3,
    "reb": 5.2,
-   "ast": 4.2,
-   "stl": 0.6,
+   "ast": 4.3,
+   "stl": 0.5,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "LAC",
+    "home": true,
+    "min": 26,
+    "pts": 25,
+    "fga": 16,
+    "fta": 9,
+    "tov": 0,
+    "reb": 5,
+    "ast": 5,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "WSH",
@@ -49244,20 +49072,6 @@
     "reb": 2,
     "ast": 5,
     "stl": 1,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "MIL",
-    "home": false,
-    "min": 23,
-    "pts": 17,
-    "fga": 13,
-    "fta": 4,
-    "tov": 1,
-    "reb": 3,
-    "ast": 3,
-    "stl": 0,
     "blk": 0
    }
   ]
@@ -49459,18 +49273,32 @@
   "name": "Ron Harper Jr.",
   "team": "BOS",
   "season": {
-   "games": 7,
-   "min": 10.1,
-   "pts": 3.3,
+   "games": 8,
+   "min": 9.5,
+   "pts": 3.5,
    "fga": 2.3,
    "fta": 0,
    "tov": 0,
-   "reb": 1,
-   "ast": 0.6,
+   "reb": 0.9,
+   "ast": 0.5,
    "stl": 0.4,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 5,
+    "pts": 5,
+    "fga": 2,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -49577,17 +49405,31 @@
   "team": "DET",
   "season": {
    "games": 13,
-   "min": 17.5,
-   "pts": 9.3,
-   "fga": 6.1,
-   "fta": 3,
+   "min": 17.9,
+   "pts": 9.7,
+   "fga": 6.4,
+   "fta": 3.2,
    "tov": 0.8,
    "reb": 3.3,
-   "ast": 1.2,
-   "stl": 0.9,
-   "blk": 0.5
+   "ast": 1.5,
+   "stl": 1,
+   "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 19,
+    "pts": 11,
+    "fga": 8,
+    "fta": 2,
+    "tov": 1,
+    "reb": 3,
+    "ast": 6,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -49711,20 +49553,6 @@
     "tov": 0,
     "reb": 3,
     "ast": 0,
-    "stl": 1,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-13",
-    "opp": "IND",
-    "home": false,
-    "min": 19,
-    "pts": 5,
-    "fga": 2,
-    "fta": 4,
-    "tov": 1,
-    "reb": 5,
-    "ast": 2,
     "stl": 1,
     "blk": 0
    }
@@ -50231,15 +50059,15 @@
   "name": "Ryan Dunn",
   "team": "PHX",
   "season": {
-   "games": 14,
-   "min": 20.1,
-   "pts": 5.2,
-   "fga": 4.1,
+   "games": 13,
+   "min": 20.8,
+   "pts": 4.8,
+   "fga": 3.9,
    "fta": 0.4,
-   "tov": 0.6,
-   "reb": 4.7,
-   "ast": 1.1,
-   "stl": 1.1,
+   "tov": 0.5,
+   "reb": 4.5,
+   "ast": 1.2,
+   "stl": 1,
    "blk": 0.2
   },
   "last10": [
@@ -50390,14 +50218,14 @@
   "name": "Ryan Kalkbrenner",
   "team": "CHA",
   "season": {
-   "games": 14,
-   "min": 19.3,
+   "games": 13,
+   "min": 19.5,
    "pts": 4.9,
-   "fga": 3.1,
-   "fta": 0.9,
+   "fga": 3.2,
+   "fta": 1,
    "tov": 0.9,
-   "reb": 5.4,
-   "ast": 1.9,
+   "reb": 5.5,
+   "ast": 1.8,
    "stl": 0.2,
    "blk": 1.2
   },
@@ -50549,15 +50377,15 @@
   "name": "Ryan Nembhard",
   "team": "DEN",
   "season": {
-   "games": 11,
-   "min": 10.2,
-   "pts": 3.4,
-   "fga": 3,
-   "fta": 1,
-   "tov": 0.5,
+   "games": 10,
+   "min": 9.7,
+   "pts": 3.3,
+   "fga": 2.5,
+   "fta": 1.1,
+   "tov": 0.6,
    "reb": 0.8,
    "ast": 2,
-   "stl": 0.5,
+   "stl": 0.6,
    "blk": 0
   },
   "last10": [
@@ -50708,16 +50536,16 @@
   "name": "Ryan Rollins",
   "team": "MIL",
   "season": {
-   "games": 11,
-   "min": 28.3,
-   "pts": 14.9,
-   "fga": 13.4,
-   "fta": 1.5,
-   "tov": 2.5,
-   "reb": 3.4,
-   "ast": 4.5,
-   "stl": 1.5,
-   "blk": 0.3
+   "games": 10,
+   "min": 27.8,
+   "pts": 15.1,
+   "fga": 13.2,
+   "fta": 1.6,
+   "tov": 2.3,
+   "reb": 3.7,
+   "ast": 4.4,
+   "stl": 1.6,
+   "blk": 0.2
   },
   "last10": [
    {
@@ -50867,15 +50695,15 @@
   "name": "Saddiq Bey",
   "team": "NO",
   "season": {
-   "games": 13,
-   "min": 25.4,
-   "pts": 12.6,
-   "fga": 9.8,
+   "games": 12,
+   "min": 24.8,
+   "pts": 12,
+   "fga": 9.4,
    "fta": 1.8,
-   "tov": 0.6,
-   "reb": 4.2,
-   "ast": 1.7,
-   "stl": 1.5,
+   "tov": 0.7,
+   "reb": 4.3,
+   "ast": 1.6,
+   "stl": 1.4,
    "blk": 0.3
   },
   "last10": [
@@ -51027,17 +50855,31 @@
   "team": "BOS",
   "season": {
    "games": 13,
-   "min": 19.2,
-   "pts": 7,
-   "fga": 6,
+   "min": 19.5,
+   "pts": 6.3,
+   "fga": 5.8,
    "fta": 0.2,
    "tov": 0.5,
    "reb": 2.1,
-   "ast": 1.4,
-   "stl": 0.8,
-   "blk": 0.2
+   "ast": 1.5,
+   "stl": 0.6,
+   "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "UTAH",
+    "home": false,
+    "min": 24,
+    "pts": 0,
+    "fga": 6,
+    "fta": 0,
+    "tov": 0,
+    "reb": 1,
+    "ast": 3,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "CHI",
@@ -51163,20 +51005,6 @@
     "ast": 3,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-11",
-    "opp": "SA",
-    "home": true,
-    "min": 13,
-    "pts": 2,
-    "fga": 6,
-    "fta": 0,
-    "tov": 1,
-    "reb": 3,
-    "ast": 0,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -51344,16 +51172,16 @@
   "name": "Sandro Mamukelashvili",
   "team": "LAL",
   "season": {
-   "games": 13,
+   "games": 12,
    "min": 15.8,
-   "pts": 5.9,
+   "pts": 5.8,
    "fga": 5.3,
    "fta": 0.8,
-   "tov": 0.5,
-   "reb": 3.1,
+   "tov": 0.6,
+   "reb": 3.2,
    "ast": 1.2,
-   "stl": 0.4,
-   "blk": 0.5
+   "stl": 0.3,
+   "blk": 0.3
   },
   "last10": [
    {
@@ -51504,17 +51332,31 @@
   "team": "DAL",
   "season": {
    "games": 11,
-   "min": 22.7,
-   "pts": 9.8,
-   "fga": 7,
-   "fta": 1.3,
-   "tov": 1.1,
-   "reb": 4.5,
-   "ast": 2.3,
-   "stl": 0.6,
+   "min": 25.6,
+   "pts": 11.9,
+   "fga": 8.2,
+   "fta": 1.5,
+   "tov": 1.2,
+   "reb": 5.1,
+   "ast": 2.7,
+   "stl": 0.7,
    "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "HOU",
+    "home": false,
+    "min": 34,
+    "pts": 23,
+    "fga": 13,
+    "fta": 3,
+    "tov": 1,
+    "reb": 7,
+    "ast": 5,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "MIA",
@@ -51639,20 +51481,6 @@
     "reb": 3,
     "ast": 1,
     "stl": 2,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-04",
-    "opp": "SA",
-    "home": true,
-    "min": 32,
-    "pts": 5,
-    "fga": 4,
-    "fta": 0,
-    "tov": 0,
-    "reb": 11,
-    "ast": 3,
-    "stl": 0,
     "blk": 0
    }
   ]
@@ -52102,18 +51930,32 @@
   "name": "Sergio de Larrea",
   "team": "DAL",
   "season": {
-   "games": 3,
-   "min": 9,
-   "pts": 2.3,
-   "fga": 1.7,
-   "fta": 1,
-   "tov": 0.7,
+   "games": 4,
+   "min": 12.3,
+   "pts": 4.8,
+   "fga": 3.8,
+   "fta": 2,
+   "tov": 1,
    "reb": 2,
-   "ast": 1.7,
-   "stl": 0,
-   "blk": 0
+   "ast": 2,
+   "stl": 0.3,
+   "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "HOU",
+    "home": false,
+    "min": 22,
+    "pts": 12,
+    "fga": 10,
+    "fta": 5,
+    "tov": 2,
+    "reb": 2,
+    "ast": 3,
+    "stl": 1,
+    "blk": 1
+   },
    {
     "date": "2026-12-29",
     "opp": "MIA",
@@ -52163,16 +52005,16 @@
   "name": "Shai Gilgeous-Alexander",
   "team": "OKC",
   "season": {
-   "games": 12,
-   "min": 35.6,
-   "pts": 30.3,
-   "fga": 22.8,
-   "fta": 8.7,
-   "tov": 2,
-   "reb": 4.1,
-   "ast": 6.1,
-   "stl": 1.7,
-   "blk": 1.1
+   "games": 11,
+   "min": 35.5,
+   "pts": 30,
+   "fga": 22.6,
+   "fta": 8.3,
+   "tov": 2.2,
+   "reb": 3.8,
+   "ast": 5.9,
+   "stl": 1.5,
+   "blk": 1.2
   },
   "last10": [
    {
@@ -52584,15 +52426,15 @@
   "name": "Sion James",
   "team": "CHA",
   "season": {
-   "games": 12,
+   "games": 11,
    "min": 13.1,
-   "pts": 4.7,
-   "fga": 3.6,
-   "fta": 0.8,
+   "pts": 4.5,
+   "fga": 3.5,
+   "fta": 0.9,
    "tov": 0.5,
-   "reb": 2.4,
-   "ast": 0.7,
-   "stl": 0.3,
+   "reb": 2.1,
+   "ast": 0.6,
+   "stl": 0.4,
    "blk": 0.2
   },
   "last10": [
@@ -53094,18 +52936,32 @@
   "name": "Steven Adams",
   "team": "HOU",
   "season": {
-   "games": 7,
-   "min": 11.9,
-   "pts": 3.1,
-   "fga": 1.7,
-   "fta": 2.3,
-   "tov": 1,
-   "reb": 5,
+   "games": 8,
+   "min": 11.6,
+   "pts": 3.3,
+   "fga": 2,
+   "fta": 2,
+   "tov": 0.9,
+   "reb": 5.1,
    "ast": 0.4,
-   "stl": 0.3,
+   "stl": 0.4,
    "blk": 0.3
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DAL",
+    "home": true,
+    "min": 10,
+    "pts": 4,
+    "fga": 4,
+    "fta": 0,
+    "tov": 0,
+    "reb": 6,
+    "ast": 0,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "LAL",
@@ -53211,18 +53067,32 @@
   "name": "Svi Mykhailiuk",
   "team": "UTAH",
   "season": {
-   "games": 9,
-   "min": 22.4,
-   "pts": 8,
-   "fga": 5.4,
-   "fta": 0.9,
-   "tov": 0.3,
-   "reb": 1.7,
-   "ast": 1.7,
-   "stl": 0.4,
+   "games": 10,
+   "min": 23.1,
+   "pts": 8.6,
+   "fga": 6.1,
+   "fta": 1,
+   "tov": 0.5,
+   "reb": 1.9,
+   "ast": 1.9,
+   "stl": 0.5,
    "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "BOS",
+    "home": true,
+    "min": 29,
+    "pts": 14,
+    "fga": 12,
+    "fta": 2,
+    "tov": 2,
+    "reb": 4,
+    "ast": 4,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NY",
@@ -53515,16 +53385,16 @@
   "name": "Tacko Fall",
   "team": "PHI",
   "season": {
-   "games": 6,
-   "min": 6.7,
-   "pts": 3.3,
-   "fga": 1.5,
-   "fta": 1,
-   "tov": 0.7,
-   "reb": 2,
-   "ast": 0.2,
+   "games": 5,
+   "min": 5.2,
+   "pts": 2.4,
+   "fga": 0.8,
+   "fta": 1.2,
+   "tov": 0.6,
+   "reb": 1.6,
+   "ast": 0,
    "stl": 0,
-   "blk": 0.8
+   "blk": 0.4
   },
   "last10": [
    {
@@ -53596,20 +53466,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DEN",
-    "home": true,
-    "min": 14,
-    "pts": 8,
-    "fga": 5,
-    "fta": 0,
-    "tov": 1,
-    "reb": 4,
-    "ast": 1,
-    "stl": 0,
-    "blk": 3
    }
   ]
  },
@@ -53618,18 +53474,32 @@
   "name": "Tari Eason",
   "team": "HOU",
   "season": {
-   "games": 9,
-   "min": 25.4,
-   "pts": 12.3,
-   "fga": 7.9,
-   "fta": 1.1,
-   "tov": 1.8,
+   "games": 10,
+   "min": 25.6,
+   "pts": 12.6,
+   "fga": 8,
+   "fta": 1.3,
+   "tov": 1.7,
    "reb": 5.8,
-   "ast": 1.4,
-   "stl": 1.6,
-   "blk": 1.3
+   "ast": 1.5,
+   "stl": 1.4,
+   "blk": 1.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DAL",
+    "home": true,
+    "min": 27,
+    "pts": 15,
+    "fga": 9,
+    "fta": 3,
+    "tov": 1,
+    "reb": 6,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-27",
     "opp": "OKC",
@@ -53759,22 +53629,69 @@
   ]
  },
  {
+  "id": 594,
+  "name": "Tarik Biberovic",
+  "team": "DAL",
+  "season": {
+   "games": 1,
+   "min": 3,
+   "pts": 0,
+   "fga": 0,
+   "fta": 0,
+   "tov": 0,
+   "reb": 1,
+   "ast": 0,
+   "stl": 0,
+   "blk": 0
+  },
+  "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "HOU",
+    "home": false,
+    "min": 3,
+    "pts": 0,
+    "fga": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 1,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ {
   "id": 388,
   "name": "Tarris Reed Jr.",
   "team": "SA",
   "season": {
-   "games": 11,
-   "min": 10.4,
+   "games": 12,
+   "min": 10.1,
    "pts": 2.7,
-   "fga": 2.4,
-   "fta": 0.5,
+   "fga": 2.5,
+   "fta": 0.4,
    "tov": 0.7,
    "reb": 3.8,
-   "ast": 0.4,
+   "ast": 0.3,
    "stl": 0.3,
-   "blk": 0.5
+   "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 7,
+    "pts": 2,
+    "fga": 4,
+    "fta": 0,
+    "tov": 0,
+    "reb": 4,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CHA",
@@ -53900,20 +53817,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-11",
-    "opp": "BOS",
-    "home": false,
-    "min": 9,
-    "pts": 0,
-    "fga": 0,
-    "fta": 0,
-    "tov": 2,
-    "reb": 2,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -53922,13 +53825,13 @@
   "name": "Taylor Hendricks",
   "team": "MEM",
   "season": {
-   "games": 13,
-   "min": 17.9,
-   "pts": 8.8,
-   "fga": 6.8,
-   "fta": 2.2,
-   "tov": 0.5,
-   "reb": 3.4,
+   "games": 12,
+   "min": 17.6,
+   "pts": 8.6,
+   "fga": 6.7,
+   "fta": 2,
+   "tov": 0.4,
+   "reb": 3.3,
    "ast": 0.4,
    "stl": 0.3,
    "blk": 0.4
@@ -54184,15 +54087,15 @@
   "name": "Terrence Shannon Jr.",
   "team": "MIN",
   "season": {
-   "games": 4,
-   "min": 28.5,
-   "pts": 17,
-   "fga": 9.8,
-   "fta": 6.8,
-   "tov": 2.5,
-   "reb": 1.3,
-   "ast": 2.5,
-   "stl": 0.8,
+   "games": 3,
+   "min": 28,
+   "pts": 15.7,
+   "fga": 10.7,
+   "fta": 6,
+   "tov": 3,
+   "reb": 1,
+   "ast": 3,
+   "stl": 1,
    "blk": 0
   },
   "last10": [
@@ -54236,20 +54139,6 @@
     "reb": 2,
     "ast": 5,
     "stl": 3,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "LAC",
-    "home": false,
-    "min": 30,
-    "pts": 21,
-    "fga": 7,
-    "fta": 9,
-    "tov": 1,
-    "reb": 2,
-    "ast": 1,
-    "stl": 0,
     "blk": 0
    }
   ]
@@ -54418,15 +54307,15 @@
   "name": "Tidjane Salaun",
   "team": "CHA",
   "season": {
-   "games": 12,
-   "min": 13.2,
-   "pts": 6.4,
-   "fga": 3.2,
-   "fta": 0.8,
+   "games": 11,
+   "min": 13.4,
+   "pts": 6.5,
+   "fga": 3.1,
+   "fta": 0.7,
    "tov": 0.4,
-   "reb": 3,
-   "ast": 0.7,
-   "stl": 0.4,
+   "reb": 3.2,
+   "ast": 0.6,
+   "stl": 0.5,
    "blk": 0.5
   },
   "last10": [
@@ -54699,18 +54588,32 @@
   "name": "Tobias Harris",
   "team": "SA",
   "season": {
-   "games": 9,
-   "min": 22.8,
-   "pts": 10.2,
-   "fga": 7.9,
-   "fta": 1.4,
+   "games": 10,
+   "min": 22.3,
+   "pts": 11,
+   "fga": 8.3,
+   "fta": 1.5,
    "tov": 1.1,
-   "reb": 6.6,
+   "reb": 6.1,
    "ast": 1.7,
    "stl": 1,
    "blk": 0.4
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 18,
+    "pts": 18,
+    "fga": 12,
+    "fta": 2,
+    "tov": 1,
+    "reb": 2,
+    "ast": 2,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "CHA",
@@ -54844,18 +54747,32 @@
   "name": "Tolu Smith",
   "team": "DET",
   "season": {
-   "games": 9,
-   "min": 17,
+   "games": 10,
+   "min": 17.6,
    "pts": 4.7,
-   "fga": 2.8,
+   "fga": 3,
    "fta": 2.3,
-   "tov": 0.8,
-   "reb": 5.8,
-   "ast": 1.2,
-   "stl": 0.1,
-   "blk": 0.6
+   "tov": 0.7,
+   "reb": 6,
+   "ast": 1.1,
+   "stl": 0.2,
+   "blk": 0.5
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "ORL",
+    "home": true,
+    "min": 23,
+    "pts": 5,
+    "fga": 5,
+    "fta": 2,
+    "tov": 0,
+    "reb": 8,
+    "ast": 0,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "NO",
@@ -55148,18 +55065,32 @@
   "name": "Trae Young",
   "team": "WSH",
   "season": {
-   "games": 13,
+   "games": 14,
    "min": 33.5,
-   "pts": 17.1,
-   "fga": 12.7,
-   "fta": 5.2,
-   "tov": 2.8,
+   "pts": 16.9,
+   "fga": 12.9,
+   "fta": 5,
+   "tov": 2.9,
    "reb": 2.9,
-   "ast": 9.5,
-   "stl": 0.8,
+   "ast": 9.4,
+   "stl": 0.9,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "SA",
+    "home": true,
+    "min": 33,
+    "pts": 14,
+    "fga": 15,
+    "fta": 3,
+    "tov": 4,
+    "reb": 3,
+    "ast": 8,
+    "stl": 2,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "TOR",
@@ -55285,53 +55216,6 @@
     "ast": 6,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-12",
-    "opp": "CHA",
-    "home": true,
-    "min": 34,
-    "pts": 16,
-    "fga": 16,
-    "fta": 2,
-    "tov": 2,
-    "reb": 1,
-    "ast": 4,
-    "stl": 0,
-    "blk": 1
-   }
-  ]
- },
- {
-  "id": 143,
-  "name": "Trayce Jackson-Davis",
-  "team": "TOR",
-  "season": {
-   "games": 1,
-   "min": 5,
-   "pts": 0,
-   "fga": 2,
-   "fta": 2,
-   "tov": 0,
-   "reb": 3,
-   "ast": 0,
-   "stl": 1,
-   "blk": 0
-  },
-  "last10": [
-   {
-    "date": "2026-12-02",
-    "opp": "SA",
-    "home": false,
-    "min": 5,
-    "pts": 0,
-    "fga": 2,
-    "fta": 2,
-    "tov": 0,
-    "reb": 3,
-    "ast": 0,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -55373,18 +55257,32 @@
   "name": "Tre Johnson",
   "team": "WSH",
   "season": {
-   "games": 12,
-   "min": 18.8,
-   "pts": 9.2,
-   "fga": 8.3,
+   "games": 13,
+   "min": 19.5,
+   "pts": 10.1,
+   "fga": 8.6,
    "fta": 0.5,
    "tov": 1.1,
    "reb": 1.8,
-   "ast": 1.3,
+   "ast": 1.4,
    "stl": 0.3,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "SA",
+    "home": true,
+    "min": 29,
+    "pts": 21,
+    "fga": 13,
+    "fta": 1,
+    "tov": 1,
+    "reb": 2,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "TOR",
@@ -55508,20 +55406,6 @@
     "tov": 1,
     "reb": 1,
     "ast": 1,
-    "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "IND",
-    "home": true,
-    "min": 20,
-    "pts": 11,
-    "fga": 11,
-    "fta": 0,
-    "tov": 0,
-    "reb": 1,
-    "ast": 0,
     "stl": 0,
     "blk": 0
    }
@@ -55691,18 +55575,32 @@
   "name": "Tre Mann",
   "team": "WSH",
   "season": {
-   "games": 5,
-   "min": 7.8,
-   "pts": 2.4,
-   "fga": 2.2,
-   "fta": 0.4,
-   "tov": 0.4,
-   "reb": 1.4,
-   "ast": 0.8,
+   "games": 6,
+   "min": 10.2,
+   "pts": 2,
+   "fga": 2.8,
+   "fta": 0.3,
+   "tov": 0.3,
+   "reb": 1.3,
+   "ast": 1.2,
    "stl": 0.2,
    "blk": 0
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "SA",
+    "home": true,
+    "min": 22,
+    "pts": 0,
+    "fga": 6,
+    "fta": 0,
+    "tov": 0,
+    "reb": 1,
+    "ast": 3,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-30",
     "opp": "TOR",
@@ -55780,16 +55678,16 @@
   "name": "Trendon Watford",
   "team": "NO",
   "season": {
-   "games": 13,
-   "min": 15.9,
-   "pts": 4,
-   "fga": 2.7,
-   "fta": 1,
-   "tov": 0.8,
-   "reb": 3.1,
+   "games": 12,
+   "min": 15.8,
+   "pts": 4.2,
+   "fga": 2.8,
+   "fta": 1.1,
+   "tov": 0.9,
+   "reb": 3,
    "ast": 0.9,
    "stl": 0.3,
-   "blk": 0.4
+   "blk": 0.3
   },
   "last10": [
    {
@@ -55939,15 +55837,15 @@
   "name": "Trevon Brazile",
   "team": "DEN",
   "season": {
-   "games": 6,
-   "min": 21,
-   "pts": 7.8,
-   "fga": 4.2,
-   "fta": 1.8,
+   "games": 5,
+   "min": 22,
+   "pts": 8.4,
+   "fga": 4.6,
+   "fta": 2.2,
    "tov": 0.2,
-   "reb": 3.8,
-   "ast": 0.3,
-   "stl": 0.7,
+   "reb": 4.2,
+   "ast": 0.4,
+   "stl": 0.8,
    "blk": 0.8
   },
   "last10": [
@@ -56020,20 +55918,6 @@
     "ast": 0,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "PHI",
-    "home": false,
-    "min": 16,
-    "pts": 5,
-    "fga": 2,
-    "fta": 0,
-    "tov": 0,
-    "reb": 2,
-    "ast": 0,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -56042,16 +55926,16 @@
   "name": "Trey Lyles",
   "team": "MIN",
   "season": {
-   "games": 13,
-   "min": 23.1,
-   "pts": 8.5,
-   "fga": 7,
-   "fta": 1.1,
-   "tov": 1.1,
-   "reb": 5.6,
-   "ast": 1.5,
+   "games": 12,
+   "min": 23.3,
+   "pts": 8.8,
+   "fga": 6.9,
+   "fta": 0.8,
+   "tov": 1.2,
+   "reb": 5.8,
+   "ast": 1.6,
    "stl": 0.4,
-   "blk": 0.5
+   "blk": 0.6
   },
   "last10": [
    {
@@ -56201,16 +56085,16 @@
   "name": "Trey Murphy III",
   "team": "BKN",
   "season": {
-   "games": 12,
-   "min": 32.5,
-   "pts": 16.9,
-   "fga": 11.9,
-   "fta": 3.7,
-   "tov": 1.9,
-   "reb": 4.3,
-   "ast": 1.9,
+   "games": 11,
+   "min": 32.3,
+   "pts": 16.5,
+   "fga": 11.5,
+   "fta": 3.3,
+   "tov": 1.6,
+   "reb": 4.2,
+   "ast": 1.8,
    "stl": 1.2,
-   "blk": 0.4
+   "blk": 0.5
   },
   "last10": [
    {
@@ -56361,17 +56245,31 @@
   "team": "ORL",
   "season": {
    "games": 14,
-   "min": 31.6,
-   "pts": 13.4,
-   "fga": 11.2,
+   "min": 31.9,
+   "pts": 12.2,
+   "fga": 11.1,
    "fta": 0.9,
-   "tov": 1.4,
-   "reb": 3.9,
-   "ast": 1.5,
+   "tov": 1.5,
+   "reb": 3.6,
+   "ast": 1.6,
    "stl": 0.7,
    "blk": 0.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 34,
+    "pts": 7,
+    "fga": 8,
+    "fta": 0,
+    "tov": 1,
+    "reb": 3,
+    "ast": 2,
+    "stl": 1,
+    "blk": 1
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -56497,20 +56395,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-14",
-    "opp": "PHI",
-    "home": true,
-    "min": 33,
-    "pts": 17,
-    "fga": 12,
-    "fta": 2,
-    "tov": 4,
-    "reb": 5,
-    "ast": 5,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -56519,15 +56403,15 @@
   "name": "Ty Jerome",
   "team": "MEM",
   "season": {
-   "games": 2,
-   "min": 27.5,
-   "pts": 16,
-   "fga": 15.5,
-   "fta": 1,
-   "tov": 0.5,
-   "reb": 3.5,
-   "ast": 3.5,
-   "stl": 0.5,
+   "games": 1,
+   "min": 27,
+   "pts": 15,
+   "fga": 17,
+   "fta": 0,
+   "tov": 0,
+   "reb": 3,
+   "ast": 3,
+   "stl": 0,
    "blk": 0
   },
   "last10": [
@@ -56543,20 +56427,6 @@
     "reb": 3,
     "ast": 3,
     "stl": 0,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "DET",
-    "home": false,
-    "min": 28,
-    "pts": 17,
-    "fga": 14,
-    "fta": 2,
-    "tov": 1,
-    "reb": 4,
-    "ast": 4,
-    "stl": 1,
     "blk": 0
    }
   ]
@@ -56712,17 +56582,31 @@
   "team": "MIL",
   "season": {
    "games": 9,
-   "min": 32.2,
-   "pts": 16.8,
-   "fga": 16.3,
-   "fta": 1.9,
+   "min": 32.4,
+   "pts": 18.6,
+   "fga": 16.4,
+   "fta": 2,
    "tov": 3,
-   "reb": 4,
-   "ast": 4.6,
+   "reb": 3.9,
+   "ast": 3.9,
    "stl": 0.2,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "PHI",
+    "home": true,
+    "min": 37,
+    "pts": 35,
+    "fga": 19,
+    "fta": 4,
+    "tov": 3,
+    "reb": 4,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-31",
     "opp": "ATL",
@@ -56834,20 +56718,6 @@
     "ast": 3,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "NY",
-    "home": true,
-    "min": 35,
-    "pts": 19,
-    "fga": 18,
-    "fta": 3,
-    "tov": 3,
-    "reb": 5,
-    "ast": 7,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -57143,17 +57013,31 @@
   "team": "PHI",
   "season": {
    "games": 12,
-   "min": 34,
-   "pts": 24.2,
-   "fga": 17.6,
-   "fta": 7.5,
+   "min": 34.2,
+   "pts": 24.3,
+   "fga": 17.3,
+   "fta": 7.3,
    "tov": 1.2,
-   "reb": 4,
-   "ast": 4.8,
-   "stl": 1.6,
-   "blk": 1
+   "reb": 3.4,
+   "ast": 4.6,
+   "stl": 1.4,
+   "blk": 1.1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "MIL",
+    "home": false,
+    "min": 35,
+    "pts": 28,
+    "fga": 14,
+    "fta": 9,
+    "tov": 0,
+    "reb": 4,
+    "ast": 5,
+    "stl": 2,
+    "blk": 1
+   },
    {
     "date": "2026-12-30",
     "opp": "PHX",
@@ -57279,20 +57163,6 @@
     "ast": 2,
     "stl": 3,
     "blk": 1
-   },
-   {
-    "date": "2026-12-10",
-    "opp": "DET",
-    "home": true,
-    "min": 33,
-    "pts": 19,
-    "fga": 15,
-    "fta": 8,
-    "tov": 3,
-    "reb": 4,
-    "ast": 4,
-    "stl": 0,
-    "blk": 2
    }
   ]
  },
@@ -57550,17 +57420,31 @@
   "team": "SA",
   "season": {
    "games": 13,
-   "min": 33.5,
-   "pts": 32.8,
+   "min": 33,
+   "pts": 32.1,
    "fga": 21.8,
-   "fta": 10.3,
-   "tov": 2.7,
-   "reb": 12.6,
-   "ast": 2.5,
+   "fta": 9.9,
+   "tov": 2.8,
+   "reb": 12.5,
+   "ast": 2.2,
    "stl": 1.2,
    "blk": 3.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "WSH",
+    "home": false,
+    "min": 28,
+    "pts": 24,
+    "fga": 19,
+    "fta": 5,
+    "tov": 3,
+    "reb": 10,
+    "ast": 1,
+    "stl": 2,
+    "blk": 2
+   },
    {
     "date": "2026-12-31",
     "opp": "CHA",
@@ -57686,20 +57570,6 @@
     "ast": 8,
     "stl": 3,
     "blk": 3
-   },
-   {
-    "date": "2026-12-11",
-    "opp": "BOS",
-    "home": false,
-    "min": 39,
-    "pts": 30,
-    "fga": 22,
-    "fta": 6,
-    "tov": 1,
-    "reb": 14,
-    "ast": 1,
-    "stl": 1,
-    "blk": 0
    }
   ]
  },
@@ -57708,16 +57578,16 @@
   "name": "VJ Edgecombe",
   "team": "PHI",
   "season": {
-   "games": 12,
-   "min": 33.5,
-   "pts": 12.9,
-   "fga": 11.3,
-   "fta": 1.8,
-   "tov": 1.8,
-   "reb": 4.3,
+   "games": 11,
+   "min": 33.6,
+   "pts": 11.7,
+   "fga": 10.6,
+   "fta": 1.9,
+   "tov": 1.7,
+   "reb": 4.5,
    "ast": 4.1,
    "stl": 1.9,
-   "blk": 0.7
+   "blk": 0.6
   },
   "last10": [
    {
@@ -57867,16 +57737,16 @@
   "name": "Walker Kessler",
   "team": "LAL",
   "season": {
-   "games": 12,
+   "games": 11,
    "min": 32.3,
-   "pts": 9.8,
-   "fga": 6,
+   "pts": 9.6,
+   "fga": 5.7,
    "fta": 3.3,
    "tov": 1.9,
-   "reb": 11.7,
-   "ast": 2.4,
-   "stl": 0.7,
-   "blk": 3
+   "reb": 11.8,
+   "ast": 2.6,
+   "stl": 0.5,
+   "blk": 3.1
   },
   "last10": [
    {
@@ -58027,17 +57897,31 @@
   "team": "DAL",
   "season": {
    "games": 11,
-   "min": 11.7,
-   "pts": 5.5,
-   "fga": 3.6,
-   "fta": 1.5,
+   "min": 12.7,
+   "pts": 6.1,
+   "fga": 4.1,
+   "fta": 1.8,
    "tov": 1.3,
    "reb": 0.6,
-   "ast": 1.8,
-   "stl": 0.2,
+   "ast": 2.5,
+   "stl": 0.3,
    "blk": 0.2
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "HOU",
+    "home": false,
+    "min": 23,
+    "pts": 9,
+    "fga": 8,
+    "fta": 4,
+    "tov": 2,
+    "reb": 2,
+    "ast": 8,
+    "stl": 1,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "MIA",
@@ -58163,20 +58047,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 1
-   },
-   {
-    "date": "2026-12-04",
-    "opp": "SA",
-    "home": true,
-    "min": 5,
-    "pts": 0,
-    "fga": 1,
-    "fta": 0,
-    "tov": 0,
-    "reb": 0,
-    "ast": 1,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -58187,16 +58057,30 @@
   "season": {
    "games": 13,
    "min": 29.5,
-   "pts": 10.5,
-   "fga": 7.8,
+   "pts": 11.5,
+   "fga": 8.2,
    "fta": 2.5,
-   "tov": 1,
-   "reb": 8,
-   "ast": 1.8,
-   "stl": 0.3,
-   "blk": 0.8
+   "tov": 0.9,
+   "reb": 7.8,
+   "ast": 1.9,
+   "stl": 0.2,
+   "blk": 0.9
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "DET",
+    "home": false,
+    "min": 35,
+    "pts": 20,
+    "fga": 12,
+    "fta": 2,
+    "tov": 1,
+    "reb": 6,
+    "ast": 3,
+    "stl": 0,
+    "blk": 2
+   },
    {
     "date": "2026-12-31",
     "opp": "IND",
@@ -58322,20 +58206,6 @@
     "ast": 0,
     "stl": 1,
     "blk": 0
-   },
-   {
-    "date": "2026-12-12",
-    "opp": "PHI",
-    "home": false,
-    "min": 31,
-    "pts": 6,
-    "fga": 4,
-    "fta": 3,
-    "tov": 1,
-    "reb": 10,
-    "ast": 1,
-    "stl": 0,
-    "blk": 1
    }
   ]
  },
@@ -58723,18 +58593,32 @@
   "name": "Yanic Konan Niederhauser",
   "team": "LAC",
   "season": {
-   "games": 7,
-   "min": 17,
-   "pts": 10,
+   "games": 8,
+   "min": 17.1,
+   "pts": 9.9,
    "fga": 5.9,
-   "fta": 3.3,
-   "tov": 1.4,
-   "reb": 5.9,
+   "fta": 3.5,
+   "tov": 1.5,
+   "reb": 6,
    "ast": 0.4,
    "stl": 0.1,
    "blk": 1
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 18,
+    "pts": 9,
+    "fga": 6,
+    "fta": 5,
+    "tov": 2,
+    "reb": 7,
+    "ast": 0,
+    "stl": 0,
+    "blk": 1
+   },
    {
     "date": "2026-12-31",
     "opp": "CLE",
@@ -58999,16 +58883,16 @@
   "name": "Yves Missi",
   "team": "NO",
   "season": {
-   "games": 14,
+   "games": 13,
    "min": 16.1,
-   "pts": 4.9,
-   "fga": 4.4,
+   "pts": 5.1,
+   "fga": 4.2,
    "fta": 1.6,
-   "tov": 0.6,
-   "reb": 5.4,
+   "tov": 0.5,
+   "reb": 5.2,
    "ast": 0.9,
-   "stl": 0.1,
-   "blk": 0.9
+   "stl": 0.2,
+   "blk": 0.8
   },
   "last10": [
    {
@@ -59159,17 +59043,31 @@
   "team": "DAL",
   "season": {
    "games": 11,
-   "min": 25.5,
-   "pts": 11.2,
-   "fga": 8.5,
-   "fta": 1.2,
+   "min": 26.5,
+   "pts": 12,
+   "fga": 8.6,
+   "fta": 1.4,
    "tov": 0.8,
-   "reb": 3.2,
-   "ast": 1,
-   "stl": 0.9,
-   "blk": 0.7
+   "reb": 3.6,
+   "ast": 1.2,
+   "stl": 1.1,
+   "blk": 0.6
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "HOU",
+    "home": false,
+    "min": 34,
+    "pts": 15,
+    "fga": 9,
+    "fta": 2,
+    "tov": 0,
+    "reb": 7,
+    "ast": 2,
+    "stl": 2,
+    "blk": 0
+   },
    {
     "date": "2026-12-29",
     "opp": "MIA",
@@ -59294,20 +59192,6 @@
     "reb": 1,
     "ast": 1,
     "stl": 3,
-    "blk": 0
-   },
-   {
-    "date": "2026-12-04",
-    "opp": "SA",
-    "home": true,
-    "min": 23,
-    "pts": 6,
-    "fga": 5,
-    "fta": 2,
-    "tov": 2,
-    "reb": 4,
-    "ast": 2,
-    "stl": 1,
     "blk": 0
    }
   ]
@@ -59462,15 +59346,15 @@
   "name": "Zach Edey",
   "team": "MEM",
   "season": {
-   "games": 13,
+   "games": 12,
    "min": 21.5,
-   "pts": 9.5,
-   "fga": 6.5,
+   "pts": 9.7,
+   "fga": 6.6,
    "fta": 2.8,
    "tov": 1,
-   "reb": 6.9,
-   "ast": 0.9,
-   "stl": 0.2,
+   "reb": 7.1,
+   "ast": 1,
+   "stl": 0.3,
    "blk": 1.3
   },
   "last10": [
@@ -59842,17 +59726,31 @@
   "team": "LAC",
   "season": {
    "games": 4,
-   "min": 4.5,
-   "pts": 2.3,
-   "fga": 1.5,
-   "fta": 1.5,
-   "tov": 0.3,
+   "min": 4.8,
+   "pts": 2.5,
+   "fga": 1.8,
+   "fta": 1.8,
+   "tov": 0,
    "reb": 1,
    "ast": 0,
    "stl": 0,
    "blk": 0.5
   },
   "last10": [
+   {
+    "date": "2027-01-01",
+    "opp": "TOR",
+    "home": false,
+    "min": 5,
+    "pts": 3,
+    "fga": 2,
+    "fta": 1,
+    "tov": 0,
+    "reb": 1,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0
+   },
    {
     "date": "2026-12-26",
     "opp": "MEM",
@@ -59894,20 +59792,6 @@
     "ast": 0,
     "stl": 0,
     "blk": 0
-   },
-   {
-    "date": "2026-12-02",
-    "opp": "PHI",
-    "home": false,
-    "min": 4,
-    "pts": 2,
-    "fga": 1,
-    "fta": 0,
-    "tov": 1,
-    "reb": 1,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0
    }
   ]
  },
@@ -59916,13 +59800,13 @@
   "name": "Ziaire Williams",
   "team": "LAL",
   "season": {
-   "games": 13,
-   "min": 20,
-   "pts": 7.9,
-   "fga": 5.9,
-   "fta": 0.9,
-   "tov": 0.6,
-   "reb": 2.8,
+   "games": 12,
+   "min": 19.6,
+   "pts": 6.9,
+   "fga": 5.4,
+   "fta": 0.6,
+   "tov": 0.7,
+   "reb": 2.7,
    "ast": 0.9,
    "stl": 0.5,
    "blk": 0.3
@@ -60075,16 +59959,16 @@
   "name": "Zion Williamson",
   "team": "NO",
   "season": {
-   "games": 12,
-   "min": 34.8,
-   "pts": 21.3,
-   "fga": 14.7,
-   "fta": 8,
-   "tov": 2.8,
-   "reb": 4.8,
-   "ast": 2.8,
+   "games": 11,
+   "min": 34.7,
+   "pts": 21.6,
+   "fga": 14.9,
+   "fta": 8.2,
+   "tov": 3,
+   "reb": 4.7,
+   "ast": 2.6,
    "stl": 1.3,
-   "blk": 1.3
+   "blk": 1
   },
   "last10": [
    {
@@ -60234,16 +60118,16 @@
   "name": "Zuby Ejiofor",
   "team": "ATL",
   "season": {
-   "games": 13,
-   "min": 20.6,
-   "pts": 8,
-   "fga": 6.1,
-   "fta": 2.3,
+   "games": 12,
+   "min": 20.9,
+   "pts": 8.1,
+   "fga": 6.3,
+   "fta": 2.2,
    "tov": 0.6,
    "reb": 5.4,
-   "ast": 1.2,
+   "ast": 0.9,
    "stl": 0.2,
-   "blk": 0.7
+   "blk": 0.8
   },
   "last10": [
    {
@@ -60393,15 +60277,15 @@
   "name": "Zyon Pullin",
   "team": "MIN",
   "season": {
-   "games": 13,
+   "games": 12,
    "min": 15.8,
-   "pts": 6.5,
-   "fga": 4.5,
-   "fta": 2.5,
-   "tov": 0.8,
+   "pts": 6.3,
+   "fga": 4.4,
+   "fta": 2.4,
+   "tov": 0.7,
    "reb": 1.9,
    "ast": 2.7,
-   "stl": 0.6,
+   "stl": 0.7,
    "blk": 0.1
   },
   "last10": [
